@@ -274,8 +274,8 @@ func TestCreate_SeedsDefaultTaskTypesAndStatuses(t *testing.T) {
 		}
 	}
 
-	// Verify 5 default task statuses are created.
-	const wantStatuses = 5
+	// Verify 4 default task statuses are created.
+	const wantStatuses = 4
 	if got := len(tb.statuses); got != wantStatuses {
 		t.Errorf("expected %d default task statuses, got %d", wantStatuses, got)
 	}
@@ -293,10 +293,9 @@ func TestCreate_SeedsDefaultTaskTypesAndStatuses(t *testing.T) {
 		statusNames[ts.Name] = ts.Category
 	}
 	expected := map[string]taskdom.StatusCategory{
-		"Refinement":  taskdom.StatusCategoryRefinement,
-		"Backlog":     taskdom.StatusCategoryBacklog,
-		"Todo":        taskdom.StatusCategoryTodo,
+		"To do":       taskdom.StatusCategoryTodo,
 		"In Progress": taskdom.StatusCategoryInProgress,
+		"In Review":   taskdom.StatusCategoryInProgress,
 		"Done":        taskdom.StatusCategoryDone,
 	}
 	for name, wantCat := range expected {
@@ -306,18 +305,18 @@ func TestCreate_SeedsDefaultTaskTypesAndStatuses(t *testing.T) {
 			t.Errorf("task status %q: expected category %q, got %q", name, wantCat, gotCat)
 		}
 	}
-	// Refinement comes first on the board; Backlog stays the default status.
+	// To do comes first on the board and is the default status.
 	var first *taskdom.TaskStatus
 	for _, ts := range tb.statuses {
 		if first == nil || ts.Position < first.Position {
 			first = ts
 		}
-		if ts.IsDefault && ts.Name != "Backlog" {
-			t.Errorf("default status = %q, want Backlog", ts.Name)
+		if ts.IsDefault && ts.Name != "To do" {
+			t.Errorf("default status = %q, want To do", ts.Name)
 		}
 	}
-	if first == nil || first.Name != "Refinement" {
-		t.Errorf("first status by position = %v, want Refinement", first)
+	if first == nil || first.Name != "To do" {
+		t.Errorf("first status by position = %v, want To do", first)
 	}
 }
 
@@ -710,7 +709,7 @@ func TestCreate_PrefixConflictRetries(t *testing.T) {
 	if got := strings.Join(repo.attempts, ","); got != "PAY,PAY2,PAY3" {
 		t.Fatalf("attempts=%s", got)
 	}
-	if len(tasks.types) != 4 || len(tasks.statuses) != 5 {
+	if len(tasks.types) != 4 || len(tasks.statuses) != 4 {
 		t.Fatalf("bootstrap ran more than once: %d %d", len(tasks.types), len(tasks.statuses))
 	}
 }

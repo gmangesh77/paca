@@ -349,16 +349,15 @@ func (s *Service) seedDefaultTaskTypes(ctx context.Context, projectID uuid.UUID,
 	return nil
 }
 
-// seedDefaultTaskStatuses creates the five built-in task statuses for a new
-// project. Refinement comes first: it holds draft tasks (see
-// docs/ai-agent/pm-agent.md); Backlog stays the default status.
+// seedDefaultTaskStatuses creates the four built-in task statuses for a new
+// project. "To do" is the default status; "In Review" is an in-progress
+// category status the Home page recognises by name.
 func (s *Service) seedDefaultTaskStatuses(ctx context.Context, projectID uuid.UUID, now time.Time) error {
 	defaults := []*taskdom.TaskStatus{
-		{ID: uuid.New(), ProjectID: projectID, Name: "Refinement", Color: ptr("#a855f7"), Position: 1, Category: taskdom.StatusCategoryRefinement, CreatedAt: now, UpdatedAt: now},
-		{ID: uuid.New(), ProjectID: projectID, Name: "Backlog", Color: ptr("#64748b"), Position: 2, Category: taskdom.StatusCategoryBacklog, IsDefault: true, CreatedAt: now, UpdatedAt: now},
-		{ID: uuid.New(), ProjectID: projectID, Name: "Todo", Color: ptr("#eab308"), Position: 3, Category: taskdom.StatusCategoryTodo, CreatedAt: now, UpdatedAt: now},
-		{ID: uuid.New(), ProjectID: projectID, Name: "In Progress", Color: ptr("#3b82f6"), Position: 4, Category: taskdom.StatusCategoryInProgress, CreatedAt: now, UpdatedAt: now},
-		{ID: uuid.New(), ProjectID: projectID, Name: "Done", Color: ptr("#22c55e"), Position: 5, Category: taskdom.StatusCategoryDone, CreatedAt: now, UpdatedAt: now},
+		{ID: uuid.New(), ProjectID: projectID, Name: "To do", Color: ptr("#eab308"), Position: 1, Category: taskdom.StatusCategoryTodo, IsDefault: true, CreatedAt: now, UpdatedAt: now},
+		{ID: uuid.New(), ProjectID: projectID, Name: "In Progress", Color: ptr("#3b82f6"), Position: 2, Category: taskdom.StatusCategoryInProgress, CreatedAt: now, UpdatedAt: now},
+		{ID: uuid.New(), ProjectID: projectID, Name: "In Review", Color: ptr("#a855f7"), Position: 3, Category: taskdom.StatusCategoryInProgress, CreatedAt: now, UpdatedAt: now},
+		{ID: uuid.New(), ProjectID: projectID, Name: "Done", Color: ptr("#22c55e"), Position: 4, Category: taskdom.StatusCategoryDone, CreatedAt: now, UpdatedAt: now},
 	}
 	for _, ts := range defaults {
 		if err := s.taskRepo.CreateTaskStatus(ctx, ts); err != nil {
