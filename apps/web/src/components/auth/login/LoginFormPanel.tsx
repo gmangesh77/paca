@@ -109,7 +109,7 @@ export function LoginFormPanel({
 				</div>
 
 				{/* Heading */}
-				<h1 className="display-title mb-1 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
+				<h1 className="font-marketing mb-1 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
 					{t("login.title")}
 				</h1>
 				<p className="mb-8 text-sm text-(--sea-ink-soft)">

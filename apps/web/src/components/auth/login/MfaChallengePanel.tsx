@@ -123,7 +123,7 @@ export function MfaChallengePanel({ pending }: { pending: PendingMfa }) {
 			<div className="mb-5 flex size-11 items-center justify-center rounded-xl bg-primary/10 ring-1 ring-primary/20">
 				<ShieldCheck className="size-5 text-primary" />
 			</div>
-			<h1 className="display-title mb-1 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
+			<h1 className="font-marketing mb-1 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
 				{hasCode && hasPasskey
 					? t("login.mfa.titleBoth")
 					: hasCode

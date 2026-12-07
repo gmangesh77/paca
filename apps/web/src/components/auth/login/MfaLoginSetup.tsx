@@ -166,7 +166,7 @@ export function MfaLoginSetup({
 					</div>
 				</div>
 				<div>
-					<h2 className="display-title text-xl font-bold text-(--sea-ink)">
+					<h2 className="font-marketing text-xl font-bold text-(--sea-ink)">
 						{stepTitle(step, t)}
 					</h2>
 					<p className="mt-1 text-sm text-(--sea-ink-soft)">

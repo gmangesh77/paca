@@ -147,7 +147,11 @@ import { UserMenu } from "./user-menu";
 // brand color — stays consistent without repeating this string at each of
 // the many call sites below.
 const NAV_ITEM_INACTIVE_CLASS =
-	"text-sidebar-foreground/80 dark:text-sidebar-foreground/60 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground";
+	"text-foreground hover:bg-muted hover:text-foreground";
+
+// SalesForge search pill (sidebar header).
+const SEARCH_PILL_CLASS =
+	"h-8 rounded-lg border border-border bg-muted px-3 text-[13px] font-normal text-muted-foreground hover:bg-card hover:text-muted-foreground";
 
 // ── Docs Tree ─────────────────────────────────────────────────────────────────
 
@@ -176,7 +180,7 @@ function TreeInlineRename({
 		<Input
 			autoFocus
 			value={value}
-			className="h-6 text-sm px-1.5 rounded border border-primary/30 bg-sidebar focus:ring-1 focus:ring-primary/25 flex-1 min-w-0"
+			className="h-6 text-sm px-1.5 rounded border border-primary/30 bg-card focus:ring-1 focus:ring-primary/25 flex-1 min-w-0"
 			onChange={(e) => setValue(e.target.value)}
 			onFocus={(e) => e.target.select()}
 			onKeyDown={(e) => {
@@ -360,7 +364,7 @@ function ManagedCopyMarker({
 			aria-label={label}
 			title={label}
 			data-testid={locked ? "doc-locked-marker" : "doc-managed-marker"}
-			className="ml-auto flex shrink-0 items-center text-sidebar-foreground/60"
+			className="ml-auto flex shrink-0 items-center text-muted-foreground"
 		>
 			<Icon aria-hidden className="size-3" />
 		</span>
@@ -452,10 +456,10 @@ function DocsDocRow({
 						canWrite && !renaming,
 					)}
 					className={cn(
-						"flex flex-1 min-w-0 items-center gap-1.5 rounded-md px-2 py-1 cursor-pointer transition-all duration-150 text-sm",
+						"flex flex-1 min-w-0 items-center gap-1.5 rounded-md px-2 py-1 cursor-pointer transition-all duration-150 text-[14px]",
 						isActive
-							? "bg-primary/10 text-primary font-medium"
-							: "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
+							? "bg-primary/10 text-foreground font-medium"
+							: "text-muted-foreground hover:bg-muted hover:text-foreground",
 					)}
 					onClick={() => {
 						if (renaming) return;
@@ -475,8 +479,8 @@ function DocsDocRow({
 				>
 					<FileText
 						className={cn(
-							"size-3.5 shrink-0 transition-colors",
-							isActive ? "text-primary/70" : "text-sidebar-foreground/60",
+							"size-[15px] shrink-0 transition-colors",
+							isActive ? "text-foreground" : "text-muted-foreground",
 						)}
 					/>
 					{renaming ? (
@@ -496,7 +500,7 @@ function DocsDocRow({
 					) : (
 						<span className="truncate leading-snug">
 							{doc.title || (
-								<span className="italic text-sidebar-foreground/60">
+								<span className="italic text-muted-foreground">
 									{t("docs.untitled")}
 								</span>
 							)}
@@ -517,7 +521,7 @@ function DocsDocRow({
 				{canWrite && !renaming && (
 					<DropdownMenu>
 						<DropdownMenuTrigger
-							className="opacity-0 group-hover:opacity-100 flex size-5 shrink-0 items-center justify-center rounded text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent/60 transition-all duration-150"
+							className="opacity-0 group-hover:opacity-100 flex size-5 shrink-0 items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-all duration-150"
 							onClick={(e) => e.stopPropagation()}
 						>
 							<MoreHorizontal className="size-3" />
@@ -755,7 +759,7 @@ function DocsFolderNode({
 						},
 						canWrite && !renaming,
 					)}
-					className="flex flex-1 min-w-0 items-center gap-1.5 rounded-md px-1.5 py-1 cursor-pointer transition-all duration-150 text-sm text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+					className="flex flex-1 min-w-0 items-center gap-1.5 rounded-md px-1.5 py-1 cursor-pointer transition-all duration-150 text-[14px] text-muted-foreground hover:bg-muted hover:text-foreground"
 					onClick={() => {
 						if (!renaming) onToggle(folder.id);
 					}}
@@ -766,14 +770,14 @@ function DocsFolderNode({
 				>
 					<ChevronRight
 						className={cn(
-							"size-3 shrink-0 text-sidebar-foreground/60 transition-transform duration-150",
+							"size-3 shrink-0 text-muted-foreground transition-transform duration-150",
 							isExpanded && "rotate-90",
 						)}
 					/>
 					{isExpanded ? (
-						<FolderOpen className="size-3.5 shrink-0 text-sidebar-foreground/60" />
+						<FolderOpen className="size-[15px] shrink-0 text-muted-foreground" />
 					) : (
-						<Folder className="size-3.5 shrink-0 text-sidebar-foreground/60" />
+						<Folder className="size-[15px] shrink-0 text-muted-foreground" />
 					)}
 					{renaming ? (
 						<TreeInlineRename
@@ -800,7 +804,7 @@ function DocsFolderNode({
 					<div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
 						<DropdownMenu>
 							<DropdownMenuTrigger
-								className="flex size-5 items-center justify-center rounded text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent/60 transition-all duration-150"
+								className="flex size-5 items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-all duration-150"
 								onClick={(e) => e.stopPropagation()}
 							>
 								<MoreHorizontal className="size-3" />
@@ -915,7 +919,7 @@ function DocsFolderNode({
 						!folderFileCount &&
 						!addingDoc && (
 							<div
-								className="text-xs text-sidebar-foreground/60 italic py-1"
+								className="text-xs text-muted-foreground italic py-1"
 								style={{ paddingLeft: `${8 + (depth + 1) * 16 + 26}px` }}
 							>
 								{t("docs.emptyFolder")}
@@ -924,7 +928,7 @@ function DocsFolderNode({
 					{canWrite && (
 						<div style={{ paddingLeft: `${8 + (depth + 1) * 16 + 16}px` }}>
 							<DropdownMenu>
-								<DropdownMenuTrigger className="flex w-full items-center gap-1.5 rounded-md px-2 py-1 text-xs text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent/40 transition-all duration-150">
+								<DropdownMenuTrigger className="flex w-full items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-all duration-150">
 									<Plus className="size-3 shrink-0" />
 									<span>{t("docs.add")}</span>
 								</DropdownMenuTrigger>
@@ -1114,13 +1118,13 @@ function DocsSidebarSection({ projectId }: { projectId: string }) {
 			<SidebarGroupLabel
 				render={<button type="button" />}
 				aria-expanded={!collapsed}
-				className="w-full text-left flex cursor-pointer items-center justify-between hover:text-sidebar-foreground transition-colors px-4"
+				className="w-full text-left flex cursor-pointer items-center justify-between hover:text-foreground transition-colors px-4"
 				onClick={toggleCollapse}
 			>
 				<span>{t("docs.documentation")}</span>
 				<ChevronRight
 					className={cn(
-						"size-3.5 transition-transform duration-200 text-sidebar-foreground/60",
+						"size-3.5 transition-transform duration-200 text-muted-foreground",
 						!collapsed && "rotate-90",
 					)}
 				/>
@@ -1131,7 +1135,7 @@ function DocsSidebarSection({ projectId }: { projectId: string }) {
 					<DocDropTargetContext.Provider value={dropTargetValue}>
 						<DocsRootDropArea projectId={projectId} canWrite={canWrite}>
 							{isEmpty ? (
-								<div className="px-4 py-2 text-xs text-sidebar-foreground/60 italic">
+								<div className="px-4 py-2 text-xs text-muted-foreground italic">
 									{t("docs.noDocumentsYet")}
 								</div>
 							) : (
@@ -1179,7 +1183,7 @@ function DocsSidebarSection({ projectId }: { projectId: string }) {
 							{canWrite && (
 								<div className="px-2 pt-1">
 									<DropdownMenu>
-										<DropdownMenuTrigger className="flex w-full items-center gap-1.5 rounded-md px-2 py-1 text-xs text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent/40 transition-all duration-150">
+										<DropdownMenuTrigger className="flex w-full items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-all duration-150">
 											<Plus className="size-3 shrink-0" />
 											<span>{t("docs.add")}</span>
 										</DropdownMenuTrigger>
@@ -1275,10 +1279,8 @@ function ProjectSwitcher({
 			)}
 			<span
 				className={cn(
-					"truncate text-base text-sidebar-foreground",
-					currentProjectId
-						? "font-medium"
-						: "font-[family-name:Syne] font-bold tracking-tight",
+					"truncate text-[16px] text-foreground",
+					currentProjectId ? "font-medium" : "font-bold tracking-tight",
 				)}
 			>
 				{label}
@@ -1408,7 +1410,7 @@ function NavItem({
 				className={cn(
 					"relative transition-all duration-150",
 					isActive
-						? "bg-primary/10 text-primary font-medium before:absolute before:left-0 before:inset-y-2 before:w-0.75 before:rounded-full before:bg-primary"
+						? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 						: NAV_ITEM_INACTIVE_CLASS,
 				)}
 			>
@@ -1473,7 +1475,7 @@ function ProjectNav() {
 						<SidebarMenuButton
 							tooltip={t("nav.allProjects")}
 							render={<Link to="/home" />}
-							className="text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/60 transition-all"
+							className="text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
 						>
 							<ArrowLeft className="size-4" />
 							<span>{t("nav.allProjects")}</span>
@@ -1540,13 +1542,13 @@ function ProjectNavItems({ projectId }: { projectId: string }) {
 				<SidebarGroupLabel
 					render={<button type="button" />}
 					aria-expanded={!isCollapsed}
-					className="w-full text-left flex cursor-pointer items-center justify-between hover:text-sidebar-foreground transition-colors"
+					className="w-full text-left flex cursor-pointer items-center justify-between hover:text-foreground transition-colors"
 					onClick={toggle}
 				>
 					<span>{t("nav.project")}</span>
 					<ChevronRight
 						className={cn(
-							"size-3.5 transition-transform duration-200 text-sidebar-foreground/60",
+							"size-3.5 transition-transform duration-200 text-muted-foreground",
 							!isCollapsed && "rotate-90",
 						)}
 					/>
@@ -1579,7 +1581,7 @@ function ProjectNavItems({ projectId }: { projectId: string }) {
 										className={cn(
 											"relative transition-all duration-150",
 											isActive
-												? "bg-primary/10 text-primary font-medium before:absolute before:left-0 before:inset-y-2 before:w-0.75 before:rounded-full before:bg-primary"
+												? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 												: NAV_ITEM_INACTIVE_CLASS,
 										)}
 									>
@@ -1639,13 +1641,13 @@ function CollapsibleSidebarGroup({
 				<SidebarGroupLabel
 					render={<button type="button" />}
 					aria-expanded={!isCollapsed}
-					className="w-full text-left flex cursor-pointer items-center justify-between transition-colors hover:text-sidebar-foreground"
+					className="w-full text-left flex cursor-pointer items-center justify-between transition-colors hover:text-foreground"
 					onClick={toggle}
 				>
 					<span>{label}</span>
 					<ChevronRight
 						className={cn(
-							"size-3.5 text-sidebar-foreground/60 transition-transform duration-200",
+							"size-3.5 text-muted-foreground transition-transform duration-200",
 							!isCollapsed && "rotate-90",
 						)}
 					/>
@@ -1694,7 +1696,7 @@ function PluginProjectPages({ projectId }: { projectId: string }) {
 								className={cn(
 									"relative transition-all duration-150",
 									isActive
-										? "bg-primary/10 text-primary font-medium before:absolute before:left-0 before:inset-y-2 before:w-0.75 before:rounded-full before:bg-primary"
+										? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 										: NAV_ITEM_INACTIVE_CLASS,
 								)}
 							>
@@ -1948,13 +1950,13 @@ function ProjectInteractionsSection({ projectId }: { projectId: string }) {
 				<SidebarGroupLabel
 					render={<button type="button" />}
 					aria-expanded={!isCollapsed}
-					className="w-full text-left flex cursor-pointer items-center justify-between hover:text-sidebar-foreground transition-colors"
+					className="w-full text-left flex cursor-pointer items-center justify-between hover:text-foreground transition-colors"
 					onClick={toggle}
 				>
 					<span>{t("interactions.title")}</span>
 					<ChevronRight
 						className={cn(
-							"size-3.5 transition-transform duration-200 text-sidebar-foreground/60",
+							"size-3.5 transition-transform duration-200 text-muted-foreground",
 							!isCollapsed && "rotate-90",
 						)}
 					/>
@@ -1973,7 +1975,7 @@ function ProjectInteractionsSection({ projectId }: { projectId: string }) {
 								className={cn(
 									"relative transition-all duration-150",
 									isTimelineActive
-										? "bg-primary/10 text-primary font-medium before:absolute before:left-0 before:inset-y-2 before:w-0.75 before:rounded-full before:bg-primary"
+										? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 										: NAV_ITEM_INACTIVE_CLASS,
 								)}
 							>
@@ -1994,7 +1996,7 @@ function ProjectInteractionsSection({ projectId }: { projectId: string }) {
 								className={cn(
 									"relative transition-all duration-150",
 									isBacklogActive
-										? "bg-primary/10 text-primary font-medium before:absolute before:left-0 before:inset-y-2 before:w-0.75 before:rounded-full before:bg-primary"
+										? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 										: NAV_ITEM_INACTIVE_CLASS,
 									dragOverInteractionId === "backlog" &&
 										"ring-2 ring-primary/40 bg-primary/5 text-primary",
@@ -2022,7 +2024,7 @@ function ProjectInteractionsSection({ projectId }: { projectId: string }) {
 										className={cn(
 											"relative transition-all duration-150",
 											isActive
-												? "bg-primary/10 text-primary font-medium before:absolute before:left-0 before:inset-y-2 before:w-0.75 before:rounded-full before:bg-primary"
+												? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 												: NAV_ITEM_INACTIVE_CLASS,
 											dragOverInteractionId === sprint.id &&
 												"ring-2 ring-primary/40 bg-primary/5 text-primary",
@@ -2054,14 +2056,14 @@ function ProjectInteractionsSection({ projectId }: { projectId: string }) {
 									>
 										<ChevronRight
 											className={cn(
-												"size-3.5 shrink-0 transition-transform duration-200 text-sidebar-foreground/60",
+												"size-3.5 shrink-0 transition-transform duration-200 text-muted-foreground",
 												!plannedSprintsCollapsed && "rotate-90",
 											)}
 										/>
 										<span className="flex-1 truncate text-xs font-medium">
 											{t("interactions.plannedSprints")}
 										</span>
-										<span className="rounded-full bg-sidebar-accent/60 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
+										<span className="rounded-full bg-primary/10 px-1.5 py-px text-[10px] font-medium tabular-nums">
 											{plannedCount}
 										</span>
 									</SidebarMenuButton>
@@ -2086,7 +2088,7 @@ function ProjectInteractionsSection({ projectId }: { projectId: string }) {
 													className={cn(
 														"relative transition-all duration-150",
 														isActive
-															? "bg-primary/10 text-primary font-medium before:absolute before:left-0 before:inset-y-2 before:w-0.75 before:rounded-full before:bg-primary"
+															? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 															: NAV_ITEM_INACTIVE_CLASS,
 														dragOverInteractionId === sprint.id &&
 															"ring-2 ring-primary/40 bg-primary/5 text-primary",
@@ -2122,14 +2124,14 @@ function ProjectInteractionsSection({ projectId }: { projectId: string }) {
 									>
 										<ChevronRight
 											className={cn(
-												"size-3.5 shrink-0 transition-transform duration-200 text-sidebar-foreground/60",
+												"size-3.5 shrink-0 transition-transform duration-200 text-muted-foreground",
 												!completedSprintsCollapsed && "rotate-90",
 											)}
 										/>
 										<span className="flex-1 truncate text-xs font-medium">
 											{t("interactions.completedSprints")}
 										</span>
-										<span className="rounded-full bg-sidebar-accent/60 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
+										<span className="rounded-full bg-primary/10 px-1.5 py-px text-[10px] font-medium tabular-nums">
 											{completedCount}
 										</span>
 									</SidebarMenuButton>
@@ -2147,7 +2149,7 @@ function ProjectInteractionsSection({ projectId }: { projectId: string }) {
 													className={cn(
 														"relative transition-all duration-150",
 														isActive
-															? "bg-primary/10 text-primary font-medium before:absolute before:left-0 before:inset-y-2 before:w-0.75 before:rounded-full before:bg-primary"
+															? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 															: NAV_ITEM_INACTIVE_CLASS,
 													)}
 												>
@@ -2207,10 +2209,10 @@ function ThemeSwitcher() {
 
 			{/* Expanded: segmented 3-way control */}
 			<div className="flex items-center justify-between px-2 py-1.5 group-data-[collapsible=icon]:hidden">
-				<span className="text-xs font-medium text-sidebar-foreground/60 tracking-wide">
+				<span className="text-xs font-medium text-muted-foreground tracking-wide">
 					{t("theme.label")}
 				</span>
-				<div className="flex items-center gap-0.5 rounded-md border border-sidebar-border bg-sidebar p-0.5">
+				<div className="flex items-center gap-0.5 rounded-md border border-border bg-muted p-0.5">
 					{THEME_MODES.map(({ mode: m, Icon, labelKey }) => (
 						<button
 							key={m}
@@ -2220,8 +2222,8 @@ function ThemeSwitcher() {
 							className={cn(
 								"flex size-6 items-center justify-center rounded transition-all duration-150",
 								mode === m
-									? "bg-sidebar-accent text-sidebar-accent-foreground shadow-sm"
-									: "text-sidebar-foreground/60 hover:text-sidebar-foreground/70",
+									? "bg-card text-foreground shadow-sm"
+									: "text-muted-foreground hover:text-foreground",
 							)}
 						>
 							<Icon className="size-3.5" />
@@ -2297,16 +2299,23 @@ export function AppSidebar() {
 
 	return (
 		<Sidebar collapsible="icon">
-			<SidebarHeader>
-				<SidebarMenu>
-					<SidebarMenuItem>
-						<ProjectSwitcher
-							currentProjectId={projectId}
-							canCreate={canCreateProject}
-						/>
-					</SidebarMenuItem>
-				</SidebarMenu>
-				{user && <GlobalSearchButton className={NAV_ITEM_INACTIVE_CLASS} />}
+			<SidebarHeader className="gap-0 p-0">
+				{/* Brand row — SalesForge: 54px tall, bottom border */}
+				<div className="flex h-[54px] shrink-0 items-center border-b border-border px-3">
+					<SidebarMenu>
+						<SidebarMenuItem>
+							<ProjectSwitcher
+								currentProjectId={projectId}
+								canCreate={canCreateProject}
+							/>
+						</SidebarMenuItem>
+					</SidebarMenu>
+				</div>
+				{user && (
+					<div className="px-2 pt-2">
+						<GlobalSearchButton className={SEARCH_PILL_CLASS} />
+					</div>
+				)}
 			</SidebarHeader>
 
 			<SidebarSeparator />
@@ -2428,8 +2437,7 @@ export function AppSidebar() {
 			</SidebarContent>
 
 			{/* Footer: theme toggle + user menu (language selector lives in the user menu) */}
-			<SidebarSeparator />
-			<SidebarFooter className="gap-1 pb-3">
+			<SidebarFooter className="gap-1 border-t border-border pb-3">
 				<ThemeSwitcher />
 				<UserMenu />
 			</SidebarFooter>

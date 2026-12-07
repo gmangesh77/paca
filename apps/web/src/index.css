@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&display=swap");
 @import "tailwindcss";
 @import "shadcn/tailwind.css";
 @import "tw-animate-css";
@@ -25,123 +25,183 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ── SalesForge theme: fonts (self-hosted) ───────────────────────── */
+@font-face {
+	font-family: "Inter";
+	src: url("./assets/fonts/inter-variable-latin.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Space Grotesk";
+	src: url("./assets/fonts/space-grotesk-variable-latin.woff2") format("woff2");
+	font-weight: 500 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	src: url("./assets/fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
+	font-weight: 500;
+	font-display: swap;
+}
+
 :root {
-	/* ── High-Contrast Minimalism: light ─────────────────────────── */
-	--sea-ink: #111111;
-	--sea-ink-soft: #666666;
-	--lagoon: #5e8f18;
-	--lagoon-deep: #426410;
-	--palm: #9ed957;
-	--sand: #ffffff;
+	/* ── SalesForge: light ───────────────────────────────────────── */
+	/* Legacy Paca vars, remapped onto the SalesForge palette. */
+	--sea-ink: #213856;
+	--sea-ink-soft: #566f8f;
+	--lagoon: #3b82f6;
+	--lagoon-deep: #2563eb;
+	--palm: #3b82f6;
+	--sand: #f8fafc;
 	--foam: #ffffff;
 	--surface: rgba(255, 255, 255, 0.97);
-	--surface-strong: rgba(255, 255, 255, 1);
-	--line: rgba(0, 0, 0, 0.08);
+	--surface-strong: #ffffff;
+	--line: #d6dee9;
 	--inset-glint: rgba(255, 255, 255, 1);
-	--kicker: #5a9e1c;
-	--bg-base: #ffffff;
-	--header-bg: rgba(255, 255, 255, 0.94);
-	--chip-bg: rgba(255, 255, 255, 0.98);
-	--chip-line: rgba(0, 0, 0, 0.12);
-	--link-bg-hover: rgba(248, 255, 236, 0.9);
-	--hero-a: rgba(158, 217, 87, 0.09);
-	--hero-b: rgba(158, 217, 87, 0.05);
+	--kicker: #3b82f6;
+	--bg-base: #f8fafc;
+	--header-bg: #ffffff;
+	--chip-bg: #ffffff;
+	--chip-line: #d6dee9;
+	--link-bg-hover: #eaf2ff;
+	--hero-a: rgba(59, 130, 246, 0.09);
+	--hero-b: rgba(59, 130, 246, 0.05);
 
-	--background: #ffffff;
-	--foreground: #111111;
+	--theme-slate-50: #f8fafc;
+	--theme-slate-100: #f1f5f9;
+	--theme-slate-200: #e2e8f0;
+	--theme-slate-300: #cbd5e1;
+	--theme-slate-400: #94a3b8;
+	--theme-slate-500: #64748b;
+	--theme-slate-600: #475569;
+	--theme-slate-700: #334155;
+	--theme-slate-800: #1e293b;
+	--theme-slate-900: #0f172a;
+	--theme-slate-950: #020617;
+
+	--background: #f8fafc;
+	--foreground: #213856;
 	--card: #ffffff;
-	--card-foreground: #111111;
+	--card-foreground: #213856;
 	--popover: #ffffff;
-	--popover-foreground: #111111;
-	--primary: #5a9e1c;
+	--popover-foreground: #213856;
+	--primary: #3b82f6;
 	--primary-foreground: #ffffff;
-	--secondary: #f0f0f0;
-	--secondary-foreground: #111111;
-	--muted: #f5f5f5;
-	--muted-foreground: #5f5f5f;
-	--accent: #f0f0f0;
-	--accent-foreground: #111111;
+	--secondary: #566f8f;
+	--secondary-foreground: #f8fafc;
+	--muted: #f8fafc;
+	--muted-foreground: #566f8f;
+	--accent: #eaf2ff;
+	--accent-foreground: #213856;
 	--destructive: oklch(0.577 0.245 27.325);
 	--destructive-foreground: oklch(0.577 0.245 27.325);
 	--success: oklch(0.527 0.154 150.069);
 	--warning: oklch(0.555 0.163 48.998);
 	--info: oklch(0.488 0.243 264.376);
-	--border: #c8c8c8;
-	--input: #c8c8c8;
-	--ring: #5a9e1c;
-	--chart-1: oklch(0.646 0.222 41.116);
-	--chart-2: oklch(0.6 0.118 184.704);
-	--chart-3: oklch(0.398 0.07 227.392);
-	--chart-4: oklch(0.828 0.189 84.429);
-	--chart-5: oklch(0.769 0.188 70.08);
-	--radius: 0.5rem;
+	--border: #d6dee9;
+	--input: #d6dee9;
+	--ring: #3b82f6;
+	--chart-1: #3b82f6;
+	--chart-2: oklch(0.6 0.2 150);
+	--chart-3: oklch(0.7 0.15 50);
+	--chart-4: oklch(0.65 0.2 330);
+	--chart-5: oklch(0.55 0.15 200);
+	--radius: 0.625rem;
 	--sidebar: #ffffff;
-	--sidebar-foreground: #111111;
-	--sidebar-primary: #5a9e1c;
+	--sidebar-foreground: #213856;
+	--sidebar-primary: #213856;
 	--sidebar-primary-foreground: #ffffff;
-	--sidebar-accent: #f0f0f0;
-	--sidebar-accent-foreground: #111111;
-	--sidebar-border: #dedede;
-	--sidebar-ring: #5a9e1c;
+	--sidebar-accent: #eaf2ff;
+	--sidebar-accent-foreground: #213856;
+	--sidebar-border: #e6edf5;
+	--sidebar-ring: #213856;
+	--topbar-bg: #ffffff;
+	--topbar-border: #e6edf5;
+
+	--agent-1: #3b82f6;
+	--agent-2: #4f46e5;
+	--agent-gradient: linear-gradient(
+		135deg,
+		var(--agent-1) 0%,
+		var(--agent-2) 100%
+	);
 }
 
 .dark {
-	/* ── High-Contrast Minimalism: dark ──────────────────────────── */
-	--sea-ink: #f0f0f0;
-	--sea-ink-soft: #888888;
-	--lagoon: #9ed957;
-	--lagoon-deep: #b5e575;
-	--palm: #9ed957;
-	--sand: #0a0a0a;
-	--foam: #0a0a0a;
-	--surface: rgba(10, 10, 10, 0.85);
-	--surface-strong: rgba(10, 10, 10, 0.95);
-	--line: rgba(255, 255, 255, 0.07);
+	/* ── SalesForge: dark ────────────────────────────────────────── */
+	--sea-ink: #e8ecf3;
+	--sea-ink-soft: #949dad;
+	--lagoon: #60a5fa;
+	--lagoon-deep: #93c5fd;
+	--palm: #3b82f6;
+	--sand: #0e1117;
+	--foam: #0e1117;
+	--surface: rgba(22, 27, 34, 0.85);
+	--surface-strong: #161b22;
+	--line: rgba(255, 255, 255, 0.075);
 	--inset-glint: rgba(255, 255, 255, 0.04);
-	--kicker: #9ed957;
-	--bg-base: #0a0a0a;
-	--header-bg: rgba(10, 10, 10, 0.9);
-	--chip-bg: rgba(17, 17, 17, 0.92);
+	--kicker: #60a5fa;
+	--bg-base: #0e1117;
+	--header-bg: #161b22;
+	--chip-bg: #1b212c;
 	--chip-line: rgba(255, 255, 255, 0.1);
-	--link-bg-hover: rgba(20, 35, 5, 0.9);
-	--hero-a: rgba(158, 217, 87, 0.08);
-	--hero-b: rgba(158, 217, 87, 0.04);
+	--link-bg-hover: #222833;
+	--hero-a: rgba(59, 130, 246, 0.08);
+	--hero-b: rgba(59, 130, 246, 0.04);
 
-	--background: #0a0a0a;
-	--foreground: #f0f0f0;
-	--card: #111111;
-	--card-foreground: #f0f0f0;
-	--popover: #111111;
-	--popover-foreground: #f0f0f0;
-	--primary: #9ed957;
-	--primary-foreground: #0a0a0a;
-	--secondary: #1e1e1e;
-	--secondary-foreground: #f0f0f0;
-	--muted: #1a1a1a;
-	--muted-foreground: #a0a0a0;
-	--accent: #1e1e1e;
-	--accent-foreground: #f0f0f0;
-	--destructive: oklch(0.396 0.141 25.723);
+	--theme-slate-50: #1e242f;
+	--theme-slate-100: #252b38;
+	--theme-slate-200: #2e3544;
+	--theme-slate-300: #3b4354;
+	--theme-slate-400: #6b7384;
+	--theme-slate-500: #8b93a4;
+	--theme-slate-600: #9aa3b2;
+	--theme-slate-700: #c5cad6;
+	--theme-slate-800: #d9dee8;
+	--theme-slate-900: #e8ecf3;
+	--theme-slate-950: #f4f6f9;
+
+	--background: #0e1117;
+	--foreground: #e8ecf3;
+	--card: #161b22;
+	--card-foreground: #e8ecf3;
+	--popover: #1b212c;
+	--popover-foreground: #e8ecf3;
+	--primary: #3b82f6;
+	--primary-foreground: #f8fafc;
+	--secondary: #2a3140;
+	--secondary-foreground: #e8ecf3;
+	--muted: #1a1f2a;
+	--muted-foreground: #949dad;
+	--accent: #222833;
+	--accent-foreground: #e8ecf3;
+	--destructive: oklch(0.58 0.12 22);
 	--destructive-foreground: oklch(0.637 0.237 25.331);
 	--success: oklch(0.792 0.209 151.711);
 	--warning: oklch(0.828 0.189 84.429);
 	--info: oklch(0.707 0.165 254.624);
-	--border: #3a3a3a;
-	--input: #3a3a3a;
-	--ring: #9ed957;
-	--chart-1: oklch(0.488 0.243 264.376);
-	--chart-2: oklch(0.696 0.17 162.48);
-	--chart-3: oklch(0.769 0.188 70.08);
-	--chart-4: oklch(0.627 0.265 303.9);
-	--chart-5: oklch(0.645 0.246 16.439);
-	--sidebar: #0a0a0a;
-	--sidebar-foreground: #f0f0f0;
-	--sidebar-primary: #9ed957;
-	--sidebar-primary-foreground: #0a0a0a;
-	--sidebar-accent: #1a1a1a;
-	--sidebar-accent-foreground: #f0f0f0;
-	--sidebar-border: #2a2a2a;
-	--sidebar-ring: #9ed957;
+	--border: rgba(255, 255, 255, 0.075);
+	--input: #191f2b;
+	--ring: rgba(59, 130, 246, 0.45);
+	--chart-1: #5b8def;
+	--chart-2: oklch(0.62 0.11 160);
+	--chart-3: oklch(0.68 0.1 75);
+	--chart-4: oklch(0.62 0.12 310);
+	--chart-5: oklch(0.58 0.08 200);
+	--sidebar: #12151d;
+	--sidebar-foreground: rgba(232, 236, 243, 0.9);
+	--sidebar-primary: #2c3a55;
+	--sidebar-primary-foreground: #eef2ff;
+	--sidebar-accent: rgba(255, 255, 255, 0.055);
+	--sidebar-accent-foreground: #e8ecf3;
+	--sidebar-border: rgba(255, 255, 255, 0.055);
+	--sidebar-ring: rgba(120, 162, 255, 0.45);
+	--topbar-bg: #161b22;
+	--topbar-border: rgba(255, 255, 255, 0.065);
+
+	--agent-1: #60a5fa;
+	--agent-2: #6366f1;
 }
 
 /*
@@ -185,9 +245,14 @@
 }
 
 @theme inline {
-	--font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-	--font-display: "Syne", ui-sans-serif, sans-serif;
-	--font-mono: "JetBrains Mono", ui-monospace, monospace;
+	--font-sans:
+		"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+	--font-heading: "Inter", var(--font-sans);
+	--font-display: var(--font-heading);
+	--font-marketing: "Space Grotesk", "Inter", sans-serif;
+	--font-mono:
+		ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+		"Courier New", monospace;
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
 	--color-card: var(--card);
@@ -215,10 +280,11 @@
 	--color-chart-3: var(--chart-3);
 	--color-chart-4: var(--chart-4);
 	--color-chart-5: var(--chart-5);
-	--radius-sm: calc(var(--radius) - 4px);
-	--radius-md: calc(var(--radius) - 2px);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
 	--radius-lg: var(--radius);
-	--radius-xl: calc(var(--radius) + 4px);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
 	--color-sidebar: var(--sidebar);
 	--color-sidebar-foreground: var(--sidebar-foreground);
 	--color-sidebar-primary: var(--sidebar-primary);
@@ -227,6 +293,54 @@
 	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
 	--color-sidebar-border: var(--sidebar-border);
 	--color-sidebar-ring: var(--sidebar-ring);
+
+	/* Softer (low-chroma) blues / indigo / cyan — override Tailwind defaults */
+	--color-blue-50: oklch(0.978 0.006 258);
+	--color-blue-100: oklch(0.952 0.014 258);
+	--color-blue-200: oklch(0.905 0.028 258);
+	--color-blue-300: oklch(0.855 0.045 258);
+	--color-blue-400: oklch(0.745 0.075 258);
+	--color-blue-500: oklch(0.6 0.095 258);
+	--color-blue-600: oklch(0.515 0.1 258);
+	--color-blue-700: oklch(0.445 0.092 258);
+	--color-blue-800: oklch(0.38 0.078 258);
+	--color-blue-900: oklch(0.315 0.062 258);
+	--color-blue-950: oklch(0.245 0.048 258);
+	--color-indigo-50: oklch(0.976 0.008 275);
+	--color-indigo-100: oklch(0.945 0.018 275);
+	--color-indigo-200: oklch(0.9 0.034 275);
+	--color-indigo-300: oklch(0.84 0.05 275);
+	--color-indigo-400: oklch(0.725 0.072 275);
+	--color-indigo-500: oklch(0.595 0.092 275);
+	--color-indigo-600: oklch(0.51 0.098 275);
+	--color-indigo-700: oklch(0.445 0.09 275);
+	--color-indigo-800: oklch(0.38 0.075 275);
+	--color-indigo-900: oklch(0.315 0.06 275);
+	--color-indigo-950: oklch(0.245 0.048 275);
+	--color-cyan-50: oklch(0.975 0.012 210);
+	--color-cyan-100: oklch(0.945 0.028 210);
+	--color-cyan-200: oklch(0.9 0.045 210);
+	--color-cyan-300: oklch(0.84 0.065 210);
+	--color-cyan-400: oklch(0.76 0.085 210);
+	--color-cyan-500: oklch(0.68 0.09 210);
+	--color-cyan-600: oklch(0.6 0.085 210);
+	--color-cyan-700: oklch(0.52 0.075 210);
+	--color-cyan-800: oklch(0.44 0.065 210);
+	--color-cyan-900: oklch(0.36 0.052 210);
+	--color-cyan-950: oklch(0.28 0.04 210);
+
+	/* Slate flips in dark mode */
+	--color-slate-50: var(--theme-slate-50);
+	--color-slate-100: var(--theme-slate-100);
+	--color-slate-200: var(--theme-slate-200);
+	--color-slate-300: var(--theme-slate-300);
+	--color-slate-400: var(--theme-slate-400);
+	--color-slate-500: var(--theme-slate-500);
+	--color-slate-600: var(--theme-slate-600);
+	--color-slate-700: var(--theme-slate-700);
+	--color-slate-800: var(--theme-slate-800);
+	--color-slate-900: var(--theme-slate-900);
+	--color-slate-950: var(--theme-slate-950);
 }
 
 html,
@@ -238,12 +352,7 @@ body,
 
 body {
 	margin: 0;
-	color: var(--sea-ink);
-	font-family: var(--font-sans);
-	background: var(--background);
 	overflow-x: hidden;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
 }
 
 body::before {
@@ -270,14 +379,14 @@ body::after {
 code {
 	font-size: 0.9em;
 	border: 1px solid var(--line);
-	background: #f5f5f5;
+	background: var(--muted);
 	border-radius: 4px;
 	padding: 2px 7px;
 }
 
 .dark code {
-	background: #1a1a1a;
-	border-color: rgba(255, 255, 255, 0.08);
+	background: var(--muted);
+	border-color: var(--border);
 }
 
 pre code {
@@ -290,16 +399,16 @@ pre code {
 }
 
 .prose pre {
-	border: 1px solid #e4e4e4;
+	border: 1px solid var(--border);
 	border-radius: 6px;
-	background: #f5f5f5;
-	color: #111111;
+	background: var(--muted);
+	color: var(--foreground);
 }
 
 .dark .prose pre {
-	border-color: #2a2a2a;
-	background: #111111;
-	color: #f0f0f0;
+	border-color: var(--border);
+	background: var(--card);
+	color: var(--foreground);
 }
 
 .page-wrap {
@@ -312,16 +421,23 @@ pre code {
 	font-family: var(--font-display);
 }
 
+/* Login / marketing big titles only (SalesForge theme). */
+.font-marketing {
+	font-family: var(--font-marketing);
+}
+
 /*
- * Syne and DM Sans render Vietnamese tone marks (combining diacritics) with
- * visible hinting glitches — Be Vietnam Pro is purpose-built for Vietnamese
- * and renders them correctly, so swap it in whenever the active locale is vi.
+ * The bundled Inter / Space Grotesk files are latin-only subsets, so they
+ * have no Vietnamese tone-mark glyphs — Be Vietnam Pro is purpose-built for
+ * Vietnamese, so swap it in whenever the active locale is vi.
  * Locales with their own font needs can add a sibling `html[lang="..."]`
- * rule here overriding the same two variables — no other CSS to touch.
+ * rule here overriding the same variables — no other CSS to touch.
  */
 html[lang="vi"] {
 	--font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+	--font-heading: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
 	--font-display: "Be Vietnam Pro", ui-sans-serif, sans-serif;
+	--font-marketing: "Be Vietnam Pro", ui-sans-serif, sans-serif;
 }
 
 /* Syne and DM Sans have no Georgian (Mkhedruli) glyphs. */
@@ -354,7 +470,7 @@ html[lang="ka"] {
 
 .feature-card:hover {
 	transform: translateY(-1px);
-	border-color: rgba(158, 217, 87, 0.4);
+	border-color: color-mix(in oklab, var(--primary) 40%, transparent);
 	box-shadow:
 		0 4px 12px rgba(0, 0, 0, 0.08),
 		0 1px 3px rgba(0, 0, 0, 0.04);
@@ -375,7 +491,7 @@ a {
 	text-transform: uppercase;
 	font-weight: 800;
 	font-size: 0.69rem;
-	color: var(--kicker); /* lime accent */
+	color: var(--kicker); /* brand blue accent */
 }
 
 .nav-link {
@@ -393,7 +509,7 @@ a {
 	height: 2px;
 	transform: scaleX(0);
 	transform-origin: left;
-	background: var(--palm); /* solid lime indicator */
+	background: var(--palm); /* solid brand indicator */
 	transition: transform 170ms ease;
 }
 
@@ -431,9 +547,44 @@ a {
 	* {
 		@apply border-border outline-ring/50;
 	}
+	html {
+		@apply font-sans;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+	}
 	body {
-		background-color: var(--background);
-		color: var(--foreground);
+		@apply bg-background text-foreground font-sans text-[14px] font-normal leading-relaxed;
+		font-feature-settings:
+			"rlig" 1,
+			"calt" 1,
+			"ss01" 1;
+	}
+	code,
+	kbd,
+	samp,
+	pre {
+		@apply font-mono;
+		font-variant-numeric: tabular-nums slashed-zero;
+	}
+	h1 {
+		@apply font-heading text-[clamp(1.875rem,1.35rem+1.4vw,2.125rem)] font-bold text-foreground;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+	}
+	h2 {
+		@apply font-heading text-[clamp(1.375rem,1.2rem+0.55vw,1.625rem)] font-semibold text-foreground;
+		line-height: 1.25;
+		letter-spacing: -0.02em;
+	}
+	h3 {
+		@apply font-heading text-[clamp(1.0625rem,1rem+0.2vw,1.125rem)] font-semibold text-foreground;
+		line-height: 1.35;
+		letter-spacing: -0.015em;
+	}
+	h4 {
+		@apply font-heading text-[0.875rem] font-semibold tracking-tight text-foreground;
+		line-height: 1.45;
 	}
 	/* Default anchor color — scoped to this layer so Tailwind utility classes
 	 * (e.g. `text-primary-foreground` on a Button rendered as a Link) still
@@ -460,38 +611,91 @@ a {
 	}
 }
 
-/* BlockNote dark-mode theme — aligned with the High-Contrast Minimalism dark palette */
+/* ── SalesForge typography utilities (page headers etc.) ── */
+@layer utilities {
+	.sf-page-title {
+		@apply font-heading text-[clamp(1.875rem,1.35rem+1.4vw,2.125rem)] font-bold text-foreground;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+	}
+	.sf-section-title {
+		@apply font-heading text-[clamp(1.375rem,1.2rem+0.55vw,1.625rem)] font-semibold text-foreground;
+		line-height: 1.25;
+		letter-spacing: -0.02em;
+	}
+	.sf-card-title {
+		@apply font-heading text-[clamp(1.0625rem,1rem+0.2vw,1.125rem)] font-semibold text-foreground;
+		line-height: 1.35;
+		letter-spacing: -0.015em;
+	}
+	.sf-subheading {
+		@apply font-heading text-[0.875rem] font-semibold tracking-tight text-foreground;
+		line-height: 1.45;
+	}
+	.sf-body {
+		@apply font-sans text-[15px] font-normal text-muted-foreground;
+		line-height: 1.55;
+	}
+	.sf-body-strong {
+		@apply font-sans text-[15px] font-medium text-foreground;
+		line-height: 1.55;
+	}
+	.sf-meta {
+		@apply font-sans text-[0.8125rem] font-normal text-muted-foreground;
+		line-height: 1.45;
+	}
+	.sf-button-text {
+		@apply font-sans text-[15px] font-medium tracking-tight;
+		line-height: 1.4;
+	}
+	.app-topbar {
+		background-color: var(--topbar-bg);
+		border-bottom: 1px solid var(--topbar-border);
+	}
+	.gradient-text {
+		@apply bg-gradient-to-r from-blue-500/90 via-indigo-500/85 to-cyan-500/90 bg-clip-text text-transparent;
+	}
+	.agent-gradient-bg {
+		background-image: var(--agent-gradient);
+	}
+	/* bg-white auto-flips to the card color in dark mode */
+	.dark .bg-white {
+		background-color: var(--card);
+	}
+}
+
+/* BlockNote dark-mode theme — aligned with the SalesForge dark palette */
 .dark .bn-root[data-color-scheme="dark"] {
 	/* Editor canvas */
-	--bn-colors-editor-text: #f0f0f0;
+	--bn-colors-editor-text: #e8ecf3;
 	--bn-colors-editor-background: transparent;
 
 	/* Floating menus / slash menu / side menu dropdowns */
-	--bn-colors-menu-text: #f0f0f0;
-	--bn-colors-menu-background: #111111;
+	--bn-colors-menu-text: #e8ecf3;
+	--bn-colors-menu-background: #1b212c;
 
 	/* Tooltips */
-	--bn-colors-tooltip-text: #d0d0d0;
-	--bn-colors-tooltip-background: #1a1a1a;
+	--bn-colors-tooltip-text: #c5cad6;
+	--bn-colors-tooltip-background: #1a1f2a;
 
 	/* Hover state */
-	--bn-colors-hovered-text: #f0f0f0;
-	--bn-colors-hovered-background: #1e1e1e;
+	--bn-colors-hovered-text: #e8ecf3;
+	--bn-colors-hovered-background: #222833;
 
-	/* Selected state — lime accent */
-	--bn-colors-selected-text: #0a0a0a;
-	--bn-colors-selected-background: #9ed957;
+	/* Selected state — brand blue accent */
+	--bn-colors-selected-text: #f8fafc;
+	--bn-colors-selected-background: #3b82f6;
 
 	/* Disabled state */
-	--bn-colors-disabled-text: #555555;
-	--bn-colors-disabled-background: #1a1a1a;
+	--bn-colors-disabled-text: #6b7384;
+	--bn-colors-disabled-background: #1a1f2a;
 
 	/* Shadows and borders */
 	--bn-colors-shadow: rgba(0, 0, 0, 0.6);
-	--bn-colors-border: #2a2a2a;
+	--bn-colors-border: rgba(255, 255, 255, 0.075);
 
 	/* Side-menu drag handle */
-	--bn-colors-side-menu: #888888;
+	--bn-colors-side-menu: #949dad;
 }
 
 /* Make BlockNote side menu buttons smaller - Applied to all instances */

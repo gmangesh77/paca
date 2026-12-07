@@ -31,6 +31,7 @@ import {
 	searchQueryOptions,
 } from "@/lib/search-api";
 import { useGlobalSearchStore } from "@/lib/shortcuts/global-search-store";
+import { isMacPlatform } from "@/lib/shortcuts/keymap";
 
 /**
  * The sidebar's search entry. It only opens the dialog: the sidebar is
@@ -47,6 +48,7 @@ export function GlobalSearchButton({ className }: { className?: string }) {
 			<SidebarMenuItem>
 				<SidebarMenuButton
 					tooltip={t("search.button")}
+					aria-label={t("search.button")}
 					onClick={() => {
 						setOpenMobile(false);
 						setOpen(true);
@@ -54,7 +56,10 @@ export function GlobalSearchButton({ className }: { className?: string }) {
 					className={className}
 				>
 					<Search />
-					<span>{t("search.button")}</span>
+					<span className="flex-1 truncate">{t("search.button")}</span>
+					<kbd className="rounded border border-border bg-card px-1 font-sans text-[10px] font-medium text-muted-foreground group-data-[collapsible=icon]:hidden">
+						{isMacPlatform() ? "⌘K" : "Ctrl K"}
+					</kbd>
 				</SidebarMenuButton>
 			</SidebarMenuItem>
 		</SidebarMenu>

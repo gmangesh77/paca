@@ -13,7 +13,7 @@ export interface PaneWidthConfig {
 
 export const SIDEBAR_PANE: PaneWidthConfig = {
 	storageKey: "paca:sidebar-width",
-	defaultWidth: 256,
+	defaultWidth: 232,
 	minWidth: 200,
 	maxWidth: 480,
 	maxViewportRatio: 0.4,
