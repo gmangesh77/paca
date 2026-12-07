@@ -6,16 +6,19 @@ import {
 	redirect,
 	useRouterState,
 } from "@tanstack/react-router";
-import { type CSSProperties, lazy, Suspense, useEffect } from "react";
+import { Menu } from "lucide-react";
+import { lazy, Suspense, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 import { AppSidebar } from "@/components/app-shell/app-sidebar";
 import { GlobalSearchDialog } from "@/components/app-shell/global-search";
 import { NotificationBell } from "@/components/app-shell/notification-bell";
+import { ThemeModeButton } from "@/components/app-shell/theme-mode-button";
 import { RouteErrorComponent } from "@/components/route-error-boundary";
 import {
 	SidebarInset,
 	SidebarProvider,
-	SidebarTrigger,
+	useSidebar,
 } from "@/components/ui/sidebar";
 import { useNotificationCatchUp } from "@/hooks/use-notification-catch-up";
 import { onTokenRefreshed } from "@/lib/api-client";
@@ -23,7 +26,6 @@ import { isPasswordChangeRequired } from "@/lib/api-error";
 import { currentUserQueryOptions } from "@/lib/auth-api";
 import { isDoNotDisturbActive } from "@/lib/do-not-disturb";
 import { playNotificationSound } from "@/lib/notification-sound";
-import { SIDEBAR_PANE, usePaneWidth } from "@/lib/pane-width";
 import { PluginRegistryProvider } from "@/lib/plugins/registry";
 import { type PushSettings, pushSettingsQueryOptions } from "@/lib/push-api";
 import { ShortcutProvider } from "@/lib/shortcuts/provider";
@@ -33,7 +35,6 @@ import {
 	getSocket,
 	reconnectSocketIfDown,
 } from "@/lib/socket-client";
-import { cn } from "@/lib/utils";
 
 // Lazy: pulls in the chat thread and the agent/conversation stack, which
 // is otherwise dead weight on every authenticated page (dashboard, admin,
@@ -92,7 +93,6 @@ function AuthenticatedLayout() {
 	const queryClient = useQueryClient();
 	const { data: user } = useQuery(currentUserQueryOptions);
 	const pathname = useRouterState({ select: (s) => s.location.pathname });
-	const sidebarPane = usePaneWidth(SIDEBAR_PANE);
 	// Global agent chat is available everywhere except inside a project
 	// (project pages already mount their own project-scoped AIChatFloat, see
 	// routes/_authenticated/projects/$projectId.tsx) or on the global
@@ -166,26 +166,15 @@ function AuthenticatedLayout() {
 	return (
 		<PluginRegistryProvider>
 			<ShortcutProvider>
-				<SidebarProvider
-					className={cn(
-						"h-svh",
-						// Follow the pointer 1:1 while dragging the sidebar edge.
-						sidebarPane.dragging &&
-							"[&_[data-slot=sidebar-container]]:transition-none [&_[data-slot=sidebar-gap]]:transition-none",
-					)}
-					style={
-						{ "--sidebar-width": `${sidebarPane.width}px` } as CSSProperties
-					}
-				>
+				<SidebarProvider className="h-svh">
 					<AppSidebar />
 					<SidebarInset className="min-w-0 overflow-hidden">
 						<header className="app-topbar sticky top-0 z-10 flex h-[54px] shrink-0 items-center gap-2 px-4">
-							<SidebarTrigger className="-ml-1 text-muted-foreground hover:text-foreground transition-colors" />
-							{user && (
-								<div className="ml-auto">
-									<NotificationBell />
-								</div>
-							)}
+							<MobileMenuButton />
+							<div className="ml-auto flex items-center gap-1">
+								<ThemeModeButton />
+								{user && <NotificationBell />}
+							</div>
 						</header>
 						<div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
 							{/* Wraps only the routed content, not AppSidebar/header above —
@@ -214,5 +203,23 @@ function AuthenticatedLayout() {
 				)}
 			</ShortcutProvider>
 		</PluginRegistryProvider>
+	);
+}
+
+/** Topbar hamburger — only below 1024px, where the sidebar is a drawer. */
+function MobileMenuButton() {
+	const { t } = useTranslation("common");
+	const { toggleSidebar } = useSidebar();
+	const label = t("sidebar.toggleLabel");
+	return (
+		<button
+			type="button"
+			onClick={toggleSidebar}
+			aria-label={label}
+			title={label}
+			className="-ml-1 inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden"
+		>
+			<Menu className="size-4" strokeWidth={1.75} />
+		</button>
 	);
 }

@@ -17,6 +17,7 @@ import {
 	Bot,
 	CheckCircle2,
 	ChevronDown,
+	ChevronLeft,
 	ChevronRight,
 	Clock,
 	CornerLeftUp,
@@ -31,8 +32,6 @@ import {
 	KanbanSquare,
 	Lock,
 	MessageSquare,
-	Monitor,
-	Moon,
 	MoreHorizontal,
 	Pencil,
 	Plus,
@@ -42,7 +41,6 @@ import {
 	Settings,
 	Shield,
 	Sparkles,
-	Sun,
 	Trash2,
 	Users,
 	Workflow,
@@ -68,7 +66,6 @@ import {
 import { useManagedCopyLabel } from "@/components/projects/docs/managed-copy-banner";
 import { EntityAvatar } from "@/components/shared/entity-avatar";
 import { LoadMoreSentinel } from "@/components/shared/load-more-sentinel";
-import { PaneResizeHandle } from "@/components/shared/pane-resize-handle";
 import { Badge } from "@/components/ui/badge";
 import {
 	DropdownMenu,
@@ -100,7 +97,6 @@ import { toast } from "@/components/ui/toast";
 import { useBranding } from "@/hooks/use-branding";
 import { usePermissions } from "@/hooks/use-permissions";
 import { useProjectPermissions } from "@/hooks/use-project-permissions";
-import type { ThemeMode } from "@/hooks/use-theme-mode";
 import { useThemeMode } from "@/hooks/use-theme-mode";
 import { ApiErrorCode, getApiErrorCode } from "@/lib/api-error";
 import { currentUserQueryOptions } from "@/lib/auth-api";
@@ -119,7 +115,6 @@ import {
 } from "@/lib/doc-api";
 import { sprintsInfiniteQueryOptions, updateTask } from "@/lib/interaction-api";
 import { notifyError } from "@/lib/notify";
-import { SIDEBAR_PANE, usePaneWidth } from "@/lib/pane-width";
 import type { PluginNavRegistration } from "@/lib/plugin-api";
 import { ExtensionPoint } from "@/lib/plugins/extension-point";
 import { resolvePluginIcon } from "@/lib/plugins/icon-resolver";
@@ -1409,7 +1404,7 @@ function NavItem({
 				className={cn(
 					"relative transition-all duration-150",
 					isActive
-						? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
+						? "bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 						: NAV_ITEM_INACTIVE_CLASS,
 				)}
 			>
@@ -1537,6 +1532,7 @@ function ProjectNavItems({ projectId }: { projectId: string }) {
 
 	return (
 		<SidebarGroup>
+			{isRail && <div aria-hidden className="mx-3 my-2 h-px bg-border" />}
 			{!isRail && (
 				<SidebarGroupLabel
 					render={<button type="button" />}
@@ -1580,7 +1576,7 @@ function ProjectNavItems({ projectId }: { projectId: string }) {
 										className={cn(
 											"relative transition-all duration-150",
 											isActive
-												? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
+												? "bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 												: NAV_ITEM_INACTIVE_CLASS,
 										)}
 									>
@@ -1636,6 +1632,7 @@ function CollapsibleSidebarGroup({
 
 	return (
 		<SidebarGroup>
+			{isRail && <div aria-hidden className="mx-3 my-2 h-px bg-border" />}
 			{!isRail && (
 				<SidebarGroupLabel
 					render={<button type="button" />}
@@ -1695,7 +1692,7 @@ function PluginProjectPages({ projectId }: { projectId: string }) {
 								className={cn(
 									"relative transition-all duration-150",
 									isActive
-										? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
+										? "bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 										: NAV_ITEM_INACTIVE_CLASS,
 								)}
 							>
@@ -1945,6 +1942,7 @@ function ProjectInteractionsSection({ projectId }: { projectId: string }) {
 
 	return (
 		<SidebarGroup>
+			{isRail && <div aria-hidden className="mx-3 my-2 h-px bg-border" />}
 			{!isRail && (
 				<SidebarGroupLabel
 					render={<button type="button" />}
@@ -1974,7 +1972,7 @@ function ProjectInteractionsSection({ projectId }: { projectId: string }) {
 								className={cn(
 									"relative transition-all duration-150",
 									isTimelineActive
-										? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
+										? "bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 										: NAV_ITEM_INACTIVE_CLASS,
 								)}
 							>
@@ -1995,7 +1993,7 @@ function ProjectInteractionsSection({ projectId }: { projectId: string }) {
 								className={cn(
 									"relative transition-all duration-150",
 									isBacklogActive
-										? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
+										? "bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 										: NAV_ITEM_INACTIVE_CLASS,
 									dragOverInteractionId === "backlog" &&
 										"ring-2 ring-primary/40 bg-primary/5 text-primary",
@@ -2023,7 +2021,7 @@ function ProjectInteractionsSection({ projectId }: { projectId: string }) {
 										className={cn(
 											"relative transition-all duration-150",
 											isActive
-												? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
+												? "bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 												: NAV_ITEM_INACTIVE_CLASS,
 											dragOverInteractionId === sprint.id &&
 												"ring-2 ring-primary/40 bg-primary/5 text-primary",
@@ -2087,7 +2085,7 @@ function ProjectInteractionsSection({ projectId }: { projectId: string }) {
 													className={cn(
 														"relative transition-all duration-150",
 														isActive
-															? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
+															? "bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 															: NAV_ITEM_INACTIVE_CLASS,
 														dragOverInteractionId === sprint.id &&
 															"ring-2 ring-primary/40 bg-primary/5 text-primary",
@@ -2148,7 +2146,7 @@ function ProjectInteractionsSection({ projectId }: { projectId: string }) {
 													className={cn(
 														"relative transition-all duration-150",
 														isActive
-															? "rounded-lg bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
+															? "bg-primary/10 text-foreground font-medium [&_svg]:text-foreground"
 															: NAV_ITEM_INACTIVE_CLASS,
 													)}
 												>
@@ -2178,68 +2176,56 @@ function ProjectInteractionsSection({ projectId }: { projectId: string }) {
 	);
 }
 
-// ── Theme Switcher ─────────────────────────────────────────────────────────────
-const THEME_MODES = [
-	{ mode: "light" as ThemeMode, Icon: Sun, labelKey: "theme.light" },
-	{ mode: "dark" as ThemeMode, Icon: Moon, labelKey: "theme.dark" },
-	{ mode: "auto" as ThemeMode, Icon: Monitor, labelKey: "theme.auto" },
-] as const;
-
-function ThemeSwitcher() {
-	const { t } = useTranslation("appShell");
-	const { mode, set } = useThemeMode();
-	const cycle = () =>
-		set(mode === "light" ? "dark" : mode === "dark" ? "auto" : "light");
-	const CurrentIcon = mode === "light" ? Sun : mode === "dark" ? Moon : Monitor;
+// ── Collapsed-rail expand button ──────────────────────────────────────────────
+/** Rail (72px) header: small logo + chevron; a click expands the sidebar. */
+function SidebarExpandButton() {
+	const { t } = useTranslation("common");
+	const { t: tApp } = useTranslation("appShell");
+	const { toggleSidebar } = useSidebar();
+	const { resolvedMode } = useThemeMode();
+	const branding = useBranding();
+	const label = t("sidebar.toggleLabel");
 
 	return (
-		<>
-			{/* Collapsed: single cycling icon button with tooltip */}
-			<SidebarMenu className="hidden group-data-[collapsible=icon]:flex">
-				<SidebarMenuItem>
-					<SidebarMenuButton
-						tooltip={t("theme.cycleTooltip", { mode })}
-						onClick={cycle}
-					>
-						<CurrentIcon className="size-4" />
-					</SidebarMenuButton>
-				</SidebarMenuItem>
-			</SidebarMenu>
-
-			{/* Expanded: segmented 3-way control */}
-			<div className="flex items-center justify-between px-2 py-1.5 group-data-[collapsible=icon]:hidden">
-				<span className="text-xs font-medium text-muted-foreground tracking-wide">
-					{t("theme.label")}
-				</span>
-				<div className="flex items-center gap-0.5 rounded-md border border-border bg-muted p-0.5">
-					{THEME_MODES.map(({ mode: m, Icon, labelKey }) => (
-						<button
-							key={m}
-							type="button"
-							onClick={() => set(m)}
-							title={t(labelKey)}
-							className={cn(
-								"flex size-6 items-center justify-center rounded transition-all duration-150",
-								mode === m
-									? "bg-card text-foreground shadow-sm"
-									: "text-muted-foreground hover:text-foreground",
-							)}
-						>
-							<Icon className="size-3.5" />
-						</button>
-					))}
-				</div>
-			</div>
-		</>
+		<button
+			type="button"
+			onClick={toggleSidebar}
+			aria-label={label}
+			title={label}
+			className="mx-auto flex h-9 items-center gap-0.5 rounded-lg px-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+		>
+			<img
+				src={
+					branding?.logo_thumb_url ??
+					branding?.logo_url ??
+					(resolvedMode === "dark" ? "/paca-logo-dark.svg" : "/paca-logo.svg")
+				}
+				alt={tApp("brand.logoAlt")}
+				className="size-6 shrink-0"
+			/>
+			<ChevronRight className="size-3.5" strokeWidth={1.75} />
+		</button>
 	);
 }
 
 // ── App Sidebar ────────────────────────────────────────────────────────────────
 export function AppSidebar() {
 	const { t } = useTranslation("appShell");
-	const { t: tShared } = useTranslation("shared");
-	const { state: sidebarState, isMobile } = useSidebar();
-	const sidebarPane = usePaneWidth(SIDEBAR_PANE);
+	const { t: tCommon } = useTranslation("common");
+	const {
+		state: sidebarState,
+		isMobile,
+		toggleSidebar,
+		setOpenMobile,
+	} = useSidebar();
+	const isRail = sidebarState === "collapsed" && !isMobile;
+	const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+	// Mobile drawer: close it once a nav link has taken the user to a new page.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: run on route change only
+	useEffect(() => {
+		setOpenMobile(false);
+	}, [pathname]);
 	const { hasPermission } = usePermissions();
 	const { projectId } = useParams({ strict: false });
 	const { data: user } = useQuery(currentUserQueryOptions);
@@ -2300,15 +2286,30 @@ export function AppSidebar() {
 		<Sidebar collapsible="icon">
 			<SidebarHeader className="gap-0 p-0">
 				{/* Brand row — SalesForge: 54px tall, bottom border */}
-				<div className="flex h-[54px] shrink-0 items-center border-b border-border px-3">
-					<SidebarMenu>
-						<SidebarMenuItem>
-							<ProjectSwitcher
-								currentProjectId={projectId}
-								canCreate={canCreateProject}
-							/>
-						</SidebarMenuItem>
-					</SidebarMenu>
+				<div className="flex h-[54px] shrink-0 items-center justify-between gap-1 border-b border-border px-3">
+					{isRail ? (
+						<SidebarExpandButton />
+					) : (
+						<>
+							<SidebarMenu className="min-w-0">
+								<SidebarMenuItem>
+									<ProjectSwitcher
+										currentProjectId={projectId}
+										canCreate={canCreateProject}
+									/>
+								</SidebarMenuItem>
+							</SidebarMenu>
+							<button
+								type="button"
+								onClick={toggleSidebar}
+								aria-label={tCommon("sidebar.toggleLabel")}
+								title={tCommon("sidebar.toggleLabel")}
+								className="flex size-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+							>
+								<ChevronLeft className="size-4" strokeWidth={1.75} />
+							</button>
+						</>
+					)}
 				</div>
 				{user && (
 					<div className="px-2 pt-2">
@@ -2358,61 +2359,61 @@ export function AppSidebar() {
 						<ExtensionPoint point="sidebar.general.section" />
 						{/* Admin section */}
 						{showAdminSection ? (
-							<SidebarGroup>
-								<SidebarGroupLabel>{t("nav.administration")}</SidebarGroupLabel>
-								<SidebarGroupContent>
-									<SidebarMenu>
-										{canAccessGlobalRoles ? (
-											<NavItem
-												to="/admin/global-roles"
-												icon={Shield}
-												label={t("nav.globalRoles")}
-											/>
-										) : null}
-										{canAccessUsers ? (
-											<NavItem
-												to="/admin/users"
-												icon={Users}
-												label={t("nav.users")}
-											/>
-										) : null}
-										{canAccessGlobalAgents ? (
-											<NavItem
-												to="/admin/agents"
-												icon={Bot}
-												label={t("nav.agents")}
-											/>
-										) : null}
-										{canAccessServiceAccounts ? (
-											<NavItem
-												to="/admin/service-accounts"
-												icon={ServerCog}
-												label={t("nav.serviceAccounts")}
-											/>
-										) : null}
-										{canAccessPlugins ? (
-											<NavItem
-												to="/admin/plugins"
-												icon={Puzzle}
-												label={t("nav.plugins")}
-												exact
-											/>
-										) : null}
-										{canAccessSettings ? (
-											<NavItem
-												to="/admin/settings"
-												icon={Settings}
-												label={t("nav.settings")}
-											/>
-										) : null}
+							<CollapsibleSidebarGroup
+								storageKey="paca:sidebar-admin-collapsed"
+								label={t("nav.administration")}
+							>
+								<SidebarMenu>
+									{canAccessGlobalRoles ? (
 										<NavItem
-											to="/admin/changelog"
-											icon={Sparkles}
-											label={t("nav.changelog")}
+											to="/admin/global-roles"
+											icon={Shield}
+											label={t("nav.globalRoles")}
 										/>
-									</SidebarMenu>
-								</SidebarGroupContent>
-							</SidebarGroup>
+									) : null}
+									{canAccessUsers ? (
+										<NavItem
+											to="/admin/users"
+											icon={Users}
+											label={t("nav.users")}
+										/>
+									) : null}
+									{canAccessGlobalAgents ? (
+										<NavItem
+											to="/admin/agents"
+											icon={Bot}
+											label={t("nav.agents")}
+										/>
+									) : null}
+									{canAccessServiceAccounts ? (
+										<NavItem
+											to="/admin/service-accounts"
+											icon={ServerCog}
+											label={t("nav.serviceAccounts")}
+										/>
+									) : null}
+									{canAccessPlugins ? (
+										<NavItem
+											to="/admin/plugins"
+											icon={Puzzle}
+											label={t("nav.plugins")}
+											exact
+										/>
+									) : null}
+									{canAccessSettings ? (
+										<NavItem
+											to="/admin/settings"
+											icon={Settings}
+											label={t("nav.settings")}
+										/>
+									) : null}
+									<NavItem
+										to="/admin/changelog"
+										icon={Sparkles}
+										label={t("nav.changelog")}
+									/>
+								</SidebarMenu>
+							</CollapsibleSidebarGroup>
 						) : null}
 						{/* Plugin-contributed admin pages get their own sidebar section,
 						   separate from core workspace administration. */}
@@ -2432,23 +2433,12 @@ export function AppSidebar() {
 
 			{/* Footer: theme toggle + user menu (language selector lives in the user menu) */}
 			<SidebarFooter className="gap-1 border-t border-border pb-3">
-				<ThemeSwitcher />
 				<UserMenu />
 			</SidebarFooter>
 
-			{/* One gesture per edge: while open the edge only resizes (collapse
-			   with the header toggle); the click-to-toggle rail exists only
-			   while collapsed, to bring the sidebar back. */}
+			{/* Fixed widths (232px / 72px): no drag-to-resize. While collapsed,
+			   the click-to-toggle edge rail brings the sidebar back. */}
 			{sidebarState === "collapsed" && <SidebarRail />}
-			{!isMobile && sidebarState === "expanded" && (
-				<PaneResizeHandle
-					config={SIDEBAR_PANE}
-					pane={sidebarPane}
-					label={tShared("paneResize.sidebar")}
-					edge="right"
-					testId="sidebar-resize-handle"
-				/>
-			)}
 		</Sidebar>
 	);
 }
