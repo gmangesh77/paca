@@ -175,7 +175,11 @@ export function TaskStatusFormDialog({
 								<SelectValue>{STATUS_CATEGORY_LABELS[category]}</SelectValue>
 							</SelectTrigger>
 							<SelectContent>
-								{STATUS_CATEGORIES.map((cat) => (
+								{STATUS_CATEGORIES.filter(
+									(cat) =>
+										(cat !== "backlog" && cat !== "refinement") ||
+										cat === category,
+								).map((cat) => (
 									<SelectItem key={cat} value={cat}>
 										{STATUS_CATEGORY_LABELS[cat]}
 									</SelectItem>
