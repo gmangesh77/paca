@@ -9,25 +9,37 @@ import {
 	ArrowRight,
 	Bot,
 	FolderKanban,
-	GitMerge,
 	Layers,
 	Plus,
 	Users,
-	Zap,
 } from "lucide-react";
 import { type ComponentType, type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AssignedTasksList } from "@/components/home/assigned-tasks-list";
-import { summarizeDueDates } from "@/components/home/due-dates";
+import { BoardShowcase } from "@/components/home/board-showcase";
+import { AiTicketBar } from "@/components/home/dashboard/ai-ticket-bar";
+import { AttentionList } from "@/components/home/dashboard/attention-list";
+import { HomeHero } from "@/components/home/dashboard/home-hero";
+import { NewTicketDialog } from "@/components/home/dashboard/new-ticket-dialog";
+import { PulseFeed } from "@/components/home/dashboard/pulse-feed";
+import { SprintHealthCard } from "@/components/home/dashboard/sprint-health-card";
+import { StartHereCard } from "@/components/home/dashboard/start-here-card";
+import type { Stage } from "@/components/home/dashboard/types";
+import { useHomeDashboard } from "@/components/home/dashboard/use-home-dashboard";
+import { WorkflowStrip } from "@/components/home/dashboard/workflow-strip";
 import { DueSoonCard } from "@/components/home/due-soon-card";
+import { FeatureRow } from "@/components/home/feature-row";
 import { LegacyPluginsBanner } from "@/components/home/LegacyPluginsBanner";
+import {
+	OnboardingChecklist,
+	type OnboardingStep,
+} from "@/components/home/onboarding-checklist";
 import { Sparkline, weekDelta } from "@/components/home/sparkline";
 import { UpdateBanner } from "@/components/home/UpdateBanner";
 import { WaitingTasksList } from "@/components/home/waiting-tasks-list";
 import { EntityAvatar } from "@/components/shared/entity-avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
 	Dialog,
 	DialogClose,
@@ -39,7 +51,6 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { usePermissions } from "@/hooks/use-permissions";
@@ -366,6 +377,7 @@ function StatCard({
 	iconClass,
 	trend,
 	increaseIsGood = true,
+	to,
 }: {
 	icon: ComponentType<{ className?: string }>;
 	label: string;
@@ -376,42 +388,49 @@ function StatCard({
 	trend?: number[];
 	/** Whether a rising trend is good news (projects) or bad (open tasks). */
 	increaseIsGood?: boolean;
+	/** Makes the whole card a link to the matching list. */
+	to?: "/my-work" | "/admin/users" | "/admin/agents";
 }) {
 	const { t, i18n } = useTranslation("shared");
 	const delta = trend ? weekDelta(trend) : null;
-	const hasChart = trend !== undefined && trend.length > 1;
+	// A flat series (all zeros in a new workspace) carries no information, so
+	// neither the line nor a "no change" badge is drawn for it.
+	const hasChart =
+		trend !== undefined && trend.length > 1 && new Set(trend).size > 1;
 
-	return (
-		<Card className="border-border/60 py-0">
-			<CardContent className="flex items-center gap-3.5 p-4">
+	const card = (
+		<Card
+			className={cn(
+				"rounded-2xl border-border/60 bg-card py-0 shadow-xl shadow-black/10",
+				to &&
+					"transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md hover:shadow-primary/5",
+			)}
+		>
+			<CardContent className="flex items-center gap-4 p-5">
 				<div
-					className={`flex size-9 shrink-0 items-center justify-center rounded-[10px] ${iconClass}`}
+					className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${iconClass}`}
 				>
 					<Icon className="size-4" />
 				</div>
 				<div className="min-w-0 flex-1">
 					<div className="flex items-center gap-2">
-						<p className="font-mono text-2xl font-semibold leading-none tracking-tight tabular-nums">
+						<p className="font-mono text-4xl font-semibold leading-none tracking-tight tabular-nums">
 							{value}
 						</p>
-						{delta !== null ? (
+						{delta !== null && delta !== 0 ? (
 							<span
 								className={cn(
 									"truncate rounded px-1.5 py-px text-[11px] font-medium tabular-nums",
-									delta === 0
-										? "bg-muted text-muted-foreground"
-										: delta > 0 === increaseIsGood
-											? "bg-primary/10 text-primary"
-											: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+									delta > 0 === increaseIsGood
+										? "bg-primary/10 text-primary"
+										: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
 								)}
 							>
-								{delta === 0
-									? t("home.stats.noChange")
-									: t("home.stats.delta", {
-											value: new Intl.NumberFormat(i18n.language, {
-												signDisplay: "always",
-											}).format(delta),
-										})}
+								{t("home.stats.delta", {
+									value: new Intl.NumberFormat(i18n.language, {
+										signDisplay: "always",
+									}).format(delta),
+								})}
 							</span>
 						) : null}
 					</div>
@@ -430,30 +449,18 @@ function StatCard({
 			</CardContent>
 		</Card>
 	);
-}
 
-const GETTING_STARTED = [
-	{
-		step: 1,
-		titleKey: "home.gettingStarted.steps.createProject.title",
-		descriptionKey: "home.gettingStarted.steps.createProject.description",
-	},
-	{
-		step: 2,
-		titleKey: "home.gettingStarted.steps.inviteTeam.title",
-		descriptionKey: "home.gettingStarted.steps.inviteTeam.description",
-	},
-	{
-		step: 3,
-		titleKey: "home.gettingStarted.steps.configureAgent.title",
-		descriptionKey: "home.gettingStarted.steps.configureAgent.description",
-	},
-	{
-		step: 4,
-		titleKey: "home.gettingStarted.steps.runSprint.title",
-		descriptionKey: "home.gettingStarted.steps.runSprint.description",
-	},
-] as const;
+	return to ? (
+		<Link
+			to={to}
+			className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+		>
+			{card}
+		</Link>
+	) : (
+		card
+	);
+}
 
 function Dot() {
 	return (
@@ -498,6 +505,9 @@ function HomePage() {
 	);
 	const { hasPermission } = usePermissions();
 	const [createOpen, setCreateOpen] = useState(false);
+	const [ticketOpen, setTicketOpen] = useState(false);
+	const [stage, setStage] = useState<Stage | null>(null);
+	const dashboard = useHomeDashboard();
 
 	const canCreate = hasPermission("projects:create");
 	const canManageAgents = hasPermission("agents:write");
@@ -509,10 +519,6 @@ function HomePage() {
 	const assignedTasks = useMemo(
 		() => assignedData?.pages.flatMap((p) => p.items) ?? [],
 		[assignedData],
-	);
-	const dueSummary = useMemo(
-		() => summarizeDueDates(assignedTasks),
-		[assignedTasks],
 	);
 	const projectCount = projectsData?.pages[0]?.total ?? 0;
 	const openTaskCount = workspaceStats?.open_task_count ?? 0;
@@ -539,75 +545,45 @@ function HomePage() {
 		day: "numeric",
 	});
 
+	const onboardingSteps: OnboardingStep[] = [
+		{
+			id: "createProject",
+			done: projectCount > 0,
+			action: canCreate
+				? { kind: "button", onClick: () => setCreateOpen(true) }
+				: undefined,
+		},
+		{
+			id: "inviteTeam",
+			done: teamMemberCount > 1,
+			action: { kind: "link", to: "/admin/users" },
+		},
+		{
+			id: "configureAgent",
+			done: aiAgentCount > 0,
+			action: canManageAgents
+				? { kind: "link", to: "/admin/agents", create: true }
+				: undefined,
+		},
+		{ id: "runSprint", done: false },
+	];
+
 	return (
 		<div className="flex flex-col">
 			<UpdateBanner />
 			<LegacyPluginsBanner />
-			{/* Compact header: greeting plus what needs attention today */}
-			<header className="flex flex-col gap-3 border-b border-border/50 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
-				<div className="min-w-0">
-					<h1 className="font-[Syne] text-2xl font-bold tracking-tight leading-tight">
-						{greeting},{" "}
-						<span
-							className="bg-clip-text text-transparent"
-							style={{
-								backgroundImage:
-									"linear-gradient(135deg, var(--color-primary) 0%, color-mix(in oklch, var(--color-primary) 70%, var(--color-secondary)) 100%)",
-							}}
-						>
-							{displayName}
-						</span>
-					</h1>
-					<p className="mt-1 text-sm text-muted-foreground">
-						{projectCount > 0 ? (
-							<>
-								<span>{today}</span>
-								<Dot />
-								<span>
-									{assignedTasks.length === 0
-										? t("home.summary.noneAssigned")
-										: t("home.summary.assigned", {
-												count: assignedTasks.length,
-												formatted: assignedLabel,
-											})}
-								</span>
-								{dueSummary.overdue > 0 ? (
-									<>
-										<Dot />
-										<span className="font-medium text-destructive">
-											{t("home.summary.overdue", {
-												count: dueSummary.overdue,
-											})}
-										</span>
-									</>
-								) : null}
-								{dueSummary.dueThisWeek > 0 ? (
-									<>
-										<Dot />
-										<span className="font-medium text-amber-600 dark:text-amber-400">
-											{t("home.summary.dueThisWeek", {
-												count: dueSummary.dueThisWeek,
-											})}
-										</span>
-									</>
-								) : null}
-							</>
-						) : (
-							t("home.hero.subtitleEmpty")
-						)}
-					</p>
-				</div>
-				{canCreate ? (
-					<Button
-						size="sm"
-						className="shrink-0 gap-1.5 self-start shadow-sm shadow-primary/20 sm:self-auto"
-						onClick={() => setCreateOpen(true)}
-					>
-						<Plus className="size-3.5" />
-						{t("home.hero.newProject")}
-					</Button>
-				) : null}
-			</header>
+			<HomeHero
+				greeting={greeting}
+				name={displayName}
+				today={today}
+				mode={projectCount > 0 ? "active" : "empty"}
+				summary={dashboard.summary}
+				loading={dashboard.isLoading}
+				canCreate={canCreate}
+				onPrimary={() =>
+					projectCount > 0 ? setTicketOpen(true) : setCreateOpen(true)
+				}
+			/>
 
 			<div className="flex flex-col gap-6 p-6">
 				{/* Stats row */}
@@ -639,6 +615,7 @@ function HomePage() {
 						iconClass="bg-primary/10 text-primary"
 						trend={trend?.open_tasks}
 						increaseIsGood={false}
+						to="/my-work"
 					/>
 					<StatCard
 						icon={Users}
@@ -647,6 +624,7 @@ function HomePage() {
 						sub={t("home.stats.teamMembers.sub")}
 						iconClass="bg-muted text-muted-foreground"
 						trend={trend?.team_members}
+						to="/admin/users"
 					/>
 					<StatCard
 						icon={Bot}
@@ -674,12 +652,38 @@ function HomePage() {
 							)
 						}
 						iconClass="bg-muted text-muted-foreground"
+						to={aiAgentCount > 0 ? "/admin/agents" : undefined}
 					/>
 				</div>
 
 				{projectCount > 0 ? (
-					<div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+					<>
+						<AiTicketBar
+							projects={dashboard.projects}
+							canCreate={canCreate}
+							suggestedAssignee={displayName}
+						/>
+						<WorkflowStrip
+							stats={dashboard.stageStats}
+							active={stage}
+							loading={dashboard.isLoading}
+							onToggle={(next) =>
+								setStage((cur) => (cur === next ? null : next))
+							}
+						/>
+					</>
+				) : null}
+				{projectCount > 0 ? (
+					<div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
 						<div className="flex min-w-0 flex-col gap-6">
+							<AttentionList
+								tickets={dashboard.tickets}
+								stage={stage}
+								loading={dashboard.isLoading}
+								error={dashboard.isError}
+								onRetry={dashboard.refetch}
+								onShowAll={() => setStage(null)}
+							/>
 							{/* My Tasks — assigned to the current user across every project */}
 							<section>
 								<SectionHeading
@@ -701,9 +705,19 @@ function HomePage() {
 						</div>
 
 						<aside className="flex flex-col gap-6">
+							<StartHereCard
+								startHere={dashboard.startHere}
+								loading={dashboard.isLoading}
+							/>
+							<SprintHealthCard />
+							<PulseFeed
+								entries={dashboard.pulse.entries}
+								loading={dashboard.pulse.isLoading}
+								error={dashboard.pulse.isError}
+							/>
 							<DueSoonCard />
 
-							<section className="rounded-xl border border-border/60 bg-card">
+							<section className="rounded-2xl border border-border/60 bg-card shadow-sm">
 								<header className="flex items-start justify-between gap-2 px-4 pt-4 pb-2">
 									<div>
 										<h2 className="font-[Syne] text-sm font-bold tracking-tight">
@@ -751,201 +765,26 @@ function HomePage() {
 						</aside>
 					</div>
 				) : (
-					<div className="grid gap-6 lg:grid-cols-[1fr_300px]">
-						{/* Getting started checklist */}
-						<Card className="border-border/60">
-							<CardHeader className="pb-1">
-								<div className="flex items-center justify-between">
-									<CardTitle className="font-[Syne] text-base font-semibold">
-										{t("home.gettingStarted.title")}
-									</CardTitle>
-									<Badge
-										variant="outline"
-										className="text-xs font-mono tabular-nums border-border/70"
-									>
-										{t("home.gettingStarted.progress", {
-											completed: 0,
-											total: 4,
-										})}
-									</Badge>
-								</div>
-								<p className="text-xs text-muted-foreground">
-									{t("home.gettingStarted.subtitle")}
-								</p>
-							</CardHeader>
-							<CardContent className="pt-3">
-								<ol className="space-y-1">
-									{GETTING_STARTED.map(({ step, titleKey, descriptionKey }) => {
-										const isActionable = step === 1 && canCreate;
-										const isLocked = step > 1;
-										const inner = (
-											<>
-												<div className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 border border-primary/20 font-mono text-xs font-bold text-primary tabular-nums">
-													{step}
-												</div>
-												<div className="min-w-0 flex-1">
-													<p className="text-sm font-medium">{t(titleKey)}</p>
-													<p className="mt-0.5 text-xs text-muted-foreground">
-														{t(descriptionKey)}
-													</p>
-												</div>
-												<ArrowRight
-													className={cn(
-														"mt-1 size-3.5 shrink-0 text-muted-foreground/90 transition-all",
-														isActionable &&
-															"group-hover:translate-x-0.5 group-hover:text-primary/50",
-													)}
-												/>
-											</>
-										);
-										return (
-											<li key={step}>
-												{isActionable ? (
-													<button
-														type="button"
-														onClick={() => setCreateOpen(true)}
-														className="group flex w-full items-start gap-3.5 rounded-xl border border-border/60 bg-muted/20 px-4 py-3.5 text-left transition-all hover:bg-muted/50 hover:border-primary/20"
-													>
-														{inner}
-													</button>
-												) : (
-													<div
-														className={cn(
-															"flex items-start gap-3.5 rounded-xl border border-border/60 bg-muted/20 px-4 py-3.5",
-															isLocked && "opacity-50",
-														)}
-													>
-														{inner}
-													</div>
-												)}
-												{step < 4 && (
-													<div className="my-0.5 ml-7 h-1.5 w-px bg-linear-to-b from-border/60 to-transparent" />
-												)}
-											</li>
-										);
-									})}
-								</ol>
-							</CardContent>
-						</Card>
-
-						{/* Right column: Quick actions + About */}
-						<div className="flex flex-col gap-6">
-							<Card className="border-border/60">
-								<CardHeader className="pb-2">
-									<CardTitle className="font-[Syne] text-base font-semibold">
-										{t("home.quickActions.title")}
-									</CardTitle>
-								</CardHeader>
-								<CardContent className="pt-0">
-									<div className="space-y-2">
-										{[
-											...(canCreate
-												? [
-														{
-															icon: FolderKanban,
-															label: t("home.quickActions.newProject.label"),
-															description: t(
-																"home.quickActions.newProject.description",
-															),
-															onClick: () => setCreateOpen(true),
-														},
-													]
-												: []),
-											{
-												icon: Users,
-												label: t("home.quickActions.inviteTeam.label"),
-												description: t(
-													"home.quickActions.inviteTeam.description",
-												),
-												onClick: undefined,
-											},
-											{
-												icon: Bot,
-												label: t("home.quickActions.addAiAgent.label"),
-												description: t(
-													"home.quickActions.addAiAgent.description",
-												),
-												onClick: undefined,
-											},
-										].map(({ icon: Icon, label, description, onClick }) => (
-											<button
-												key={label}
-												type="button"
-												onClick={onClick}
-												disabled={!onClick}
-												className={cn(
-													"group flex w-full items-center gap-3 rounded-xl border border-border/50 bg-background/50 px-3.5 py-3 text-left transition-all",
-													onClick
-														? "cursor-pointer hover:border-primary/30 hover:bg-primary/5 hover:shadow-sm hover:shadow-primary/5"
-														: "cursor-default opacity-50",
-												)}
-											>
-												<div
-													className={cn(
-														"flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors",
-														onClick && "group-hover:bg-primary/20",
-													)}
-												>
-													<Icon className="size-4" />
-												</div>
-												<div className="min-w-0 flex-1">
-													<p className="text-sm font-medium leading-none">
-														{label}
-													</p>
-													<p className="mt-1 text-xs text-muted-foreground">
-														{description}
-													</p>
-												</div>
-												<ArrowRight
-													className={cn(
-														"size-3.5 shrink-0 text-muted-foreground/90 transition-all",
-														onClick &&
-															"group-hover:translate-x-0.5 group-hover:text-primary/60",
-													)}
-												/>
-											</button>
-										))}
-									</div>
-								</CardContent>
-							</Card>
-
-							<Card className="relative overflow-hidden border-border/60">
-								<div className="absolute inset-x-0 top-0 h-px bg-primary/30" />
-								<div className="pointer-events-none absolute -bottom-8 -right-8 size-32 rounded-full bg-primary/5" />
-								<CardContent className="relative p-5">
-									<div className="mb-2 flex items-center gap-2">
-										<Zap className="size-3.5 text-primary" />
-										<p className="font-[Syne] text-xs font-bold uppercase tracking-widest text-primary">
-											{t("home.about.title")}
-										</p>
-									</div>
-									<p className="text-sm leading-relaxed text-foreground/80">
-										{t("home.about.descriptionLead")}{" "}
-										<span className="font-semibold text-foreground">
-											{t("home.about.workflow")}
-										</span>{" "}
-										{t("home.about.descriptionTrail")}
-									</p>
-									<Separator className="my-3 opacity-50" />
-									<div className="flex items-center gap-2">
-										<GitMerge className="size-3.5 text-muted-foreground" />
-										<a
-											href="https://github.com/Paca-AI/paca"
-											target="_blank"
-											rel="noopener noreferrer"
-											className="text-xs text-muted-foreground transition-colors hover:text-foreground"
-										>
-											{t("home.about.openSource")}
-										</a>
-									</div>
-								</CardContent>
-							</Card>
+					<>
+						<div className="grid items-start gap-x-3 gap-y-6 xl:grid-cols-4">
+							<div className="xl:col-span-2">
+								<OnboardingChecklist steps={onboardingSteps} />
+							</div>
+							<div className="xl:col-span-2">
+								<BoardShowcase />
+							</div>
 						</div>
-					</div>
+						<FeatureRow />
+					</>
 				)}
 			</div>
 
 			<CreateProjectDialog open={createOpen} onOpenChange={setCreateOpen} />
+			<NewTicketDialog
+				open={ticketOpen}
+				onOpenChange={setTicketOpen}
+				projects={dashboard.projects}
+			/>
 		</div>
 	);
 }
