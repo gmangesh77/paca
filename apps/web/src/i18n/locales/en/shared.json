@@ -144,7 +144,11 @@
 			"newShort": "New",
 			"newProjectCard": "New project",
 			"loadMore": "Load more projects",
-			"loadingMore": "Loading more…"
+			"loadingMore": "Loading more…",
+			"pagination": "Project pages",
+			"newer": "Newer projects",
+			"older": "Older projects",
+			"range": "{{from}}–{{to}} of {{total}}"
 		},
 		"projectCard": {
 			"noDescription": "No description"
@@ -168,7 +172,7 @@
 				},
 				"runSprint": {
 					"title": "Run your first sprint",
-					"description": "Move tasks from Backlog to In progress, In review and Done."
+					"description": "Move tasks from To do to In progress, In review and Done."
 				}
 			},
 			"start": "Start"
@@ -191,7 +195,7 @@
 		"about": {
 			"title": "How FlowZen works",
 			"descriptionLead": "Combine human creativity with AI speed on a shared scrumban board. Tasks flow through",
-			"workflow": "Backlog → In progress → In review → Done",
+			"workflow": "To do → In progress → In review → Done",
 			"descriptionTrail": "with full transparency over who — human or AI — did what.",
 			"openSource": "Open source · Apache-2.0"
 		},
@@ -228,7 +232,7 @@
 		},
 		"boardPreview": {
 			"label": "Animated preview of a task moving from To do to In progress to Done",
-			"caption": "Tickets move from Backlog to Done on one shared board, whether a person or an AI agent does the work.",
+			"caption": "Tickets move from To do to Done on one shared board, whether a person or an AI agent does the work.",
 			"columns": {
 				"todo": "To do",
 				"inProgress": "In progress",
@@ -292,11 +296,12 @@
 				"label": "Workflow stages",
 				"filterBy": "Filter tickets by {{stage}}",
 				"sample": "Sample count",
+				"note": "To do, In progress and In review count tickets nobody is assigned to. Done counts every finished ticket.",
 				"unavailable": "Couldn't load the count"
 			},
 			"stages": {
 				"plan": {
-					"name": "Backlog",
+					"name": "To do",
 					"hint": "Not started yet"
 				},
 				"act": {
@@ -385,7 +390,7 @@
 				"exampleNote": "This is example data, not your tickets."
 			},
 			"pulse": {
-				"title": "Human + AI pulse",
+				"title": "Recent activity",
 				"empty": "No recent activity.",
 				"error": "Couldn't load activity.",
 				"person": "Person",
@@ -414,7 +419,7 @@
 				},
 				"cycle": {
 					"title": "A clear path from idea to done",
-					"text": "Every ticket moves through Backlog, In progress, In review and Done, so everyone can see where work stands."
+					"text": "Every ticket moves through To do, In progress, In review and Done, so everyone can see where work stands."
 				},
 				"openSource": {
 					"title": "Open source, yours to run",

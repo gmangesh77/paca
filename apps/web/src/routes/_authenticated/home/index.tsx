@@ -8,6 +8,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
 	ArrowRight,
 	Bot,
+	ChevronLeft,
+	ChevronRight,
 	FolderKanban,
 	Layers,
 	Plus,
@@ -420,7 +422,7 @@ function StatCard({
 						{delta !== null && delta !== 0 ? (
 							<span
 								className={cn(
-									"truncate rounded px-1.5 py-px text-[11px] font-medium tabular-nums",
+									"shrink-0 whitespace-nowrap rounded px-1.5 py-px text-[11px] font-medium tabular-nums",
 									delta > 0 === increaseIsGood
 										? "bg-primary/10 text-primary"
 										: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
@@ -487,6 +489,9 @@ function SectionHeading({
 	);
 }
 
+/** Projects shown per page in the Projects card. */
+const PROJECTS_PAGE_SIZE = 3;
+
 // ── Home Page ─────────────────────────────────────────────────────────────────
 
 function HomePage() {
@@ -507,6 +512,8 @@ function HomePage() {
 	const [createOpen, setCreateOpen] = useState(false);
 	const [ticketOpen, setTicketOpen] = useState(false);
 	const [stage, setStage] = useState<Stage | null>(null);
+	// Local state on purpose: a refresh starts again at the newest projects.
+	const [projectPage, setProjectPage] = useState(0);
 	// "Needs your attention" is an admin view: workspace admins and super-admins
 	// (the same permissions that open the Administration area).
 	const isAdmin =
@@ -521,6 +528,21 @@ function HomePage() {
 	const projects = useMemo(
 		() => projectsData?.pages.flatMap((p) => p.items) ?? [],
 		[projectsData],
+	);
+	const newestProjects = useMemo(
+		() =>
+			[...projects].sort((a, b) => b.created_at.localeCompare(a.created_at)),
+		[projects],
+	);
+	const projectPageCount = Math.max(
+		1,
+		Math.ceil(newestProjects.length / PROJECTS_PAGE_SIZE),
+	);
+	const currentProjectPage = Math.min(projectPage, projectPageCount - 1);
+	const projectFrom = currentProjectPage * PROJECTS_PAGE_SIZE;
+	const visibleProjects = newestProjects.slice(
+		projectFrom,
+		projectFrom + PROJECTS_PAGE_SIZE,
 	);
 	const assignedTasks = useMemo(
 		() => assignedData?.pages.flatMap((p) => p.items) ?? [],
@@ -594,7 +616,7 @@ function HomePage() {
 
 			<div className="flex flex-col gap-6 p-6">
 				{/* Stats row */}
-				<div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+				<div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
 					<StatCard
 						icon={FolderKanban}
 						label={t("home.stats.projects.label")}
@@ -747,24 +769,58 @@ function HomePage() {
 									) : null}
 								</header>
 								<div className="px-2 pb-2">
-									{projects.map((project) => (
+									{visibleProjects.map((project) => (
 										<ProjectRow key={project.id} project={project} />
 									))}
 								</div>
-								{hasNextPage ? (
-									<button
-										type="button"
-										disabled={isFetchingNextPage}
-										onClick={() => fetchNextPage()}
-										className="flex w-full items-center justify-center gap-1.5 border-t border-border/50 py-2.5 text-xs font-medium text-muted-foreground/90 transition-all duration-150 hover:bg-primary/5 hover:text-primary disabled:opacity-50"
+								{projectCount > PROJECTS_PAGE_SIZE ? (
+									<nav
+										aria-label={t("home.projectsSection.pagination")}
+										className="flex items-center justify-between border-t border-border/50 px-4 py-2.5"
 									>
-										{isFetchingNextPage ? (
-											<Spinner aria-hidden="true" className="size-3" />
-										) : null}
-										{isFetchingNextPage
-											? t("home.projectsSection.loadingMore")
-											: t("home.projectsSection.loadMore")}
-									</button>
+										<span
+											className="text-xs text-muted-foreground"
+											aria-live="polite"
+										>
+											{t("home.projectsSection.range", {
+												from: projectFrom + 1,
+												to: projectFrom + visibleProjects.length,
+												total: projectCount,
+											})}
+										</span>
+										<div className="flex items-center gap-1">
+											<button
+												type="button"
+												aria-label={t("home.projectsSection.newer")}
+												disabled={currentProjectPage === 0}
+												onClick={() => setProjectPage(currentProjectPage - 1)}
+												className="flex size-7 items-center justify-center rounded-md border border-border/70 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:pointer-events-none disabled:opacity-40"
+											>
+												<ChevronLeft className="size-4" aria-hidden="true" />
+											</button>
+											<button
+												type="button"
+												aria-label={t("home.projectsSection.older")}
+												disabled={
+													isFetchingNextPage ||
+													(currentProjectPage >= projectPageCount - 1 &&
+														!hasNextPage)
+												}
+												onClick={() => {
+													if (
+														currentProjectPage >= projectPageCount - 2 &&
+														hasNextPage
+													) {
+														fetchNextPage();
+													}
+													setProjectPage(currentProjectPage + 1);
+												}}
+												className="flex size-7 items-center justify-center rounded-md border border-border/70 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:pointer-events-none disabled:opacity-40"
+											>
+												<ChevronRight className="size-4" aria-hidden="true" />
+											</button>
+										</div>
+									</nav>
 								) : null}
 							</section>
 							<SprintHealthCard projects={dashboard.projects} />
