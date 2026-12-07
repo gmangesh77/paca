@@ -111,7 +111,7 @@ function ChangePasswordPage() {
 										{t("changePassword.actionRequiredBadge")}
 									</span>
 								</div>
-								<h2 className="display-title mb-3 text-2xl font-bold text-white sm:text-3xl">
+								<h2 className="font-marketing mb-3 text-2xl font-bold text-white sm:text-3xl">
 									{t("changePassword.secureAccountTitle")}
 								</h2>
 								<p className="text-sm leading-relaxed text-white/55">
@@ -167,7 +167,7 @@ function ChangePasswordPage() {
 										{t("changePassword.passwordChangeRequiredBadge")}
 									</span>
 								</div>
-								<h1 className="display-title mb-1 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
+								<h1 className="font-marketing mb-1 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
 									{t("changePassword.setNewPasswordTitle")}
 								</h1>
 								<p className="mb-8 text-sm text-(--sea-ink-soft)">

@@ -57,7 +57,7 @@ export function UserMenu() {
 						onClick={() => {
 							window.location.href = "/";
 						}}
-						className="text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/60 transition-all"
+						className="text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
 					>
 						<User className="size-4" />
 						<span>{t("userMenu.signIn")}</span>
@@ -93,14 +93,16 @@ export function UserMenu() {
 						render={
 							<SidebarMenuButton
 								size="lg"
-								className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground group-data-[collapsible=icon]:justify-center"
+								className="data-[state=open]:bg-muted data-[state=open]:text-foreground group-data-[collapsible=icon]:justify-center"
 							/>
 						}
 					>
-						<EntityAvatar {...userAvatar(user)} size="sm" shape="rounded" />
-						<div className="grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
-							<span className="truncate font-semibold">{displayName}</span>
-							<span className="truncate text-xs text-muted-foreground">
+						<EntityAvatar {...userAvatar(user)} size="default" shape="circle" />
+						<div className="grid flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
+							<span className="truncate text-[13px] font-medium text-foreground">
+								{displayName}
+							</span>
+							<span className="truncate text-[11px] text-muted-foreground">
 								{user.roles.map((r) => r.name).join(", ")}
 							</span>
 						</div>
@@ -115,8 +117,10 @@ export function UserMenu() {
 						<DropdownMenuGroup>
 							<DropdownMenuLabel className="font-normal">
 								<div className="flex flex-col gap-0.5">
-									<span className="font-medium text-sm">{displayName}</span>
-									<span className="text-xs text-muted-foreground">
+									<span className="text-[13px] font-semibold text-foreground">
+										{displayName}
+									</span>
+									<span className="text-[11px] text-muted-foreground">
 										@{user.username}
 									</span>
 								</div>

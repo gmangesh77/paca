@@ -62,7 +62,7 @@ export function BrandPanel() {
 					)}
 				</div>
 
-				<h2 className="display-title mb-3 text-3xl font-bold leading-tight text-balance text-white">
+				<h2 className="font-marketing mb-3 text-3xl font-bold leading-tight text-balance text-white">
 					{t("brand.headingPrefix")}{" "}
 					<span className="text-(--palm)">{t("brand.headingHighlight")}</span>
 				</h2>

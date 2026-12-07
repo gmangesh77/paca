@@ -63,7 +63,7 @@ function SetPasswordPage() {
 										{t("setPassword.welcomeBadge")}
 									</span>
 								</div>
-								<h2 className="display-title mb-3 text-2xl font-bold text-white sm:text-3xl">
+								<h2 className="font-marketing mb-3 text-2xl font-bold text-white sm:text-3xl">
 									{t("setPassword.secureAccountTitle")}
 								</h2>
 								<p className="text-sm leading-relaxed text-white/55">
@@ -90,7 +90,7 @@ function SetPasswordPage() {
 
 								{state === "invalid" ? (
 									<>
-										<h1 className="display-title mb-2 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
+										<h1 className="font-marketing mb-2 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
 											{t("setPassword.invalidTokenTitle")}
 										</h1>
 										<p className="mb-8 text-sm text-(--sea-ink-soft)">
@@ -111,7 +111,7 @@ function SetPasswordPage() {
 										<div className="mb-3 flex items-center gap-2 text-primary">
 											<PartyPopper className="size-5" />
 										</div>
-										<h1 className="display-title mb-2 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
+										<h1 className="font-marketing mb-2 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
 											{t("setPassword.title")}
 										</h1>
 										<p className="mb-8 text-sm text-(--sea-ink-soft)">
@@ -129,7 +129,7 @@ function SetPasswordPage() {
 									</>
 								) : (
 									<>
-										<h1 className="display-title mb-1 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
+										<h1 className="font-marketing mb-1 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
 											{t("setPassword.title")}
 										</h1>
 										<p className="mb-8 text-sm text-(--sea-ink-soft)">
