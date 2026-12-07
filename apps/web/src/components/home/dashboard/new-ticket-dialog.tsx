@@ -44,7 +44,7 @@ export function NewTicketDialog({
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="sm:max-w-md">
+			<DialogContent className="top-1/2 -translate-y-1/2 sm:max-w-md">
 				<DialogHeader>
 					<DialogTitle className="font-[Syne]">
 						{t("home.dashboard.newTicket.title")}
