@@ -22,7 +22,7 @@ export interface DocFolderListResult {
 }
 
 /** Where a managed copy comes from: a file in a code repository that an agent
- *  pushes to Paca. Absent on documents created in Paca. */
+ *  pushes to FlowZen. Absent on documents created in FlowZen. */
 export interface DocSource {
 	repository: string;
 	path: string;
@@ -43,7 +43,7 @@ export interface Document {
 	created_at: string;
 	updated_at: string;
 	source?: DocSource;
-	/** A locked managed copy rejects content and title changes made in Paca. */
+	/** A locked managed copy rejects content and title changes made in FlowZen. */
 	source_locked: boolean;
 }
 

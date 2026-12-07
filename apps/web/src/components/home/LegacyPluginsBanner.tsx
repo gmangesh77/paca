@@ -20,7 +20,7 @@ function readDismissed(): string | null {
 /**
  * Home banner for administrators: lists installed plugins whose package still
  * uses the retired requirePermissions middleware. Their stored manifest was
- * converted when Paca was upgraded, but reinstalling or upgrading that build is
+ * converted when FlowZen was upgraded, but reinstalling or upgrading that build is
  * rejected until the plugin's author ships one that uses requireActions.
  * Dismissible per set of plugins (a newly affected plugin re-shows it).
  */

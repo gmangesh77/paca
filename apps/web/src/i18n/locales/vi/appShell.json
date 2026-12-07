@@ -4,7 +4,7 @@
 		"toggleTooltip": "Ngôn ngữ: {{language}} — nhấp để thay đổi"
 	},
 	"brand": {
-		"logoAlt": "Logo Paca"
+		"logoAlt": "Logo FlowZen"
 	},
 	"theme": {
 		"label": "Giao diện",
@@ -103,7 +103,7 @@
 			"earlier": "Trước đó"
 		},
 		"push": {
-			"prompt": "Nhận thông báo ngay cả khi đã đóng Paca.",
+			"prompt": "Nhận thông báo ngay cả khi đã đóng FlowZen.",
 			"enable": "Bật",
 			"dismiss": "Để sau"
 		}

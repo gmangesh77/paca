@@ -4,7 +4,7 @@
 		"toggleTooltip": "ენა: {{language}} — დააწკაპეთ შესაცვლელად"
 	},
 	"brand": {
-		"logoAlt": "Paca-ს ლოგო"
+		"logoAlt": "FlowZen-ს ლოგო"
 	},
 	"theme": {
 		"label": "თემა",
@@ -103,7 +103,7 @@
 			"earlier": "ადრე"
 		},
 		"push": {
-			"prompt": "მიიღეთ შეტყობინებები მაშინაც, როცა Paca დახურულია.",
+			"prompt": "მიიღეთ შეტყობინებები მაშინაც, როცა FlowZen დახურულია.",
 			"enable": "ჩართვა",
 			"dismiss": "ახლა არა"
 		}

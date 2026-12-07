@@ -70,7 +70,7 @@ describe("followGitStep", () => {
 		const followed = followGitStep({
 			kind: "form_post",
 			url: "https://github.com/settings/apps/new?state=s",
-			fields: { manifest: '{"name":"Paca"}' },
+			fields: { manifest: '{"name":"FlowZen"}' },
 		});
 		expect(followed).toBe(true);
 		expect(submit).toHaveBeenCalledOnce();
@@ -79,7 +79,7 @@ describe("followGitStep", () => {
 		expect(form?.action).toBe("https://github.com/settings/apps/new?state=s");
 		const input = form?.querySelector<HTMLInputElement>("input[name=manifest]");
 		expect(input?.type).toBe("hidden");
-		expect(input?.value).toBe('{"name":"Paca"}');
+		expect(input?.value).toBe('{"name":"FlowZen"}');
 	});
 
 	it("does nothing for steps that need no navigation", () => {

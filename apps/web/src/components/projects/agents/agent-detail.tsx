@@ -1094,7 +1094,7 @@ function VerifyCLILoginPanel({
 }
 
 // ── System (read-only) rows ───────────────────────────────────────────────────
-// Paca-provided MCP servers/skills every agent gets regardless of its own
+// FlowZen-provided MCP servers/skills every agent gets regardless of its own
 // configuration. Shown for visibility only: always on, never editable.
 
 function SystemResourceRow({
@@ -2068,7 +2068,7 @@ export function AgentDetailView({
 	};
 
 	// ACP agents run entirely in the user's own local environment (see the
-	// Local Bridge panel on the Overview tab) — Paca never forwards tools,
+	// Local Bridge panel on the Overview tab) — FlowZen never forwards tools,
 	// MCP servers, skills, or environment variables into that local process,
 	// so none of those tabs apply. A global agent's activity is inherently
 	// project-shaped (task/doc activity within one project) and it may be

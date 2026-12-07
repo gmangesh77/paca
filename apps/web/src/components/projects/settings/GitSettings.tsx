@@ -948,7 +948,7 @@ function ProviderDetail({ message }: { message: string | null }) {
 
 /**
  * A repository whose platform has not been told where to send events: nothing
- * reaches Paca from it until a webhook exists. Paca registers it itself when
+ * reaches FlowZen from it until a webhook exists. FlowZen registers it itself when
  * the connection may; otherwise this says what is missing and offers a retry
  * for when the token has since been given the right.
  */

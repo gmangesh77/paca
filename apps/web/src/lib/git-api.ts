@@ -32,7 +32,7 @@ export interface GitProvider {
 export type GitConnectionKind = "app" | "bot_user" | "token";
 
 /**
- * A connection: the credential (a GitHub App, an access token) Paca reaches a
+ * A connection: the credential (a GitHub App, an access token) FlowZen reaches a
  * Git platform with. `shared` ones are usable by every project, `project` ones
  * by `project_id` only, `agent` ones by one agent.
  */
@@ -223,7 +223,7 @@ export interface GitRepository {
 	 */
 	webhook_url?: string;
 	/**
-	 * False when Paca never tried to register this repository's webhook (for
+	 * False when FlowZen never tried to register this repository's webhook (for
 	 * example it was carried over from an earlier version of a provider plugin),
 	 * as opposed to having tried and failed.
 	 */
@@ -327,7 +327,7 @@ export async function unlinkGitRepository(
 
 /**
  * Points a repository whose connection was deleted at a connection again. It
- * must see the repository; empty `identityId` lets Paca try every connection
+ * must see the repository; empty `identityId` lets FlowZen try every connection
  * the project can use.
  */
 export async function reconnectGitRepository(

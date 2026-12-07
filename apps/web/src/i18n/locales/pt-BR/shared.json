@@ -36,7 +36,7 @@
 	"home": {
 		"updateBanner": {
 			"title": "Atualização disponível",
-			"upstream": "O Paca lançou a versão {{version}}.",
+			"upstream": "O FlowZen lançou a versão {{version}}.",
 			"fork": "Sua versão {{version}} está disponível.",
 			"current": "Você está na {{version}}.",
 			"viewRelease": "Ver release",
@@ -150,7 +150,7 @@
 		"gettingStarted": {
 			"title": "Comece agora",
 			"progress": "{{completed}} / {{total}}",
-			"subtitle": "Complete estas etapas para desbloquear todo o poder do Paca.",
+			"subtitle": "Complete estas etapas para desbloquear todo o poder do FlowZen.",
 			"steps": {
 				"createProject": {
 					"title": "Crie seu primeiro projeto",
@@ -186,7 +186,7 @@
 			}
 		},
 		"about": {
-			"title": "Como o Paca funciona",
+			"title": "Como o FlowZen funciona",
 			"descriptionLead": "Combine a criatividade humana com a velocidade da IA em um quadro scrumban compartilhado. As tarefas fluem por",
 			"workflow": "Planejar → Agir → Verificar → Adaptar",
 			"descriptionTrail": "com total transparência sobre quem — humano ou IA — fez o quê.",
@@ -198,7 +198,7 @@
 			"nameLabel": "Nome do projeto *",
 			"namePlaceholder": "ex.: Platform v3",
 			"prefixLabel": "Prefixo do ID da tarefa",
-			"prefixHint": "(ex.: PACA)",
+			"prefixHint": "(ex.: FLOWZEN)",
 			"prefixPlaceholder": "PROJ",
 			"prefixExampleLead": "As tarefas serão rotuladas como",
 			"descriptionLabel": "Descrição",
@@ -211,7 +211,7 @@
 				"nameTaken": "Já existe um projeto com este nome.",
 				"nameInvalid": "O nome do projeto está vazio ou é inválido.",
 				"prefixTaken": "Este prefixo já é usado por outro projeto.",
-				"prefixInvalid": "O prefixo deve ter de 1 a 10 letras maiúsculas/dígitos (ex.: PACA).",
+				"prefixInvalid": "O prefixo deve ter de 1 a 10 letras maiúsculas/dígitos (ex.: FLOWZEN).",
 				"generic": "Algo deu errado. Tente novamente."
 			}
 		},

@@ -1,4 +1,4 @@
-// Paca service worker: shows Web Push notifications and opens the right page
+// FlowZen service worker: shows Web Push notifications and opens the right page
 // when one is clicked. It does no caching and no offline work.
 
 self.addEventListener("install", () => self.skipWaiting());
@@ -17,7 +17,7 @@ self.addEventListener("push", (event) => {
 	} catch {
 		data = {};
 	}
-	const title = data.title || "Paca";
+	const title = data.title || "FlowZen";
 	const tag = data.id || undefined;
 
 	event.waitUntil(

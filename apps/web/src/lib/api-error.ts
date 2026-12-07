@@ -207,7 +207,7 @@ export const ApiErrorCode = {
 	// Sent when inviting or running a global agent in a project its own
 	// allowlist excludes — see allowed-projects-field.tsx.
 	AgentProjectNotAllowed: "AGENT_PROJECT_NOT_ALLOWED",
-	// Sent from AddSkill when the skill name collides with one of Paca's own
+	// Sent from AddSkill when the skill name collides with one of FlowZen's own
 	// internal scaffolding names, or is malformed ("."/".."/contains a path
 	// separator) — see agent-detail.tsx's AddSkillDialog.
 	AgentSkillNameReserved: "AGENT_SKILL_NAME_RESERVED",

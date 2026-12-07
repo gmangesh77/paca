@@ -36,7 +36,7 @@
 	"home": {
 		"updateBanner": {
 			"title": "ხელმისაწვდომია განახლება",
-			"upstream": "Paca-მ გამოუშვა {{version}}.",
+			"upstream": "FlowZen-მ გამოუშვა {{version}}.",
 			"fork": "ხელმისაწვდომია თქვენი ვერსია {{version}}.",
 			"current": "თქვენ იყენებთ {{version}}-ს.",
 			"viewRelease": "რელიზის ნახვა",
@@ -150,7 +150,7 @@
 		"gettingStarted": {
 			"title": "დაწყება",
 			"progress": "{{completed}} / {{total}}",
-			"subtitle": "შეასრულეთ ეს ნაბიჯები, რომ Paca-ს ყველა შესაძლებლობა გამოიყენოთ.",
+			"subtitle": "შეასრულეთ ეს ნაბიჯები, რომ FlowZen-ს ყველა შესაძლებლობა გამოიყენოთ.",
 			"steps": {
 				"createProject": {
 					"title": "შექმენით პირველი პროექტი",
@@ -186,7 +186,7 @@
 			}
 		},
 		"about": {
-			"title": "როგორ მუშაობს Paca",
+			"title": "როგორ მუშაობს FlowZen",
 			"descriptionLead": "გააერთიანეთ ადამიანის შემოქმედებითობა და AI-ის სისწრაფე საერთო scrumban დაფაზე. ამოცანები გადის ციკლს",
 			"workflow": "დაგეგმვა → მოქმედება → შემოწმება → მორგება",
 			"descriptionTrail": "სრული გამჭვირვალობით — ვინ გააკეთა რა, ადამიანმა თუ AI-მ.",
@@ -198,7 +198,7 @@
 			"nameLabel": "პროექტის სახელი *",
 			"namePlaceholder": "მაგ. Platform v3",
 			"prefixLabel": "ამოცანის ID-ის პრეფიქსი",
-			"prefixHint": "(მაგ. PACA)",
+			"prefixHint": "(მაგ. FLOWZEN)",
 			"prefixPlaceholder": "PROJ",
 			"prefixExampleLead": "ამოცანები მოინიშნება ასე:",
 			"descriptionLabel": "აღწერა",
@@ -211,7 +211,7 @@
 				"nameTaken": "ამ სახელის პროექტი უკვე არსებობს.",
 				"nameInvalid": "პროექტის სახელი ცარიელი ან არასწორია.",
 				"prefixTaken": "ეს პრეფიქსი უკვე გამოიყენება სხვა პროექტში.",
-				"prefixInvalid": "პრეფიქსი უნდა იყოს 1–10 ლათინური მთავრული ასო ან ციფრი (მაგ. PACA).",
+				"prefixInvalid": "პრეფიქსი უნდა იყოს 1–10 ლათინური მთავრული ასო ან ციფრი (მაგ. FLOWZEN).",
 				"generic": "შეცდომა მოხდა. სცადეთ ხელახლა."
 			}
 		},

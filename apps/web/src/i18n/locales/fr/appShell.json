@@ -4,7 +4,7 @@
 		"toggleTooltip": "Langue : {{language}} — cliquez pour changer"
 	},
 	"brand": {
-		"logoAlt": "Logo Paca"
+		"logoAlt": "Logo FlowZen"
 	},
 	"theme": {
 		"label": "Thème",
@@ -103,7 +103,7 @@
 			"earlier": "Plus tôt"
 		},
 		"push": {
-			"prompt": "Soyez averti même quand Paca est fermé.",
+			"prompt": "Soyez averti même quand FlowZen est fermé.",
 			"enable": "Activer",
 			"dismiss": "Pas maintenant"
 		}

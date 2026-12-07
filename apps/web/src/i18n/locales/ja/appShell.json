@@ -4,7 +4,7 @@
 		"toggleTooltip": "言語: {{language}} — クリックして変更"
 	},
 	"brand": {
-		"logoAlt": "Paca ロゴ"
+		"logoAlt": "FlowZen ロゴ"
 	},
 	"theme": {
 		"label": "テーマ",
@@ -103,7 +103,7 @@
 			"earlier": "それ以前"
 		},
 		"push": {
-			"prompt": "Paca を閉じていても通知を受け取れます。",
+			"prompt": "FlowZen を閉じていても通知を受け取れます。",
 			"enable": "オンにする",
 			"dismiss": "今はしない"
 		}

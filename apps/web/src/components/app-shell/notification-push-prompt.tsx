@@ -23,7 +23,7 @@ function wasDismissed(): boolean {
 	}
 }
 
-/** A one-line offer, in the bell, to get notified with Paca closed. It is
+/** A one-line offer, in the bell, to get notified with FlowZen closed. It is
  *  shown only while it can work and has not been answered: the browser can ask,
  *  this one has no subscription, and the user has neither switched push off nor
  *  waved this away. Clicking is the user gesture Safari and Firefox need before

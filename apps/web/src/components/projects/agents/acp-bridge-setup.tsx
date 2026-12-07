@@ -27,7 +27,7 @@ const BRIDGE_INSTALL_COMMAND =
 	"curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install-acp-bridge.sh | bash";
 
 // Claude Code's CLI needs its own one-time interactive login, separate from
-// (and prior to) authenticating the bridge to Paca — the bridge invokes
+// (and prior to) authenticating the bridge to FlowZen — the bridge invokes
 // `claude` non-interactively, so the CLI must already hold valid credentials
 // before the bridge ever starts, or the process it spawns has nothing to
 // authenticate with.
@@ -67,7 +67,7 @@ function localAuthExportCommand(provider: ACPProvider): string | null {
 // PACA_API_URL is required here, not just a nice-to-have — the installer
 // fetches bundled skill content from this instance's own API rather than
 // GitHub (so it always matches the exact version running here), and this
-// command is never run from a local clone of the Paca repo. apiKey is
+// command is never run from a local clone of the FlowZen repo. apiKey is
 // optional (the script's own endpoints are publicly readable) but sent when
 // available so a locked-down deployment doesn't 401.
 //
@@ -186,7 +186,7 @@ function gooseMcpConfig(
 	return [
 		"extensions:",
 		"  paca:",
-		"    name: Paca",
+		"    name: FlowZen",
 		"    type: stdio",
 		"    cmd: npx",
 		'    args: [-y, "@paca-ai/paca-mcp"]',
@@ -315,7 +315,7 @@ export function CommandBox({
 
 // Three-step guide for bringing an ACP agent's local bridge online, in the
 // order the CLI actually needs them: install the bridge daemon software;
-// install Paca's skill and connect the MCP server (one step — both need the
+// install FlowZen's skill and connect the MCP server (one step — both need the
 // agent's own MCP key, so there's one generate action for both, though the
 // resulting commands are shown separately rather than chained with `&&`,
 // which got too long to read/copy comfortably); and only then start the
@@ -470,7 +470,7 @@ export function AcpBridgeSetup({
 				</div>
 			</div>
 
-			{/* Step 2 — install the Paca skill & connect the MCP server: one
+			{/* Step 2 — install the FlowZen skill & connect the MCP server: one
 			    generate action for both, since they need the same key, but
 			    shown as two separate commands (a single chained `&&` line got
 			    too long to read/copy comfortably) */}

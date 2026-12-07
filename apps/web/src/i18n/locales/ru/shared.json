@@ -36,7 +36,7 @@
 	"home": {
 		"updateBanner": {
 			"title": "Доступно обновление",
-			"upstream": "Paca выпустил версию {{version}}.",
+			"upstream": "FlowZen выпустил версию {{version}}.",
 			"fork": "Доступна ваша версия {{version}}.",
 			"current": "У вас установлена {{version}}.",
 			"viewRelease": "Посмотреть выпуск",
@@ -166,7 +166,7 @@
 		"gettingStarted": {
 			"title": "Начало работы",
 			"progress": "{{completed}} / {{total}}",
-			"subtitle": "Выполните эти шаги, чтобы раскрыть возможности Paca.",
+			"subtitle": "Выполните эти шаги, чтобы раскрыть возможности FlowZen.",
 			"steps": {
 				"createProject": {
 					"title": "Создайте первый проект",
@@ -202,7 +202,7 @@
 			}
 		},
 		"about": {
-			"title": "Как работает Paca",
+			"title": "Как работает FlowZen",
 			"descriptionLead": "Объединяйте человеческую креативность и скорость AI на общей scrumban-доске. Задачи проходят через",
 			"workflow": "Plan → Act → Check → Adapt",
 			"descriptionTrail": "с полной прозрачностью, кто — человек или AI — что сделал.",
@@ -214,7 +214,7 @@
 			"nameLabel": "Название проекта *",
 			"namePlaceholder": "например, Platform v3",
 			"prefixLabel": "Префикс ID задач",
-			"prefixHint": "(например, PACA)",
+			"prefixHint": "(например, FLOWZEN)",
 			"prefixPlaceholder": "PROJ",
 			"prefixExampleLead": "Задачи будут помечаться как",
 			"descriptionLabel": "Описание",
@@ -227,7 +227,7 @@
 				"nameTaken": "Проект с таким названием уже существует.",
 				"nameInvalid": "Название проекта пустое или некорректное.",
 				"prefixTaken": "Этот префикс уже используется другим проектом.",
-				"prefixInvalid": "Префикс должен содержать 1–10 заглавных букв/цифр (например, PACA).",
+				"prefixInvalid": "Префикс должен содержать 1–10 заглавных букв/цифр (например, FLOWZEN).",
 				"generic": "Что-то пошло не так. Попробуйте ещё раз."
 			}
 		},

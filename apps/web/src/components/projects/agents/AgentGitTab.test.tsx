@@ -54,7 +54,7 @@ const identity = {
 	kind: "app",
 	scope: "agent",
 	handle: "paca-dev",
-	display_name: "Paca Dev",
+	display_name: "FlowZen Dev",
 	expires_at: null,
 	created_at: "2026-01-01T00:00:00Z",
 };

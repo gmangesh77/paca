@@ -77,7 +77,7 @@ const shared = {
 	scope: "shared",
 	project_id: null,
 	handle: "paca-bot",
-	display_name: "Paca",
+	display_name: "FlowZen",
 	expires_at: null,
 	created_at: "2026-01-01T00:00:00Z",
 };
@@ -154,7 +154,7 @@ describe("GitConnections", () => {
 			throw new Error(`unexpected GET ${url}`);
 		});
 		renderConnections();
-		const row = (await screen.findByText("Paca")).closest("li");
+		const row = (await screen.findByText("FlowZen")).closest("li");
 		if (!row) throw new Error("row not found");
 		await user.click(within(row).getByRole("button", { name: "Remove" }));
 		const note = await screen.findByRole("note");
@@ -179,7 +179,7 @@ describe("GitConnections", () => {
 		const user = userEvent.setup();
 		h.del.mockResolvedValue({});
 		renderConnections();
-		const row = (await screen.findByText("Paca")).closest("li");
+		const row = (await screen.findByText("FlowZen")).closest("li");
 		if (!row) throw new Error("row not found");
 		await user.click(within(row).getByRole("button", { name: "Remove" }));
 		await user.click(
@@ -193,7 +193,7 @@ describe("GitConnections", () => {
 	it("offers removal only for what the user may manage", async () => {
 		perms.workspace = false; // may manage the project's own, not the shared one
 		renderConnections();
-		const shared = (await screen.findByText("Paca")).closest("li");
+		const shared = (await screen.findByText("FlowZen")).closest("li");
 		const own = screen.getByText("CI bot").closest("li");
 		if (!shared || !own) throw new Error("rows not found");
 		expect(within(shared).queryByRole("button", { name: "Remove" })).toBeNull();

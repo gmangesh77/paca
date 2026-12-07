@@ -336,7 +336,7 @@ export function isEnvironmentReady(
  * ACP conversations and conversations attached to a static environment are
  * always replyable, full stop — regardless of status or trigger type. An
  * ACP conversation's local bridge daemon keeps it alive by conversation_id
- * independent of Paca's own status bookkeeping (see
+ * independent of FlowZen's own status bookkeeping (see
  * SendConversationMessage's ACP branch in services/api), and an
  * environment-attached conversation's reply carries the environment/folder
  * over onto a fresh conversation instead of dead-ending, since the

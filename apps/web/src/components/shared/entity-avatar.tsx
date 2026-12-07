@@ -63,11 +63,11 @@ export interface EntityAvatarProps {
 }
 
 /**
- * The one avatar component used everywhere in Paca. What it shows:
+ * The one avatar component used everywhere in FlowZen. What it shows:
  *
  *   human            uploaded avatar -> initials
- *   agent            uploaded avatar -> provider logo -> Paca avatar
- *   service account  uploaded avatar -> Paca avatar
+ *   agent            uploaded avatar -> provider logo -> FlowZen avatar
+ *   service account  uploaded avatar -> FlowZen avatar
  *
  * The chain itself lives in lib/provider-logos.ts (resolveAvatarSrc); pass a
  * record through one of its adapters (agentAvatar, memberAvatar, ...) rather
@@ -132,7 +132,7 @@ export function EntityAvatar({
 	);
 }
 
-/** The Paca mark, swapped for the light/dark theme with CSS alone. */
+/** The FlowZen mark, swapped for the light/dark theme with CSS alone. */
 function PacaMark() {
 	return (
 		<>

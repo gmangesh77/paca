@@ -7,7 +7,7 @@
 			"installed": "დაინსტალირებულია",
 			"updateAvailable": "ხელმისაწვდომია განახლება",
 			"source": "წყარო",
-			"official": "Paca-ს ოფიციალური პლაგინი",
+			"official": "FlowZen-ს ოფიციალური პლაგინი",
 			"upgrading": "ახლდება...",
 			"upgradeTo": "განახლება ვერსიამდე {{version}}",
 			"uninstalling": "დეინსტალირდება...",
@@ -22,8 +22,8 @@
 				"skills": "უნარები"
 			},
 			"errors": {
-				"incompatibleHostVersion": "ამ პლაგინს სჭირდება Paca {{required}} ან უფრო ახალი — თქვენ გაქვთ {{current}}.",
-				"incompatibleHostVersionGeneric": "ამ პლაგინს Paca-ს უფრო ახალი ვერსია სჭირდება, ვიდრე თქვენ გაქვთ.",
+				"incompatibleHostVersion": "ამ პლაგინს სჭირდება FlowZen {{required}} ან უფრო ახალი — თქვენ გაქვთ {{current}}.",
+				"incompatibleHostVersionGeneric": "ამ პლაგინს FlowZen-ს უფრო ახალი ვერსია სჭირდება, ვიდრე თქვენ გაქვთ.",
 				"alreadyUpToDate": "ეს პლაგინი უკვე განახლებულია.",
 				"downgradeNotAllowed": "დაინსტალირებულზე ძველი ვერსიის ინსტალაცია შეუძლებელია.",
 				"notFound": "ეს პლაგინი მარკეტპლეისში აღარ არის ხელმისაწვდომი.",

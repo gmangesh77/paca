@@ -90,7 +90,7 @@ const connection = {
 	scope: "shared",
 	project_id: null,
 	handle: "paca-bot",
-	display_name: "Paca",
+	display_name: "FlowZen",
 	expires_at: null,
 	created_at: "2026-01-01T00:00:00Z",
 };
@@ -233,7 +233,7 @@ describe("GitSettings", () => {
 			},
 		];
 		renderPanel();
-		expect(await screen.findByText("Paca")).toBeInTheDocument();
+		expect(await screen.findByText("FlowZen")).toBeInTheDocument();
 		expect(screen.getByText("CI bot")).toBeInTheDocument();
 		expect(screen.getByText("All projects")).toBeInTheDocument();
 		expect(screen.getByText("This project")).toBeInTheDocument();
@@ -348,7 +348,7 @@ describe("GitSettings", () => {
 		expect(screen.queryByText(/most common cause/i)).toBeNull();
 	});
 
-	it("invites registering a webhook that Paca never attempted, without guessing at a cause", async () => {
+	it("invites registering a webhook that FlowZen never attempted, without guessing at a cause", async () => {
 		const user = userEvent.setup();
 		repos = [
 			{
@@ -450,7 +450,7 @@ describe("GitSettings", () => {
 		expect(screen.queryByRole("button", { name: "Reconnect" })).toBeNull();
 	});
 
-	it("says when Paca could not register a webhook, and retries", async () => {
+	it("says when FlowZen could not register a webhook, and retries", async () => {
 		const user = userEvent.setup();
 		repos = [
 			{
@@ -464,9 +464,9 @@ describe("GitSettings", () => {
 		});
 		renderPanel();
 		expect(
-			await screen.findByText(/aren't reaching Paca/i),
+			await screen.findByText(/aren't reaching FlowZen/i),
 		).toBeInTheDocument();
-		// Paca creates the webhook itself: nothing to copy and paste by hand.
+		// FlowZen creates the webhook itself: nothing to copy and paste by hand.
 		expect(screen.queryByText(/paca\.example\.com/)).toBeNull();
 		await user.click(screen.getByRole("button", { name: "Try again" }));
 		await waitFor(() =>
@@ -475,7 +475,7 @@ describe("GitSettings", () => {
 			),
 		);
 		await waitFor(() =>
-			expect(screen.queryByText(/aren't reaching Paca/i)).toBeNull(),
+			expect(screen.queryByText(/aren't reaching FlowZen/i)).toBeNull(),
 		);
 	});
 

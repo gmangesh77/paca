@@ -56,7 +56,7 @@ describe("NotificationPushPrompt", () => {
 		await waitFor(() => expect(push.enable).toHaveBeenCalledWith("KEY"));
 		await waitFor(() =>
 			expect(
-				screen.queryByText("Get notified even when Paca is closed."),
+				screen.queryByText("Get notified even when FlowZen is closed."),
 			).not.toBeInTheDocument(),
 		);
 	});

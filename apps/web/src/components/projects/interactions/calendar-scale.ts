@@ -3,7 +3,7 @@
 // free of React so it can be tested on its own.
 //
 // Like the Gantt view (see gantt-scale.ts) it works in whole UTC days ("day
-// numbers"), because Paca stores task dates as UTC midnight.
+// numbers"), because FlowZen stores task dates as UTC midnight.
 
 import type {
 	CalendarDateField,
