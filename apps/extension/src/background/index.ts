@@ -61,11 +61,11 @@ chrome.webRequest.onErrorOccurred.addListener(
 	{ urls: ["<all_urls>"] },
 );
 
-// --- Per-tab "is this an activated Paca preview" state --------------------
+// --- Per-tab "is this an activated FlowZen preview" state --------------------
 // Reported by the content script itself (see content/index.ts and
 // shared/messages.ts's SetActiveStateRequest) rather than derived here from
 // the paca_port cookie, since that cookie is host-wide and so also present
-// on the Paca app's own tabs — only the content script knows whether
+// on the FlowZen app's own tabs — only the content script knows whether
 // resolvePortForward actually found a match on this exact page.
 const activeByTab = new Map<number, boolean>();
 

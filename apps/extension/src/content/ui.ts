@@ -33,7 +33,7 @@ export interface PanelHandlers {
 	onReply: (annotation: PageAnnotation, body: string) => void;
 	onCopyLink: (annotation: PageAnnotation) => Promise<boolean>;
 	/** Opens this annotation's own comment detail page in a new tab —
-	 * unlike the toolbar's old "Open in Paca" link (removed: it only ever
+	 * unlike the toolbar's old "Open in FlowZen" link (removed: it only ever
 	 * jumped to the port forward's whole Comments tab), this goes straight
 	 * to the one thread the popover is already showing. */
 	onOpen: (annotation: PageAnnotation) => void;
@@ -115,7 +115,7 @@ export class PacaOverlay {
 
 		const brand = document.createElement("span");
 		brand.className = "brand";
-		brand.innerHTML = `<span class="logo-light">${PACA_LOGO_LIGHT_SVG}</span><span class="logo-dark">${PACA_LOGO_DARK_SVG}</span><span>Paca</span>`;
+		brand.innerHTML = `<span class="logo-light">${PACA_LOGO_LIGHT_SVG}</span><span class="logo-dark">${PACA_LOGO_DARK_SVG}</span><span>FlowZen</span>`;
 
 		const commentBtn = button("Comment", "btn-ghost", () =>
 			this.setCommentMode(!this.commentMode),
@@ -284,7 +284,7 @@ export class PacaOverlay {
 		// Figma tints each pin with its author's own identity color and shows
 		// their avatar — always whoever STARTED the thread, even after others
 		// reply, exactly like Figma's own pins never change to show the
-		// latest replier. For a pin grouping more than one thread (a Paca
+		// latest replier. For a pin grouping more than one thread (a FlowZen
 		// addition Figma has no equivalent of), the first thread's starter
 		// stands in for the whole merged pin.
 		const primary = annotations[0];
@@ -293,7 +293,7 @@ export class PacaOverlay {
 
 		// Total messages (this pin's own thread's original comment + its
 		// replies, or every thread's when this is the merged center pin) — a
-		// Paca addition Figma's own pins don't have.
+		// FlowZen addition Figma's own pins don't have.
 		const total = annotations.reduce(
 			(sum, a) => sum + 1 + a.comments.length,
 			0,
@@ -665,7 +665,7 @@ export class PacaOverlay {
 		panel.style.left = `${Math.max(8, left)}px`;
 	}
 
-	/** Hides every bit of Paca's own on-page UI (toolbar, pins, highlight,
+	/** Hides every bit of FlowZen's own on-page UI (toolbar, pins, highlight,
 	 * any open panel) — used to keep chrome.tabs.captureVisibleTab's
 	 * screenshot showing only the page itself, not our own overlay, since
 	 * that capture sees whatever is actually rendered in the tab and this
@@ -867,9 +867,9 @@ function renderCommentItem(item: AuthoredContent): HTMLElement {
 	return el;
 }
 
-// A fixed, deterministically-assigned-per-person palette — Paca's stand-in
+// A fixed, deterministically-assigned-per-person palette — FlowZen's stand-in
 // for Figma's own per-collaborator identity colors (used there for cursors,
-// avatar rings, and pins alike), since Paca has no server-side concept of
+// avatar rings, and pins alike), since FlowZen has no server-side concept of
 // "this member's color" to read instead.
 const IDENTITY_COLORS = [
 	"#e35d4a",

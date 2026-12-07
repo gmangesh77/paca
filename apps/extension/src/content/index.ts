@@ -29,13 +29,13 @@ const MAX_CONSOLE_ENTRIES = 20;
 const consoleBuffer: ConsoleEntry[] = [];
 
 // Every early-return below is otherwise silent by design (most pages this
-// content script loads on are NOT a Paca preview, so most of the time
+// content script loads on are NOT a FlowZen preview, so most of the time
 // there's nothing worth saying) — but that same silence makes a genuine
 // misconfiguration indistinguishable from "not a preview" to anyone
 // debugging it. Logging each decision point at least gives DevTools'
 // console something to grep for.
 function log(...args: unknown[]): void {
-	console.log("[Paca]", ...args);
+	console.log("[FlowZen]", ...args);
 }
 
 // Relayed from the MAIN-world console hook (see console-hook.ts) via
@@ -61,7 +61,7 @@ window.addEventListener("message", (event) => {
 // Every comment action below (submit/resolve/reopen/reply/create-task) was
 // previously fire-and-forget with no visible failure path -- a 403 (e.g. a
 // Viewer with only annotations.read) or an expired session did nothing the
-// user could see, only a `[Paca]` log entry in DevTools. Surfaced via
+// user could see, only a `[FlowZen]` log entry in DevTools. Surfaced via
 // overlay.showToast instead so a real failure isn't silently swallowed.
 function describeActionError(err: unknown): string {
 	if (err instanceof api.ApiError) {
@@ -135,24 +135,24 @@ function approxRectFromBoundingBox(annotation: PageAnnotation): DOMRect {
 async function main(): Promise<void> {
 	// Cleared up front, before either check below — the popup must never
 	// see a stale "active" left over from whatever page this tab was on
-	// before this navigation (e.g. leaving a forwarded preview for the Paca
+	// before this navigation (e.g. leaving a forwarded preview for the FlowZen
 	// app's own tab, which has the same host-wide cookie but isn't one).
 	setActiveState(false);
 
 	const pacaPort = readPacaPort();
 	if (pacaPort === null) {
 		log(
-			`no ${PORT_COOKIE} cookie on this page — log into Paca at least once in this browser (it's set on every login/session refresh) so this preview page can find it.`,
+			`no ${PORT_COOKIE} cookie on this page — log into FlowZen at least once in this browser (it's set on every login/session refresh) so this preview page can find it.`,
 		);
 		return;
 	}
-	// This page's own hostname is the Paca app's too — the whole design
-	// rests on a forwarded preview and the Paca app sharing a hostname,
+	// This page's own hostname is the FlowZen app's too — the whole design
+	// rests on a forwarded preview and the FlowZen app sharing a hostname,
 	// differing by port and possibly scheme (see paca-port.ts's own doc
 	// comments) — so no separately-configured instance URL is needed at
 	// all; both come fresh from cookies every time, never trusted from an
 	// earlier point in time or assumed to match this page's own
-	// location.protocol (a project's dev server and the Paca app can each
+	// location.protocol (a project's dev server and the FlowZen app can each
 	// independently be HTTP or HTTPS — nothing ties the two together).
 	const pacaScheme = readPacaScheme() ?? location.protocol.replace(":", "");
 	const baseUrl = `${pacaScheme}://${location.hostname}:${pacaPort}`;
@@ -204,7 +204,7 @@ async function main(): Promise<void> {
 		rect: DOMRect,
 	): Promise<string | null> {
 		// chrome.tabs.captureVisibleTab shoots whatever is actually rendered
-		// in the tab, and Paca's own overlay (toolbar, pins, highlight) is
+		// in the tab, and FlowZen's own overlay (toolbar, pins, highlight) is
 		// very much part of that -- hide it for the capture so the
 		// screenshot shows only the page being commented on, then restore it
 		// regardless of how the capture goes. The double rAF wait is needed

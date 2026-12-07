@@ -8,7 +8,7 @@ import type { FailedRequest } from "./types";
 // other piece of extension logic — auth, reading/writing annotations,
 // detection — happens directly in the content script itself (see its own
 // doc comment for why: same-hostname same-site cookies mean it can call
-// the Paca API with no relay needed). Both content scripts are declared
+// the FlowZen API with no relay needed). Both content scripts are declared
 // statically in manifest.json now, so there's no "which sites are
 // enabled" state to notify anyone about either.
 
@@ -30,9 +30,9 @@ export interface GetFailedRequestsResponse {
 }
 
 // Reported by the content script once it knows whether THIS page is an
-// actually-activated Paca preview (i.e. resolvePortForward found a match) —
+// actually-activated FlowZen preview (i.e. resolvePortForward found a match) —
 // not just whether the paca_port cookie is present, which is host-wide and
-// so also true on the Paca app's own tabs. The popup reads this back
+// so also true on the FlowZen app's own tabs. The popup reads this back
 // instead of re-deriving (and getting wrong) the same answer from the
 // cookie itself.
 export interface SetActiveStateRequest {

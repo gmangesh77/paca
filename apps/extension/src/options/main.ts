@@ -4,7 +4,7 @@
 // current tab. That comes from the background worker's per-tab state (see
 // shared/messages.ts's SetActiveStateRequest/GetActiveStateRequest), not
 // from checking the paca_port cookie directly here: that cookie is
-// host-wide, so it's also present on the Paca app's own tabs, which are
+// host-wide, so it's also present on the FlowZen app's own tabs, which are
 // never themselves an activated preview.
 
 import { getActiveState } from "../shared/messages";
