@@ -27,8 +27,19 @@ export interface StageStat {
 	count: number;
 	/** Share of all open tickets, 0–100, for the progress bar. */
 	percent: number;
-	/** True when the number is sample data, not from the API. */
-	isSample?: boolean;
+	/** Still being fetched; show a placeholder instead of the number. */
+	pending?: boolean;
+	/** The count could not be loaded; show a placeholder, not a wrong 0. */
+	unavailable?: boolean;
+}
+
+/** Total finished tickets across projects, or why it isn't known. */
+export interface DoneCount {
+	count: number;
+	pending: boolean;
+	failed: boolean;
+	/** More projects exist than were counted. */
+	partial: boolean;
 }
 
 export type StartHereReason = "overdue" | "blocked" | "review" | "stale";
@@ -44,12 +55,6 @@ export interface TicketDraft {
 	/** Suggested assignee name; not resolved to a member id (see mock-data). */
 	assignee: string;
 	stage: Stage;
-}
-
-export interface BurndownPoint {
-	day: number;
-	ideal: number;
-	actual: number | null;
 }
 
 export interface PulseEntry {

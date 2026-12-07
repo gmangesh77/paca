@@ -12,7 +12,12 @@ function Harness() {
 		<>
 			<span data-testid="filter">{active ?? "none"}</span>
 			<WorkflowStrip
-				stats={buildStageStats([], 0)}
+				stats={buildStageStats([], {
+					count: 0,
+					pending: false,
+					failed: false,
+					partial: false,
+				})}
 				active={active}
 				loading={false}
 				onToggle={(s) => setActive((cur) => (cur === s ? null : s))}
@@ -24,7 +29,7 @@ function Harness() {
 describe("WorkflowStrip", () => {
 	it("filters on click and clears on a second click", () => {
 		render(<Harness />);
-		const act = screen.getByRole("button", { name: /Act/ });
+		const act = screen.getByRole("button", { name: /In progress/ });
 		expect(act).toHaveAttribute("aria-pressed", "false");
 
 		fireEvent.click(act);
@@ -38,8 +43,8 @@ describe("WorkflowStrip", () => {
 
 	it("switches the filter when another stage is clicked", () => {
 		render(<Harness />);
-		fireEvent.click(screen.getByRole("button", { name: /Plan/ }));
-		fireEvent.click(screen.getByRole("button", { name: /Check/ }));
+		fireEvent.click(screen.getByRole("button", { name: /Backlog/ }));
+		fireEvent.click(screen.getByRole("button", { name: /In review/ }));
 		expect(screen.getByTestId("filter")).toHaveTextContent("check");
 	});
 });

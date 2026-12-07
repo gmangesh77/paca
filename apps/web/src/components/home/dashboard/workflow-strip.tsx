@@ -71,13 +71,13 @@ export function WorkflowStrip({
 									<Icon className="size-4" aria-hidden="true" />
 								</span>
 								<span className="font-mono text-3xl font-semibold leading-none tabular-nums">
-									{loading ? "–" : s.count}
+									{loading || s.pending || s.unavailable ? "–" : s.count}
 								</span>
 							</div>
 							<p className="mt-3 font-[Syne] text-sm font-bold">{name}</p>
 							<p className="truncate text-xs text-muted-foreground">
-								{s.isSample
-									? t("home.dashboard.strip.sample")
+								{s.unavailable
+									? t("home.dashboard.strip.unavailable")
 									: t(`home.dashboard.stages.${s.stage}.hint`)}
 							</p>
 							<div

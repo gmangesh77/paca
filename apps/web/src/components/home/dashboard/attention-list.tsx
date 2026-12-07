@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { AlertCircle, Bot, CheckCircle2, Lock, User } from "lucide-react";
+import { AlertCircle, CheckCircle2, Lock } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -54,23 +54,6 @@ function Row({ ticket }: { ticket: DashboardTicket }) {
 						}
 					/>
 					{ticket.statusName}
-				</span>
-				<span className="hidden w-28 shrink-0 items-center gap-1 truncate text-xs text-muted-foreground md:inline-flex">
-					{ticket.assignee ? (
-						<>
-							{ticket.assignee.isAgent ? (
-								<Bot
-									className="size-3 shrink-0 text-primary"
-									aria-label={t("home.dashboard.attention.agent")}
-								/>
-							) : (
-								<User className="size-3 shrink-0" aria-hidden="true" />
-							)}
-							<span className="truncate">{ticket.assignee.name}</span>
-						</>
-					) : (
-						t("home.dashboard.attention.unassigned")
-					)}
 				</span>
 				<span className="w-9 shrink-0 text-right font-mono text-xs tabular-nums text-muted-foreground">
 					{age === 0

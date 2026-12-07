@@ -2,6 +2,7 @@ import type { Task } from "@/lib/interaction-api";
 import type { TaskStatus } from "@/lib/project-api";
 import type {
 	DashboardTicket,
+	DoneCount,
 	Stage,
 	StageStat,
 	StartHere,
@@ -28,6 +29,11 @@ export function stageOfStatus(
 	return "plan";
 }
 
+/** "Needs your attention" lists only tickets nobody is assigned to. */
+export function isUnassigned(task: Pick<Task, "assignee_ids">): boolean {
+	return !task.assignee_ids?.length;
+}
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export function ageInDays(iso: string, now: Date = new Date()): number {
@@ -38,19 +44,20 @@ export function ageInDays(iso: string, now: Date = new Date()): number {
 
 export function buildStageStats(
 	tickets: DashboardTicket[],
-	adaptSample: number,
+	done: DoneCount,
 ): StageStat[] {
 	const open = tickets.length || 1;
 	return STAGES.map((stage) => {
 		if (stage === "adapt") {
+			const known = !done.pending && !done.failed;
 			return {
 				stage,
-				count: adaptSample,
-				percent: Math.min(
-					100,
-					Math.round((adaptSample / (open + adaptSample)) * 100),
-				),
-				isSample: true,
+				count: known ? done.count : 0,
+				percent: known
+					? Math.round((done.count / (done.count + tickets.length || 1)) * 100)
+					: 0,
+				pending: done.pending,
+				unavailable: done.failed,
 			};
 		}
 		const count = tickets.filter((t) => t.stage === stage).length;
