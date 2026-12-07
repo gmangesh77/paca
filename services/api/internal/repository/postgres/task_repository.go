@@ -478,6 +478,60 @@ const taskCols = `id, project_id, task_number, task_type_id, status_id, sprint_i
 
 // applyTaskFilter adds WHERE predicates for all TaskFilter fields.
 // b is the shared queryBuilder; the base "project_id = $1 AND deleted_at IS NULL" clause is already set.
+// applyEpicFilter keeps the tasks that sit under one of filter.EpicIDs, or
+// under no Epic at all (filter.EpicNull), walking parent_task_id at most
+// EpicDepth levels. The depth bound also ends the walk on a parent cycle.
+func applyEpicFilter(b *queryBuilder, filter taskdom.TaskFilter) {
+	if len(filter.EpicIDs) == 0 && !filter.EpicNull {
+		return
+	}
+	depth := filter.EpicDepth
+	if depth <= 0 {
+		depth = taskdom.DefaultEpicDepth
+	}
+	if depth > taskdom.MaxEpicDepth {
+		depth = taskdom.MaxEpicDepth
+	}
+
+	var parts []string
+	if len(filter.EpicIDs) > 0 {
+		placeholders := make([]string, len(filter.EpicIDs))
+		for i, id := range filter.EpicIDs {
+			placeholders[i] = b.placeholder()
+			b.args = append(b.args, id.String())
+		}
+		depthP := b.placeholder()
+		b.args = append(b.args, depth)
+		parts = append(parts, `tasks.id IN (
+			WITH RECURSIVE epic_tree AS (
+				SELECT c.id, 1 AS depth FROM tasks c
+				WHERE c.parent_task_id IN (`+strings.Join(placeholders, ",")+`) AND c.deleted_at IS NULL
+				UNION ALL
+				SELECT c.id, et.depth + 1 FROM tasks c
+				JOIN epic_tree et ON c.parent_task_id = et.id
+				WHERE et.depth < `+depthP+` AND c.deleted_at IS NULL
+			)
+			SELECT id FROM epic_tree)`)
+	}
+	if filter.EpicNull {
+		depthP := b.placeholder()
+		b.args = append(b.args, depth)
+		parts = append(parts, `NOT EXISTS (
+			WITH RECURSIVE ancestors AS (
+				SELECT p.parent_task_id, p.task_type_id, 1 AS depth FROM tasks p
+				WHERE p.id = tasks.parent_task_id AND p.deleted_at IS NULL
+				UNION ALL
+				SELECT p.parent_task_id, p.task_type_id, a.depth + 1 FROM tasks p
+				JOIN ancestors a ON p.id = a.parent_task_id
+				WHERE a.depth < `+depthP+` AND p.deleted_at IS NULL
+			)
+			SELECT 1 FROM ancestors a
+			JOIN task_types att ON att.id = a.task_type_id
+			WHERE att.is_system AND att.name = 'Epic')`)
+	}
+	b.whereClauses = append(b.whereClauses, "("+strings.Join(parts, " OR ")+")")
+}
+
 func applyTaskFilter(b *queryBuilder, filter taskdom.TaskFilter) {
 	switch {
 	case filter.ParentTaskID != nil:
@@ -535,6 +589,8 @@ func applyTaskFilter(b *queryBuilder, filter taskdom.TaskFilter) {
 	case len(filter.TaskTypeIDs) > 0:
 		b.addInClause("task_type_id", uuidSliceToStrSlice(filter.TaskTypeIDs))
 	}
+
+	applyEpicFilter(b, filter)
 
 	if filter.ExcludeSubtasks {
 		b.whereClauses = append(b.whereClauses, `NOT EXISTS (
@@ -1587,14 +1643,30 @@ func (r *TaskRepository) CountOpenTasksByProjects(ctx context.Context, projectID
 // task in the project, sorted alphabetically. tags is stored as a JSONB
 // array of strings (see the tags column's containment filter above in
 // applyTaskFilter), so jsonb_array_elements_text unnests it for DISTINCT.
+//
+// The caller's IAM task scope, when the handler attached one to ctx, narrows
+// the tasks the tags are read from; with none attached (the auto-fill worker)
+// every task in the project counts.
 func (r *TaskRepository) ListDistinctTags(ctx context.Context, projectID uuid.UUID) ([]string, error) {
+	b := newQueryBuilder()
+	pidP := b.placeholder()
+	b.args = append(b.args, projectID.String())
+	if none, err := applyTaskScope(ctx, b); err != nil {
+		return nil, err
+	} else if none {
+		return []string{}, nil
+	}
+	where := "project_id = " + pidP + " AND deleted_at IS NULL"
+	if len(b.whereClauses) > 0 {
+		where += " AND " + strings.Join(b.whereClauses, " AND ")
+	}
 	var tags []string
 	query := `
 		SELECT DISTINCT tag
 		FROM tasks, LATERAL jsonb_array_elements_text(tags) AS tag
-		WHERE project_id = $1 AND deleted_at IS NULL
+		WHERE ` + where + `
 		ORDER BY tag ASC`
-	if err := r.db.SelectContext(ctx, &tags, query, projectID.String()); err != nil {
+	if err := r.db.SelectContext(ctx, &tags, query, b.args...); err != nil {
 		return nil, fmt.Errorf("task repo: list distinct tags: %w", err)
 	}
 	return tags, nil

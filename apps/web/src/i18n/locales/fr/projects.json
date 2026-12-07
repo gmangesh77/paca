@@ -466,7 +466,13 @@
 				"cliLoginNoEnvironment": "Cet agent n'a aucun environnement défini — choisissez-en un ci-dessus d'abord.",
 				"descriptionLabel": "Description",
 				"descriptionPlaceholder": "À quoi sert cet agent ?",
-				"descriptionHint": "Affiché à Jev lorsqu'il décide quel agent doit gérer une discussion, ou s'il faut lui assigner une tâche, en mode Automatique. Le fournisseur et le modèle sont ajoutés automatiquement."
+				"descriptionHint": "Affiché à Jev lorsqu'il décide quel agent doit gérer une discussion, ou s'il faut lui assigner une tâche, en mode Automatique. Le fournisseur et le modèle sont ajoutés automatiquement.",
+				"restrictProjectsLabel": "Limiter à certains projets",
+				"restrictProjectsHint": "Si activé, l’agent ne peut être ajouté et exécuté que dans les projets sélectionnés.",
+				"allowedProjectsSelected_one": "{{count}} projet sélectionné",
+				"allowedProjectsSelected_many": "{{count}} projets sélectionnés",
+				"allowedProjectsSelected_other": "{{count}} projets sélectionnés",
+				"loadMoreProjects": "Charger plus de projets"
 			},
 			"mcp": {
 				"serverCount_one": "{{count}} serveur configuré",
@@ -645,6 +651,7 @@
 			},
 			"chatSession": "Session de discussion",
 			"taskSession": "Session de tâche",
+			"task": "Tâche",
 			"pr": "PR",
 			"connect": "Se connecter",
 			"conversationEnded": "Cette conversation est terminée.",
@@ -1512,6 +1519,11 @@
 				"button": "Exporter le projet",
 				"inProgress": "Export en cours…"
 			}
+		},
+		"blockingLinks": {
+			"title": "Terminer d'abord les tâches bloquantes",
+			"description": "Une tâche ne peut pas passer à un statut terminé tant qu'une tâche qui la bloque est encore ouverte. S'applique au tableau, aux détails de la tâche, aux automatisations et à l'API.",
+			"updateFailed": "Impossible de mettre à jour ce paramètre."
 		}
 	},
 	"taskStatuses": {
@@ -1778,7 +1790,8 @@
 				"createFailed": "Échec de l'ajout du lien. Veuillez réessayer.",
 				"notFound": "Ce lien a déjà été supprimé.",
 				"deleteFailed": "Échec de la suppression du lien. Veuillez réessayer.",
-				"updateFailed": "Impossible de mettre à jour la tâche liée. Veuillez réessayer."
+				"updateFailed": "Impossible de mettre à jour la tâche liée. Veuillez réessayer.",
+				"cycle": "Ces tâches se bloqueraient mutuellement en boucle."
 			},
 			"types": {
 				"blocks": "bloque",
@@ -2198,6 +2211,7 @@
 		"usageTitle": "{{tokens}} jetons · {{cost}}",
 		"prOpened": "PR ouverte",
 		"moreActions": "Plus d'actions",
+		"openTask": "Ouvrir la tâche",
 		"rename": {
 			"menuLabel": "Renommer",
 			"dialogTitle": "Renommer la conversation",
@@ -2257,7 +2271,25 @@
 			"assigneeQuickFilter": {
 				"label": "Filtrer par assigné",
 				"filterBy": "Filtrer par {{name}}",
+				"unassigned": "Non attribué",
+				"more": "Afficher {{count}} de plus",
 				"clear": "Effacer"
+			},
+			"quickFilters": {
+				"label": "Filtres rapides",
+				"type": "Type",
+				"status": "Statut",
+				"epic": "Epic",
+				"noEpic": "Aucun epic",
+				"loadMoreEpics": "Charger plus d'epics",
+				"clear": "Effacer les filtres",
+				"assignee": "Assigné",
+				"sprint": "Sprint",
+				"priority": "Priorité",
+				"tags": "Tags",
+				"startDate": "Date de début",
+				"dueDate": "Date d'échéance",
+				"storyPoints": "Story points"
 			},
 			"pluginNotAvailable": "Plugin non disponible",
 			"columnsTruncated": "Seules les {{max}} premières colonnes sont affichées ; certaines tâches ne figurent dans aucune colonne. Affinez la vue avec un filtre pour voir le reste.",
@@ -2350,7 +2382,10 @@
 			"unsavedTitle": "Abandonner les modifications non enregistrées ?",
 			"unsavedDescription": "Vous avez modifié les paramètres de cette vue sans les enregistrer. Enregistrez-les, ou abandonnez-les pour revenir aux derniers paramètres enregistrés.",
 			"keepEditing": "Continuer à modifier",
-			"discard": "Abandonner"
+			"discard": "Abandonner",
+			"quickFiltersTab": "Filtres rapides",
+			"quickFiltersHelp": "Choisissez les champs affichés dans la barre de filtres rapides au-dessus de cette vue et faites-les glisser pour les réordonner.",
+			"quickFiltersDefault": "Utiliser les champs par défaut"
 		},
 		"gantt": {
 			"taskColumnLabel": "Tâche",
@@ -2715,7 +2750,11 @@
 				"clearTargetTask": "Effacer la tâche cible",
 				"cronExpressionLabel": "Expression cron",
 				"cronExpressionPlaceholder": "*/15 * * * *",
-				"cronExpressionHint": "Cron standard à 5 champs (minute heure jour-du-mois mois jour-de-la-semaine), évalué en UTC",
+				"cronExpressionHint": "Cron standard à 5 champs (minute heure jour-du-mois mois jour-de-la-semaine), évalué dans le fuseau horaire ci-dessous",
+				"cronTimezoneLabel": "Fuseau horaire",
+				"cronTimezonePlaceholder": "UTC",
+				"cronTimezoneHint": "La planification est lue dans ce fuseau horaire, par exemple Europe/Paris. Laissez vide pour UTC.",
+				"cronVariablesHint": "Les actions de cette exécution peuvent utiliser {{event.scheduled_date}}, {{event.scheduled_time}} et {{event.scheduled_weekday}}, par exemple une tâche intitulée « Rapport hebdomadaire {{event.scheduled_date}} ».",
 				"cronTargetTaskHint": "La tâche sur laquelle porte cette automatisation à chaque déclenchement programmé. Laissez vide si cela ne doit atteindre qu'une action Appeler l'API ou Déclencher l'agent IA, qui n'ont pas besoin de tâche.",
 				"apiTriggerTargetTaskHint": "La tâche sur laquelle porte cette automatisation à chaque appel du webhook ci-dessous. Laissez vide si cela ne doit atteindre qu'une action Appeler l'API ou Déclencher l'agent IA, qui n'ont pas besoin de tâche.",
 				"webhookUrlLabel": "URL du webhook",

@@ -153,6 +153,13 @@ Listed in the `Mod+/` help dialog under its own "Description & docs" group
 way `general.sidebar`/`general.close` are listed despite not going through
 `matchShortcut` either.
 
+In read-only task descriptions and in task or document comments, use `Tab`
+to focus a task reference and `Enter` to open it. In an editable description,
+`Mod`+click or `Mod+Enter` with the caret in the key opens the task in a new
+tab. In the default preview mode, `Escape` dismisses a preview. In
+**Account → Profile → Task references**, choose **Link**, **Link with preview**,
+or **Inline chip** for the current browser.
+
 ## Discoverability
 
 1. **`Mod+/` help dialog** (`components/shortcuts/shortcut-help-dialog.tsx`) —
@@ -241,8 +248,8 @@ as a follow-up.
 ### i18n
 
 `shortcuts.json` (new namespace, registered in `i18n/react-i18next.d.ts`) and
-the `board.taskContextMenu` block in `projects.json` are translated in all 9
-supported locales (en, es, fr, ja, ko, pt-BR, ru, vi, zh-CN). Key *names*
+the `board.taskContextMenu` block in `projects.json` are translated in all 10
+supported locales (en, es, fr, ja, ka, ko, pt-BR, ru, vi, zh-CN). Key *names*
 (`Mod`, `Shift`, literal letters) are not translated; `Kbd`/`KbdChord` render
 the same glyphs regardless of locale.
 

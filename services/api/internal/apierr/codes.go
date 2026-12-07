@@ -159,6 +159,8 @@ const (
 	CodeSprintNameInvalid Code = "SPRINT_NAME_INVALID"
 	// CodeSprintStatusInvalid indicates an invalid sprint status value.
 	CodeSprintStatusInvalid Code = "SPRINT_STATUS_INVALID"
+	// CodeSprintDateRangeInvalid indicates a sprint end date before its start date.
+	CodeSprintDateRangeInvalid Code = "SPRINT_DATE_RANGE_INVALID"
 	// CodeSprintAlreadyComplete indicates the sprint is already completed.
 	CodeSprintAlreadyComplete Code = "SPRINT_ALREADY_COMPLETE"
 
@@ -251,6 +253,11 @@ const (
 	CodeTaskLinkNotFound Code = "TASK_LINK_NOT_FOUND"
 	// CodeTaskLinkSelf indicates an attempt to link a task to itself.
 	CodeTaskLinkSelf Code = "TASK_LINK_CANNOT_LINK_TO_SELF"
+	// CodeTaskLinkCycle indicates a blocks link would create a dependency cycle.
+	CodeTaskLinkCycle Code = "TASK_LINK_CYCLE"
+	// CodeTaskBlockedByOpenTasks indicates a task cannot move to a done status
+	// while tasks that block it are open (project setting enforce_blocking_links).
+	CodeTaskBlockedByOpenTasks Code = "TASK_BLOCKED_BY_OPEN_TASKS"
 	// CodeTaskLinkDuplicate indicates the relationship already exists.
 	CodeTaskLinkDuplicate Code = "TASK_LINK_ALREADY_EXISTS"
 	// CodeTaskLinkCrossProject indicates an attempt to link tasks from different projects.
@@ -384,6 +391,8 @@ const (
 
 	// CodeAgentNotFound indicates the requested agent does not exist.
 	CodeAgentNotFound Code = "AGENT_NOT_FOUND"
+	// CodeAgentProjectNotAllowed indicates the agent's project allowlist excludes the project.
+	CodeAgentProjectNotAllowed Code = "AGENT_PROJECT_NOT_ALLOWED"
 	// CodeAgentHandleTaken indicates the handle is already in use.
 	CodeAgentHandleTaken Code = "AGENT_HANDLE_TAKEN"
 	// CodeAgentHandleInvalid indicates the handle is empty or malformed.

@@ -207,6 +207,8 @@ In the **Auth** column, actions joined by `+` are all required, and the action a
 | `POST` | `/api/v1/projects/:projectId/tasks/:taskId/github/branches` | Access token (fresh) + `tasks:write` | Create a new git branch in the linked repository from an optional source branch (defaults to `default_branch`). |
 | `POST` | `/api/v1/github/webhook` | No (HMAC signature verified) | Receive GitHub webhook events (push, pull_request, check_run, etc.). Signature is verified with the per-repo HMAC-SHA256 secret. Always responds `204`. |
 
+**Blocking links.** A `blocks` link that would close a loop (A blocks B … blocks A) is refused with `409 TASK_LINK_CYCLE`; the check runs under a per-project lock, so concurrent requests cannot form a cycle together. When the project setting `settings.enforce_blocking_links` is `true` (off by default), moving a task into a done-category status while a task that blocks it is still open is refused with `409 TASK_BLOCKED_BY_OPEN_TASKS`, and `error_details.blocking_task_numbers` lists the open blockers (for example `"12,15"`). The check sits in the task update path, so it applies equally to the API, the board, automations and MCP. Other status moves are never checked.
+
 > **"fresh" access token**: an access token whose `must_change_password` claim is `false`. If the claim is `true`, the request is rejected with `403 AUTH_PASSWORD_CHANGE_REQUIRED` and the user must call `PATCH /api/v1/users/me/password` first.
 
 ## Current Request and Response Contracts
@@ -1269,6 +1271,9 @@ Query parameters:
 | `view_id` | – | UUID of a view; enriches each task with its manual position in that view |
 | `include` | – | `assignees`, `reporter` or both (comma-separated): embed the people behind `assignee_ids` / `reporter_id` in each task as `assignees` / `reporter` |
 | `exclude_subtasks` | `false` | When `true`, omit tasks whose parent is a live, non-Epic task in the same sprint (or both in the backlog); they are listed under that parent instead. Tasks that only belong to an Epic, or whose parent is in another sprint, stay. Ignored when `parent_task_id` is set |
+| `epic_ids` | – | Comma-separated task ids. Keep the tasks that descend from any of them through `parent_task_id`, at most `epic_depth` levels down; the epics themselves are not returned. Unlike `parent_task_id`, it combines with `sprint_id` / `sprint_ids` and every other filter |
+| `epic_id` | – | A single task id, or `null` for the tasks with no Epic among their ancestors within `epic_depth` levels. `epic_id=null` together with `epic_ids` keeps a task matching either |
+| `epic_depth` | `3` | Levels of the hierarchy the epic filters walk, from 1 to 5: 1 is an epic's direct children, 2 adds their subtasks, and so on |
 | `exclude_system_types` | `false` | When `true`, omit tasks whose type has `is_system = true` (Epic, Subtask) |
 | `scheduled_from` | – | `YYYY-MM-DD`, inclusive. Keep the tasks placed on this day or later (see `scheduled_by`): with both dates, a task whose span from start to due date reaches it |
 | `scheduled_to` | – | `YYYY-MM-DD`, inclusive. Keep the tasks placed on this day or earlier; with `scheduled_from` it is a window, and a task spanning the whole window matches even when neither of its dates is inside. Must not be before `scheduled_from` |
@@ -1791,6 +1796,7 @@ The schema and HTTP contract are consistent. Before adding the next slice (proje
 | `SPRINT_NOT_FOUND` | 404 | Sprint with the given ID does not exist. |
 | `SPRINT_NAME_INVALID` | 400 | Sprint name is empty or invalid. |
 | `SPRINT_STATUS_INVALID` | 400 | Sprint status value is not one of the allowed values. |
+| `SPRINT_DATE_RANGE_INVALID` | 400 | Sprint end date is before its start date. |
 | `VIEW_NOT_FOUND` | 404 | Sprint view with the given ID does not exist. |
 | `VIEW_NAME_INVALID` | 400 | View name is empty or invalid. |
 | `VIEW_TYPE_INVALID` | 400 | View type is not one of `board`, `table`, `gantt`, `calendar`, `plugin`, or `note`. |

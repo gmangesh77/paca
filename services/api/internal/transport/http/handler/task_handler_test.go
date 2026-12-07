@@ -39,6 +39,7 @@ type fakeTaskSvc struct {
 	lastAssignedMemberIDs []uuid.UUID
 	lastWaitingProjectIDs []uuid.UUID
 	lastColumnsBy         string
+	tags                  []string
 }
 
 func newFakeTaskSvc() *fakeTaskSvc {
@@ -161,7 +162,7 @@ func (f *fakeTaskSvc) SumTaskField(_ context.Context, projectID uuid.UUID, _ tas
 }
 
 func (f *fakeTaskSvc) ListDistinctTags(_ context.Context, _ uuid.UUID) ([]string, error) {
-	return nil, nil
+	return f.tags, nil
 }
 
 func (f *fakeTaskSvc) ListAssignedTasks(_ context.Context, memberIDs []uuid.UUID, limit int, _ *string) ([]*taskdom.Task, bool, error) {
@@ -569,6 +570,7 @@ func buildTaskHandlerRouterWithActivity(svc *fakeTaskSvc, actSvc *fakeActivitySv
 		r.Get("/tasks", h.ListTasks)
 		r.Get("/tasks/count", h.CountTasks)
 		r.Get("/tasks/columns", h.ListTaskColumns)
+		r.Get("/tasks/tags", h.ListTags)
 		r.Post("/tasks", h.CreateTask)
 		r.Get("/tasks/by-number/{taskNumber}", h.GetTaskByNumber)
 		r.Get("/tasks/{taskId}", h.GetTask)
@@ -788,6 +790,70 @@ func TestTaskHandler_ListTasks_SprintIDsTakePriority(t *testing.T) {
 	}
 	if len(svc.lastFilter.SprintIDs) != 2 || svc.lastFilter.SprintIDs[0] != sprintID1 || svc.lastFilter.SprintIDs[1] != sprintID2 {
 		t.Fatalf("unexpected sprint ids: %+v", svc.lastFilter.SprintIDs)
+	}
+}
+
+func TestTaskHandler_ListTasks_EpicFilter(t *testing.T) {
+	svc := newFakeTaskSvc()
+	r := buildTaskHandlerRouter(svc)
+	projectID := uuid.New()
+	sprintID := uuid.New()
+	epic1 := uuid.New()
+	epic2 := uuid.New()
+
+	w := doTaskRequest(r, http.MethodGet, fmt.Sprintf("/projects/%s/tasks?sprint_id=%s&epic_ids=%s,%s&epic_depth=2", projectID, sprintID, epic1, epic2), nil)
+	if w.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d: %s", w.Code, w.Body.String())
+	}
+	if len(svc.lastFilter.EpicIDs) != 2 || svc.lastFilter.EpicIDs[0] != epic1 || svc.lastFilter.EpicIDs[1] != epic2 {
+		t.Fatalf("unexpected epic ids: %+v", svc.lastFilter.EpicIDs)
+	}
+	if svc.lastFilter.EpicDepth != 2 || svc.lastFilter.EpicNull {
+		t.Fatalf("expected depth 2 and EpicNull=false, got depth=%d null=%v", svc.lastFilter.EpicDepth, svc.lastFilter.EpicNull)
+	}
+	if svc.lastFilter.SprintID == nil || *svc.lastFilter.SprintID != sprintID {
+		t.Fatalf("epic filter must keep the sprint filter, got %+v", svc.lastFilter.SprintID)
+	}
+}
+
+func TestTaskHandler_ListTasks_EpicNullAndIDsTogether(t *testing.T) {
+	svc := newFakeTaskSvc()
+	r := buildTaskHandlerRouter(svc)
+	projectID := uuid.New()
+	epicID := uuid.New()
+
+	w := doTaskRequest(r, http.MethodGet, fmt.Sprintf("/projects/%s/tasks?epic_id=null&epic_ids=%s", projectID, epicID), nil)
+	if w.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d: %s", w.Code, w.Body.String())
+	}
+	if !svc.lastFilter.EpicNull {
+		t.Fatal("expected EpicNull=true when epic_id=null")
+	}
+	if len(svc.lastFilter.EpicIDs) != 1 || svc.lastFilter.EpicIDs[0] != epicID {
+		t.Fatalf("unexpected epic ids: %+v", svc.lastFilter.EpicIDs)
+	}
+	if svc.lastFilter.EpicDepth != 0 {
+		t.Fatalf("expected depth left to its default (0), got %d", svc.lastFilter.EpicDepth)
+	}
+}
+
+func TestTaskHandler_ListTasks_EpicFilterRejectsBadInput(t *testing.T) {
+	svc := newFakeTaskSvc()
+	r := buildTaskHandlerRouter(svc)
+	projectID := uuid.New()
+	epicID := uuid.New()
+
+	for _, query := range []string{
+		"epic_id=nope",
+		"epic_ids=nope",
+		fmt.Sprintf("epic_ids=%s&epic_depth=0", epicID),
+		fmt.Sprintf("epic_ids=%s&epic_depth=%d", epicID, taskdom.MaxEpicDepth+1),
+		fmt.Sprintf("epic_ids=%s&epic_depth=deep", epicID),
+	} {
+		w := doTaskRequest(r, http.MethodGet, fmt.Sprintf("/projects/%s/tasks?%s", projectID, query), nil)
+		if w.Code != http.StatusBadRequest {
+			t.Fatalf("%s: expected 400, got %d: %s", query, w.Code, w.Body.String())
+		}
 	}
 }
 
@@ -2338,6 +2404,24 @@ func TestTaskHandler_ListTasks_ParsesGroup(t *testing.T) {
 		if w.Code != http.StatusBadRequest {
 			t.Errorf("%s: expected 400, got %d: %s", q, w.Code, w.Body.String())
 		}
+	}
+}
+
+func TestTaskHandler_ListTags(t *testing.T) {
+	svc := newFakeTaskSvc()
+	r := buildTaskHandlerRouter(svc)
+	projectID := uuid.New()
+	url := fmt.Sprintf("/projects/%s/tasks/tags", projectID)
+
+	w := doTaskRequest(r, http.MethodGet, url, nil)
+	if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), `"items":[]`) {
+		t.Fatalf("empty: got %d %s", w.Code, w.Body.String())
+	}
+
+	svc.tags = []string{"api", "bug"}
+	w = doTaskRequest(r, http.MethodGet, url, nil)
+	if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), `"items":["api","bug"]`) {
+		t.Fatalf("got %d %s", w.Code, w.Body.String())
 	}
 }
 

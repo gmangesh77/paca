@@ -41,7 +41,19 @@ type TaskLinkRepository interface {
 	// in the same transaction with both task rows locked, so concurrent
 	// attempts to link the same pair of tasks serialize instead of racing
 	// past the duplicate check.
+	//
+	// For a blocks link it also refuses (with ErrTaskLinkCycle) a link that
+	// would close a loop of blocks links; that check runs under a per-project
+	// lock so concurrent requests cannot together form a cycle.
 	CreateTaskLinkIfNotExists(ctx context.Context, l *TaskLink) (created bool, err error)
+	// ListOpenBlockerNumbers returns the task numbers of live tasks that block
+	// taskID (blocks links targeting it) and are not in a done-category
+	// status, ascending.
+	ListOpenBlockerNumbers(ctx context.Context, taskID uuid.UUID) ([]int64, error)
+	// ProjectEnforcesBlockingLinks reports whether the project has opted in to
+	// refusing completion of tasks with open blockers (projects.settings key
+	// "enforce_blocking_links"). Off by default.
+	ProjectEnforcesBlockingLinks(ctx context.Context, projectID uuid.UUID) (bool, error)
 	// DeleteTaskLink removes the link identified by id.
 	DeleteTaskLink(ctx context.Context, id uuid.UUID) error
 }
@@ -163,6 +175,13 @@ type TaskSort struct {
 	ViewID *uuid.UUID // when By == "view_position", JOIN view_task_positions for this view
 }
 
+// DefaultEpicDepth and MaxEpicDepth bound how many levels of parent_task_id
+// the epic filters of TaskFilter walk.
+const (
+	DefaultEpicDepth = 3
+	MaxEpicDepth     = 5
+)
+
 // TaskFilter carries optional criteria for listing tasks.
 type TaskFilter struct {
 	SprintID     *uuid.UUID  // single-value compat; ignored when SprintIDs is non-empty
@@ -183,6 +202,19 @@ type TaskFilter struct {
 	ExcludeSubtasks bool
 	BacklogOnly     bool    // true → only tasks where sprint_id IS NULL
 	CursorAfter     *string // opaque base64 cursor; when set, replaces offset-based paging
+	// EpicIDs, when non-empty, keeps only the tasks that descend from any of
+	// these tasks through parent_task_id, at most EpicDepth levels down: with
+	// the default depth, an epic's stories, their subtasks and the subtasks of
+	// those. The epics themselves are not part of the result. Unlike
+	// ParentTaskID it combines with the sprint filters.
+	EpicIDs []uuid.UUID
+	// EpicNull, when true, keeps the tasks with no Epic among their ancestors
+	// within EpicDepth levels. Together with EpicIDs a task matching either
+	// is kept.
+	EpicNull bool
+	// EpicDepth is how many levels of the hierarchy EpicIDs and EpicNull
+	// walk. Zero means DefaultEpicDepth; values above MaxEpicDepth are capped.
+	EpicDepth int
 	// Search, when non-nil and non-blank, restricts results to tasks whose title
 	// or "#<task_number>" id contains the text (case-insensitive).
 	Search *string

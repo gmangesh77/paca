@@ -238,6 +238,13 @@ export interface ViewConfig {
 	page_size?: number;
 	/** Saved number of tasks to fetch on the first load of this view, independent of page_size. Unset falls back to the layout's default. */
 	initial_page_size?: number;
+	/**
+	 * The fields offered in the quick filter bar above the view, in order: a
+	 * built-in key ("assignee", "type", "status", "epic", "sprint", "priority",
+	 * "tags", "start_date", "due_date", "story_points") or "cf:<field_key>" for a
+	 * custom field. Unset falls back to assignee, type, status and epic.
+	 */
+	quick_filters?: string[];
 	/** Populated only for plugin views (view_type = "plugin") */
 	plugin_manifest_id?: string;
 	plugin_component?: string;
@@ -604,6 +611,11 @@ export interface ListTasksOptions {
 	taskTypeIds?: string[];
 	taskTypeNull?: boolean;
 	parentTaskId?: string;
+	/** Keep the tasks under any of these epics, however deep (the API walks
+	 *  three levels of subtasks by default). Combines with the sprint filters. */
+	epicIds?: string[];
+	/** Keep the tasks under no epic; with `epicIds`, a task matching either. */
+	epicNull?: boolean;
 	/** Omit tasks whose parent is a non-Epic task — they are listed nested
 	 *  under that parent instead. */
 	excludeSubtasks?: boolean;
@@ -723,6 +735,9 @@ function buildTaskQueryParams(opts: ListTasksOptions = {}) {
 		params.task_type_ids = opts.taskTypeIds.join(",");
 	if (opts.parentTaskId) params.parent_task_id = opts.parentTaskId;
 	if (opts.excludeSubtasks) params.exclude_subtasks = true;
+	if (opts.epicIds && opts.epicIds.length > 0)
+		params.epic_ids = opts.epicIds.join(",");
+	if (opts.epicNull) params.epic_id = "null";
 	if (opts.sumField && opts.sumField !== "count")
 		params.sum_field = opts.sumField;
 	// For non-manual sorts, pass sort_by to the backend so the database applies the
@@ -767,6 +782,22 @@ function buildTaskQueryParams(opts: ListTasksOptions = {}) {
 	}
 	return params;
 }
+
+/** Every distinct tag used by a task in the project, alphabetically — the
+ *  pool a tag picker offers so people reuse existing tags. */
+export async function listProjectTags(projectId: string): Promise<string[]> {
+	const { data } = await apiClient.instance.get<
+		SuccessEnvelope<{ items: string[] }>
+	>(`/projects/${projectId}/tasks/tags`);
+	return data.data.items;
+}
+
+export const projectTagsQueryOptions = (projectId: string) =>
+	queryOptions({
+		queryKey: ["projects", projectId, "task-tags"],
+		queryFn: () => listProjectTags(projectId),
+		staleTime: 30 * 1000,
+	});
 
 /** The columns of a group-by dimension whose columns come from the data (tags,
  *  assignees, reporters, free-valued custom fields), narrowed by the same
