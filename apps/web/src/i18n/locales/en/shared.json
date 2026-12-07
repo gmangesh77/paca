@@ -59,7 +59,9 @@
 		},
 		"hero": {
 			"subtitleEmpty": "Your workspace is ready. Create a project, invite your team, and start shipping.",
-			"newProject": "New Project"
+			"newProject": "New Project",
+			"eyebrowEmpty": "Workspace ready",
+			"eyebrowActive": "Command center"
 		},
 		"stats": {
 			"projects": {
@@ -168,7 +170,8 @@
 					"title": "Run your first sprint",
 					"description": "Move tasks through the Plan → Act → Check → Adapt cycle."
 				}
-			}
+			},
+			"start": "Start"
 		},
 		"quickActions": {
 			"title": "Quick actions",
@@ -222,6 +225,156 @@
 			"description_other": "{{names}} still use the old requirePermissions permission model. They keep working, but they can't be reinstalled or upgraded until their authors publish versions that use requireActions.",
 			"manage": "Manage plugins",
 			"dismiss": "Dismiss"
+		},
+		"boardPreview": {
+			"label": "Animated preview of a task moving from To do to In progress to Done",
+			"caption": "Tickets flow through Plan, Act, Check and Adapt on one shared board, whether a person or an AI agent does the work.",
+			"columns": {
+				"todo": "To do",
+				"inProgress": "In progress",
+				"done": "Done"
+			},
+			"title": "Your board, live",
+			"person": "Person",
+			"agent": "AI agent"
+		},
+		"team": {
+			"humans_one": "{{count}} person",
+			"humans_other": "{{count}} people",
+			"agents_one": "{{count}} AI agent",
+			"agents_other": "{{count}} AI agents"
+		},
+		"dashboard": {
+			"header": {
+				"blocked_one": "{{count}} blocked",
+				"blocked_other": "{{count}} blocked",
+				"overdue_one": "{{count}} overdue",
+				"overdue_other": "{{count}} overdue",
+				"review_one": "{{count}} in review",
+				"review_other": "{{count}} in review",
+				"allClear": "All clear: nothing blocked, overdue or waiting for review.",
+				"newTicket": "New Ticket",
+				"blockedLabel": "blocked",
+				"overdueLabel": "overdue",
+				"reviewLabel": "in review"
+			},
+			"ai": {
+				"title": "Describe it, we'll draft it",
+				"sample": "Sample AI",
+				"label": "Describe a ticket",
+				"placeholder": "e.g. Fix the login redirect after password reset, urgent",
+				"draft": "Draft ticket",
+				"drafting": "Drafting…",
+				"error": "Describe the ticket first, then try again.",
+				"preview": "Draft preview",
+				"priority": "Priority",
+				"assignee": "Assignee",
+				"stage": "Stage",
+				"project": "Project",
+				"addToPlan": "Add to Plan",
+				"discard": "Discard",
+				"createError": "Couldn't add the ticket. Try again."
+			},
+			"priority": {
+				"critical": "Critical",
+				"high": "High",
+				"medium": "Medium",
+				"low": "Low"
+			},
+			"strip": {
+				"label": "Workflow stages",
+				"filterBy": "Filter tickets by {{stage}}",
+				"sample": "Sample count"
+			},
+			"stages": {
+				"plan": {
+					"name": "Plan",
+					"hint": "Backlog, refinement, ready"
+				},
+				"act": {
+					"name": "Act",
+					"hint": "To do and in progress"
+				},
+				"check": {
+					"name": "Check",
+					"hint": "In review or testing"
+				},
+				"adapt": {
+					"name": "Adapt",
+					"hint": "Finished, ready to learn from"
+				}
+			},
+			"attention": {
+				"title": "Needs your attention",
+				"subtitle": "Assigned to you or waiting the longest, most urgent first",
+				"showAll": "Show all",
+				"empty": "Nothing needs your attention. Nice work.",
+				"emptyStage": "No tickets in {{stage}} right now.",
+				"emptyAdapt": "Finished tickets will appear here once the backend can list them.",
+				"error": "Couldn't load your tickets.",
+				"retry": "Try again",
+				"blocked": "Blocked",
+				"overdue": "Overdue",
+				"unassigned": "Unassigned",
+				"agent": "AI agent",
+				"today": "today",
+				"age": "{{count}}d"
+			},
+			"startHere": {
+				"title": "Start here",
+				"empty": "Nothing urgent. Pick anything from your list.",
+				"open": "Open ticket",
+				"reasons": {
+					"overdue": "It is past its due date.",
+					"blocked": "Another open ticket is blocking it.",
+					"review": "It is waiting for review.",
+					"stale": "It has had the least recent activity."
+				}
+			},
+			"sprint": {
+				"title": "Sprint health",
+				"sample": "Sample",
+				"daysLeft_one": "{{count}} day left",
+				"daysLeft_other": "{{count}} days left",
+				"aria": "Burndown chart: {{remaining}} of {{total}} points remaining",
+				"actual": "Remaining",
+				"ideal": "Ideal",
+				"behind": "Slightly behind",
+				"onTrack": "On track"
+			},
+			"pulse": {
+				"title": "Human + AI pulse",
+				"empty": "No recent activity.",
+				"error": "Couldn't load activity.",
+				"person": "Person",
+				"agent": "AI agent"
+			},
+			"newTicket": {
+				"title": "New ticket",
+				"description": "Adds a ticket to the Plan stage of a project.",
+				"project": "Project",
+				"ticketTitle": "Title",
+				"cancel": "Cancel",
+				"create": "Create ticket",
+				"error": "Couldn't create the ticket. Try again."
+			}
+		},
+		"launch": {
+			"featuresLabel": "Why Paca",
+			"features": {
+				"humanAi": {
+					"title": "Humans and AI, one board",
+					"text": "Assign work to people or agents and see exactly who did what, with the same history for both."
+				},
+				"cycle": {
+					"title": "Plan, Act, Check, Adapt",
+					"text": "A built-in cycle keeps work moving and turns every sprint into something the team learns from."
+				},
+				"openSource": {
+					"title": "Open source, yours to run",
+					"text": "Self-host it, extend it with plugins, and keep your data. Apache-2.0 licensed."
+				}
+			}
 		}
 	},
 	"roleChange": {
