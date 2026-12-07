@@ -507,7 +507,13 @@ function HomePage() {
 	const [createOpen, setCreateOpen] = useState(false);
 	const [ticketOpen, setTicketOpen] = useState(false);
 	const [stage, setStage] = useState<Stage | null>(null);
-	const dashboard = useHomeDashboard();
+	// "Needs your attention" is an admin view: workspace admins and super-admins
+	// (the same permissions that open the Administration area).
+	const isAdmin =
+		hasPermission("users:write") ||
+		hasPermission("roles:write") ||
+		hasPermission("settings:write");
+	const dashboard = useHomeDashboard({ isAdmin });
 
 	const canCreate = hasPermission("projects:create");
 	const canManageAgents = hasPermission("agents:write");
@@ -578,6 +584,7 @@ function HomePage() {
 				today={today}
 				mode={projectCount > 0 ? "active" : "empty"}
 				summary={dashboard.summary}
+				showSummary={isAdmin}
 				loading={dashboard.isLoading}
 				canCreate={canCreate}
 				onPrimary={() =>
@@ -663,27 +670,31 @@ function HomePage() {
 							canCreate={canCreate}
 							suggestedAssignee={displayName}
 						/>
-						<WorkflowStrip
-							stats={dashboard.stageStats}
-							active={stage}
-							loading={dashboard.isLoading}
-							onToggle={(next) =>
-								setStage((cur) => (cur === next ? null : next))
-							}
-						/>
+						{isAdmin ? (
+							<WorkflowStrip
+								stats={dashboard.stageStats}
+								active={stage}
+								loading={dashboard.isLoading}
+								onToggle={(next) =>
+									setStage((cur) => (cur === next ? null : next))
+								}
+							/>
+						) : null}
 					</>
 				) : null}
 				{projectCount > 0 ? (
 					<div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
 						<div className="flex min-w-0 flex-col gap-6">
-							<AttentionList
-								tickets={dashboard.tickets}
-								stage={stage}
-								loading={dashboard.isLoading}
-								error={dashboard.isError}
-								onRetry={dashboard.refetch}
-								onShowAll={() => setStage(null)}
-							/>
+							{isAdmin ? (
+								<AttentionList
+									tickets={dashboard.tickets}
+									stage={stage}
+									loading={dashboard.isLoading}
+									error={dashboard.isError}
+									onRetry={dashboard.refetch}
+									onShowAll={() => setStage(null)}
+								/>
+							) : null}
 							{/* My Tasks — assigned to the current user across every project */}
 							<section>
 								<SectionHeading
@@ -705,18 +716,12 @@ function HomePage() {
 						</div>
 
 						<aside className="flex flex-col gap-6">
-							<StartHereCard
-								startHere={dashboard.startHere}
-								loading={dashboard.isLoading}
-							/>
-							<SprintHealthCard />
-							<PulseFeed
-								entries={dashboard.pulse.entries}
-								loading={dashboard.pulse.isLoading}
-								error={dashboard.pulse.isError}
-							/>
-							<DueSoonCard />
-
+							{isAdmin ? (
+								<StartHereCard
+									startHere={dashboard.startHere}
+									loading={dashboard.isLoading}
+								/>
+							) : null}
 							<section className="rounded-2xl border border-border/60 bg-card shadow-sm">
 								<header className="flex items-start justify-between gap-2 px-4 pt-4 pb-2">
 									<div>
@@ -762,6 +767,13 @@ function HomePage() {
 									</button>
 								) : null}
 							</section>
+							<SprintHealthCard projects={dashboard.projects} />
+							<PulseFeed
+								entries={dashboard.pulse.entries}
+								loading={dashboard.pulse.isLoading}
+								error={dashboard.pulse.isError}
+							/>
+							<DueSoonCard />
 						</aside>
 					</div>
 				) : (

@@ -168,7 +168,7 @@
 				},
 				"runSprint": {
 					"title": "Run your first sprint",
-					"description": "Move tasks through the Plan → Act → Check → Adapt cycle."
+					"description": "Move tasks from Backlog to In progress, In review and Done."
 				}
 			},
 			"start": "Start"
@@ -191,7 +191,7 @@
 		"about": {
 			"title": "How FlowZen works",
 			"descriptionLead": "Combine human creativity with AI speed on a shared scrumban board. Tasks flow through",
-			"workflow": "Plan → Act → Check → Adapt",
+			"workflow": "Backlog → In progress → In review → Done",
 			"descriptionTrail": "with full transparency over who — human or AI — did what.",
 			"openSource": "Open source · Apache-2.0"
 		},
@@ -228,7 +228,7 @@
 		},
 		"boardPreview": {
 			"label": "Animated preview of a task moving from To do to In progress to Done",
-			"caption": "Tickets flow through Plan, Act, Check and Adapt on one shared board, whether a person or an AI agent does the work.",
+			"caption": "Tickets move from Backlog to Done on one shared board, whether a person or an AI agent does the work.",
 			"columns": {
 				"todo": "To do",
 				"inProgress": "In progress",
@@ -256,7 +256,8 @@
 				"newTicket": "New Ticket",
 				"blockedLabel": "blocked",
 				"overdueLabel": "overdue",
-				"reviewLabel": "in review"
+				"reviewLabel": "in review",
+				"memberSubtitle": "Your tasks, and what is waiting across your projects."
 			},
 			"ai": {
 				"title": "Describe it, we'll draft it",
@@ -271,9 +272,15 @@
 				"assignee": "Assignee",
 				"stage": "Stage",
 				"project": "Project",
-				"addToPlan": "Add to Plan",
+				"addToPlan": "Add to Backlog",
 				"discard": "Discard",
-				"createError": "Couldn't add the ticket. Try again."
+				"createError": "Couldn't add the ticket. Try again.",
+				"try": "Try:",
+				"examples": {
+					"one": "Fix the login redirect, urgent",
+					"two": "Add dark mode to settings",
+					"three": "Review the onboarding emails"
+				}
 			},
 			"priority": {
 				"critical": "Critical",
@@ -284,33 +291,34 @@
 			"strip": {
 				"label": "Workflow stages",
 				"filterBy": "Filter tickets by {{stage}}",
-				"sample": "Sample count"
+				"sample": "Sample count",
+				"unavailable": "Couldn't load the count"
 			},
 			"stages": {
 				"plan": {
-					"name": "Plan",
-					"hint": "Backlog, refinement, ready"
+					"name": "Backlog",
+					"hint": "Not started yet"
 				},
 				"act": {
-					"name": "Act",
-					"hint": "To do and in progress"
+					"name": "In progress",
+					"hint": "Being worked on now"
 				},
 				"check": {
-					"name": "Check",
-					"hint": "In review or testing"
+					"name": "In review",
+					"hint": "Waiting for review or testing"
 				},
 				"adapt": {
-					"name": "Adapt",
-					"hint": "Finished, ready to learn from"
+					"name": "Done",
+					"hint": "Finished work"
 				}
 			},
 			"attention": {
 				"title": "Needs your attention",
-				"subtitle": "Assigned to you or waiting the longest, most urgent first",
+				"subtitle": "Open tickets nobody is assigned to yet, least recently active first",
 				"showAll": "Show all",
-				"empty": "Nothing needs your attention. Nice work.",
+				"empty": "Every open ticket has an owner.",
 				"emptyStage": "No tickets in {{stage}} right now.",
-				"emptyAdapt": "Finished tickets will appear here once the backend can list them.",
+				"emptyAdapt": "Finished tickets are counted but not listed here. Open a project to browse them.",
 				"error": "Couldn't load your tickets.",
 				"retry": "Try again",
 				"blocked": "Blocked",
@@ -332,26 +340,64 @@
 				}
 			},
 			"sprint": {
-				"title": "Sprint health",
-				"sample": "Sample",
+				"title": "Sprint progress",
+				"projectLabel": "Choose a project",
+				"allProjects": "All projects",
+				"sprintCount_one": "{{count}} sprint",
+				"sprintCount_other": "{{count}} sprints",
 				"daysLeft_one": "{{count}} day left",
 				"daysLeft_other": "{{count}} days left",
-				"aria": "Burndown chart: {{remaining}} of {{total}} points remaining",
-				"actual": "Remaining",
-				"ideal": "Ideal",
-				"behind": "Slightly behind",
-				"onTrack": "On track"
+				"startsIn_one": "starts in {{count}} day",
+				"startsIn_other": "starts in {{count}} days",
+				"ended": "ended",
+				"left_points": "points left of {{total}}",
+				"left_tickets": "tickets left of {{total}}",
+				"done": "{{percent}}% done",
+				"pace": {
+					"ahead": "Ahead of plan",
+					"onTrack": "On track",
+					"behind": "Behind plan"
+				},
+				"notStarted": "Not started",
+				"finished": "Finished",
+				"messages": {
+					"ahead": "You are ahead of the plan.",
+					"onTrack": "You are keeping up with the plan.",
+					"behind": "Less is done than planned.",
+					"notStarted": "This sprint has not started yet.",
+					"finished": "This sprint is over."
+				},
+				"start": "Start",
+				"today": "Today",
+				"end": "End",
+				"workLeft": "Work left",
+				"plan": "Plan",
+				"howToRead": "Stay on or below the dashed line to finish on time. Estimated from when tickets were finished.",
+				"chartLabel": "Chart of work left in the sprint: {{left}} of {{total}} remaining",
+				"empty": "This project has no sprint with dates yet.",
+				"emptyAll": "None of your projects has a sprint with dates yet.",
+				"noTickets": "This sprint has no tickets yet.",
+				"error": "Couldn't load sprint progress.",
+				"exampleData": "Example data",
+				"exampleBadge": "Example",
+				"seeExample": "See an example",
+				"exampleName": "Example sprint",
+				"exampleNote": "This is example data, not your tickets."
 			},
 			"pulse": {
 				"title": "Human + AI pulse",
 				"empty": "No recent activity.",
 				"error": "Couldn't load activity.",
 				"person": "Person",
-				"agent": "AI agent"
+				"agent": "AI agent",
+				"pagination": "Activity pages",
+				"newer": "Newer activity",
+				"older": "Older activity",
+				"range": "{{from}}–{{to}} of {{total}}"
 			},
 			"newTicket": {
 				"title": "New ticket",
-				"description": "Adds a ticket to the Plan stage of a project.",
+				"description": "Adds a ticket to the Backlog of a project.",
 				"project": "Project",
 				"ticketTitle": "Title",
 				"cancel": "Cancel",
@@ -367,8 +413,8 @@
 					"text": "Assign work to people or agents and see exactly who did what, with the same history for both."
 				},
 				"cycle": {
-					"title": "Plan, Act, Check, Adapt",
-					"text": "A built-in cycle keeps work moving and turns every sprint into something the team learns from."
+					"title": "A clear path from idea to done",
+					"text": "Every ticket moves through Backlog, In progress, In review and Done, so everyone can see where work stands."
 				},
 				"openSource": {
 					"title": "Open source, yours to run",
