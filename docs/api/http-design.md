@@ -579,7 +579,7 @@ Only one export per project may be queued or running at a time. Files are kept f
   "requested_by": "a3f4...",
   "kind": "project_archive",
   "status": "completed",
-  "file_name": "Paca-export-2026-10-03.zip",
+  "file_name": "FlowZen-export-2026-10-03.zip",
   "file_size": 18234,
   "row_count": 120,
   "created_at": "2026-10-03T10:00:00Z",

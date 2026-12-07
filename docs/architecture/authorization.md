@@ -8,7 +8,7 @@ For the user-facing view (writing policies, worked examples, the web editor) see
 
 ## The model
 
-Paca uses AWS-IAM-style JSON policies. The engine lives in `internal/platform/authz/iam` (pure: no database, no HTTP).
+FlowZen uses AWS-IAM-style JSON policies. The engine lives in `internal/platform/authz/iam` (pure: no database, no HTTP).
 
 **Role.** A named policy document (`roles.policy`). One role type serves what used to be global roles and project roles. A role is either a *platform role* (no owner project) or owned by one project (`roles.project_id`), and only that project can attach it.
 

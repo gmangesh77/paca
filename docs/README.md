@@ -1,6 +1,6 @@
 # Documentation
 
-This directory is the main documentation home for Paca.
+This directory is the main documentation home for FlowZen.
 
 ## Sections
 
@@ -12,7 +12,7 @@ This directory is the main documentation home for Paca.
 - [architecture/authorization.md](architecture/authorization.md): the IAM-style policy model (statements, actions, resources, conditions, role attachments), route gates, list scoping, and how to add a route safely.
 - [ai-agent/pm-agent.md](ai-agent/pm-agent.md): PM / business analyst agent — drafts requirements in Refinement for human approval, read-only on code.
 - [guides/getting-started.md](guides/getting-started.md): what a new contributor should read first.
-- [guides/mcp-server-setup.md](guides/mcp-server-setup.md): setup guide for integrating AI agents (Claude, custom agents) with Paca via MCP server.
+- [guides/mcp-server-setup.md](guides/mcp-server-setup.md): setup guide for integrating AI agents (Claude, custom agents) with FlowZen via MCP server.
 - [guides/local-development.md](guides/local-development.md): local development intent and future setup direction.
 - [guides/design-system.md](guides/design-system.md): visual language, component patterns, and interaction conventions for the web UI.
 - [guides/iam-authorization.md](guides/iam-authorization.md): start here for authorization: principals, roles, attachments, how a request is decided, the full actions/resources/conditions reference, built-in roles, guard rails, the web UI and troubleshooting.
@@ -29,7 +29,7 @@ This directory is the main documentation home for Paca.
 - [plugins/backend-plugin-system.md](plugins/backend-plugin-system.md): WASM runtime, host function bridge, and route registration.
 - [plugins/marketplace.md](plugins/marketplace.md): public GitHub marketplace catalog schema and install flow.
 - [plugins/sdk-reference.md](plugins/sdk-reference.md): full API reference for `@paca-ai/plugin-sdk-react` (TypeScript) and `github.com/Paca-AI/plugin-sdk` (Go).
-- [plugins/developer-guide.md](plugins/developer-guide.md): step-by-step guide to building and publishing a Paca plugin.
+- [plugins/developer-guide.md](plugins/developer-guide.md): step-by-step guide to building and publishing a FlowZen plugin.
 
 ## Principles
 

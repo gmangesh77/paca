@@ -2,9 +2,9 @@
 
 ## Overview
 
-The Paca MCP server supports **plugin-contributed tools**. Each installed Paca plugin can ship a small Node.js-compatible ESM module that declares MCP tool definitions and handles tool calls. When the MCP server starts, it fetches the list of enabled plugins from the API and dynamically loads any plugin that declares an `mcp.remoteEntryUrl` in its manifest.
+The FlowZen MCP server supports **plugin-contributed tools**. Each installed FlowZen plugin can ship a small Node.js-compatible ESM module that declares MCP tool definitions and handles tool calls. When the MCP server starts, it fetches the list of enabled plugins from the API and dynamically loads any plugin that declares an `mcp.remoteEntryUrl` in its manifest.
 
-From the AI client's perspective, plugin tools appear alongside core Paca tools in a single flat list — there is no visible distinction.
+From the AI client's perspective, plugin tools appear alongside core FlowZen tools in a single flat list — there is no visible distinction.
 
 ## Architecture
 
@@ -13,7 +13,7 @@ MCP Client (Claude, Copilot, Cursor, …)
     │
     │ stdio
     ▼
-Paca MCP Server (apps/mcp)
+FlowZen MCP Server (apps/mcp)
     │
     ├── Startup: GET /api/v1/plugins
     │       │
@@ -26,7 +26,7 @@ Paca MCP Server (apps/mcp)
     │
     └── CallTool → route to plugin registry OR core handlers
                         │
-                        └── plugin handler calls Paca API
+                        └── plugin handler calls FlowZen API
                               /api/v1/plugins/{pluginId}/…
 ```
 
@@ -104,7 +104,7 @@ export default entry;
 ## Contributing to any core tool's response (`getToolContext`)
 
 A plugin can optionally implement `getToolContext` on its `PluginMCPEntry` to
-attach additional text to the response of **any** core Paca tool call — not
+attach additional text to the response of **any** core FlowZen tool call — not
 just `get_task`. This lets an AI client see a plugin's data (linked
 branches, checklist items, BDD scenarios, …) inline in whatever core tool it
 already called, without separately discovering and calling the plugin's own
@@ -197,7 +197,7 @@ Tool names must match `[a-z][a-z0-9_]*`.
 ## Security Considerations
 
 - Plugin MCP modules run in the **same Node.js process** as the MCP server with no sandboxing (v1). Only install plugins from trusted sources.
-- The `PluginAPIClient` authenticates using the MCP server's API key. Plugin access is scoped by Paca's existing authorization model (routes under `/api/v1/plugins/{pluginId}/`).
+- The `PluginAPIClient` authenticates using the MCP server's API key. Plugin access is scoped by FlowZen's existing authorization model (routes under `/api/v1/plugins/{pluginId}/`).
 - The server fetches `remoteEntryUrl` at startup — not at every tool call — so the module is cached for the server's lifetime.
 - `http://` URLs are permitted for local development only. In production, all `remoteEntryUrl` values should use `https://`.
 

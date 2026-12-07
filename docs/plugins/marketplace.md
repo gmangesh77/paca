@@ -1,10 +1,10 @@
 # Plugin Marketplace
 
-This document defines the plugin marketplace used by Paca.
+This document defines the plugin marketplace used by FlowZen.
 
 ## Overview
 
-Paca uses a public GitHub repository as the marketplace source of truth:
+FlowZen uses a public GitHub repository as the marketplace source of truth:
 
 - Repository: `Paca-AI/paca-plugins`
 - Catalog file: `catalog/plugins.json`
@@ -72,7 +72,7 @@ When an admin clicks Install in the web app:
    - Frontend / MCP / skills: `PLUGINS_FRONTEND_DIR`, `PLUGINS_MCP_DIR`, `PLUGINS_SKILLS_DIR` `/<plugin-id>/...`
 
    With `s3` the same files are uploaded to `{PLUGINS_S3_PREFIX}/<plugin-id>/` in the storage bucket.
-5. API registers plugin record in database (`plugins` table) — rejecting the install with `PLUGIN_INCOMPATIBLE_HOST_VERSION` if the downloaded manifest's `minCoreVersion` (see [backend-plugin-system.md](backend-plugin-system.md#minimum-host-version-mincoreversion)) is newer than the running Paca build.
+5. API registers plugin record in database (`plugins` table) — rejecting the install with `PLUGIN_INCOMPATIBLE_HOST_VERSION` if the downloaded manifest's `minCoreVersion` (see [backend-plugin-system.md](backend-plugin-system.md#minimum-host-version-mincoreversion)) is newer than the running FlowZen build.
 6. API runs plugin migrations.
 7. API loads/reloads runtime module.
 
@@ -112,7 +112,7 @@ Plugin developers publish through PRs to `Paca-AI/paca-plugins`:
 2. Ensure four artifact tar.gz URLs are public and immutable.
 3. Add or update plugin entry in `catalog/plugins.json`.
 4. Open PR with version bump and release notes.
-5. After merge, the plugin appears automatically in Paca marketplace UI.
+5. After merge, the plugin appears automatically in FlowZen marketplace UI.
 
 ## Operational Notes
 

@@ -1,6 +1,6 @@
-# Contributing to Paca
+# Contributing to FlowZen
 
-Thanks for contributing to Paca.
+Thanks for contributing to FlowZen.
 
 ## Repository Shape
 
@@ -18,7 +18,7 @@ Thanks for contributing to Paca.
 
 ## Our Promise to Contributors
 
-Paca is free and non-profit, and it belongs to the community. There will never be paid tiers or paywalled features: every feature is free for everyone, and contributions will not be relicensed into a closed or commercial edition. See [Our Promise](README.md#our-promise-free-forever-owned-by-the-community) in the README.
+FlowZen is free and non-profit, and it belongs to the community. There will never be paid tiers or paywalled features: every feature is free for everyone, and contributions will not be relicensed into a closed or commercial edition. See [Our Promise](README.md#our-promise-free-forever-owned-by-the-community) in the README.
 
 ## Development Setup
 

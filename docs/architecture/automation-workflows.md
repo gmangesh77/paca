@@ -287,8 +287,8 @@ migration (`000064_iam_roles.sql`) kept the grants their old project roles had.
 ## AI agent integration
 
 Workflow management is exposed to AI agents as ordinary MCP tools in the
-existing Paca MCP server (`apps/mcp/src/tools/workflow-tools.ts`) — the same
-mechanism used for every other Paca resource (tasks, sprints, docs, etc.),
+existing FlowZen MCP server (`apps/mcp/src/tools/workflow-tools.ts`) — the same
+mechanism used for every other FlowZen resource (tasks, sprints, docs, etc.),
 not a special-cased sandbox tool or a separate server. The MCP server lists
 these tools unconditionally, the same as every other tool; enforcement of
 the calling agent's own `workflows:read` / `workflows:write` project

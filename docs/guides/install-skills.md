@@ -1,10 +1,10 @@
-# Paca Skills
+# FlowZen Skills
 
-Use Paca directly from Claude Code, Gemini CLI, Cursor, OpenCode, Goose, or any AGENTS.md-reading tool, with `/paca` and related slash commands. Once installed, your AI coding tool will use your Paca workspace for tasks, documentation, and sprint management — instead of creating local files.
+Use FlowZen directly from Claude Code, Gemini CLI, Cursor, OpenCode, Goose, or any AGENTS.md-reading tool, with `/paca` and related slash commands. Once installed, your AI coding tool will use your FlowZen workspace for tasks, documentation, and sprint management — instead of creating local files.
 
 ## Install
 
-The installer fetches all skill content — Paca's bundled set and anything contributed by your installed plugins — from a running Paca instance's API (`GET /api/v1/skills`, `GET /api/v1/plugins`) rather than GitHub or any local copy, so installed content always matches the exact version that instance is running. A reachable Paca instance is therefore required, whether you run it via `curl | bash` or from a local clone:
+The installer fetches all skill content — FlowZen's bundled set and anything contributed by your installed plugins — from a running FlowZen instance's API (`GET /api/v1/skills`, `GET /api/v1/plugins`) rather than GitHub or any local copy, so installed content always matches the exact version that instance is running. A reachable FlowZen instance is therefore required, whether you run it via `curl | bash` or from a local clone:
 
 ```bash
 PACA_API_URL=http://localhost:8080 \
@@ -47,13 +47,13 @@ If neither is set and a real terminal is attached, the installer prompts for a s
 
 ### Including plugin-contributed skills
 
-If your Paca instance also has plugins installed that contribute their own skills, no extra step is needed — the installer checks for those automatically alongside the bundled set, using the same `PACA_API_URL`/`PACA_API_KEY` above.
+If your FlowZen instance also has plugins installed that contribute their own skills, no extra step is needed — the installer checks for those automatically alongside the bundled set, using the same `PACA_API_URL`/`PACA_API_KEY` above.
 
 `/paca-setup` (below) already collects both values interactively and can re-run the installer with them for you.
 
 ## Configure the MCP server
 
-The skill requires the Paca MCP server to be connected. After installing the skill, run `/paca-setup` inside a Claude Code session for an interactive setup walkthrough, or follow the quick steps below.
+The skill requires the FlowZen MCP server to be connected. After installing the skill, run `/paca-setup` inside a Claude Code session for an interactive setup walkthrough, or follow the quick steps below.
 
 ### Quick setup — Claude Code CLI
 
@@ -64,7 +64,7 @@ claude mcp add paca \
   -- npx -y @paca-ai/paca-mcp
 ```
 
-Replace `<your-api-key>` (from Paca → Settings → API Keys) and `<your-paca-url>` (e.g. `http://localhost:8080` or your hosted URL).
+Replace `<your-api-key>` (from FlowZen → Settings → API Keys) and `<your-paca-url>` (e.g. `http://localhost:8080` or your hosted URL).
 
 ### Project-level setup (recommended for teams)
 
@@ -113,11 +113,11 @@ Restart Claude Desktop after saving.
 
 ## Commands
 
-All commands read your Paca documentation first — before taking any action, Claude calls `list_documents` and reads the relevant docs so it understands the project context. Documentation updates are always written back to Paca Docs via `update_document` or `create_document`, never as local files.
+All commands read your FlowZen documentation first — before taking any action, Claude calls `list_documents` and reads the relevant docs so it understands the project context. Documentation updates are always written back to FlowZen Docs via `update_document` or `create_document`, never as local files.
 
 ### `/paca <request>`
 
-General-purpose Paca operations in plain English. Routes to the right tool based on intent.
+General-purpose FlowZen operations in plain English. Routes to the right tool based on intent.
 
 ```
 /paca Fix the login redirect bug, assign to sprint 3
@@ -138,7 +138,7 @@ Acts as the project's PM / business analyst: talks a feature request or bug thro
 
 ### `/paca-epic <requirements>`
 
-Converts requirements into a structured epic: creates the parent task, breaks it into child stories, and writes a spec document — all in Paca.
+Converts requirements into a structured epic: creates the parent task, breaks it into child stories, and writes a spec document — all in FlowZen.
 
 ```
 /paca-epic As a user I want to reset my password via email
@@ -147,7 +147,7 @@ Converts requirements into a structured epic: creates the parent task, breaks it
 
 ### `/paca-clarify <task-or-doc>`
 
-Reads a task or document, identifies ambiguities (scope gaps, missing edge cases, undefined terms), asks targeted questions, then updates the spec in Paca with the resolved content.
+Reads a task or document, identifies ambiguities (scope gaps, missing edge cases, undefined terms), asks targeted questions, then updates the spec in FlowZen with the resolved content.
 
 ```
 /paca-clarify #42
@@ -157,7 +157,7 @@ Reads a task or document, identifies ambiguities (scope gaps, missing edge cases
 
 ### `/paca-breakdown <task>`
 
-Decomposes a task or epic into smaller, independent, estimable sub-tasks and creates them in Paca.
+Decomposes a task or epic into smaller, independent, estimable sub-tasks and creates them in FlowZen.
 
 ```
 /paca-breakdown #42
@@ -195,7 +195,7 @@ Scores tasks by business value, urgency, effort, and dependencies against the pr
 
 ### `/paca-do <task>`
 
-Executes a task end-to-end: marks it in progress, reads all relevant docs, does the work (code, writing, research), then marks it done and updates any affected Paca documentation.
+Executes a task end-to-end: marks it in progress, reads all relevant docs, does the work (code, writing, research), then marks it done and updates any affected FlowZen documentation.
 
 ```
 /paca-do #42
@@ -213,7 +213,7 @@ Derives test cases from acceptance criteria, runs them, and posts results as a t
 
 ### `/paca-doc <task-or-topic>`
 
-Writes or updates a document in Paca Docs. Reads existing docs first to match tone and avoid duplication.
+Writes or updates a document in FlowZen Docs. Reads existing docs first to match tone and avoid duplication.
 
 ```
 /paca-doc #42                          ← document the feature in task #42
@@ -251,7 +251,7 @@ Designs and builds an automation — Trigger → Condition → Action graphs (st
 
 ### `/paca-role-policy <what the role should allow>`
 
-Drafts the JSON policy of a Paca role: read-only roles, limiting someone to one sprint, restricting an agent or environment, access to specific projects. It asks a few clarifying questions and replies with one JSON policy, a plain-language summary and caveats. It **only drafts**: it never creates, updates, attaches or deletes a role. Paste the result into the role editor's Advanced (JSON) view (see [Roles and policies](roles-and-policies.md)).
+Drafts the JSON policy of a FlowZen role: read-only roles, limiting someone to one sprint, restricting an agent or environment, access to specific projects. It asks a few clarifying questions and replies with one JSON policy, a plain-language summary and caveats. It **only drafts**: it never creates, updates, attaches or deletes a role. Paste the result into the role editor's Advanced (JSON) view (see [Roles and policies](roles-and-policies.md)).
 
 ```
 /paca-role-policy read-only role for project ABC
@@ -260,7 +260,7 @@ Drafts the JSON policy of a Paca role: read-only roles, limiting someone to one 
 
 ### `/paca-setup`
 
-Interactive setup wizard. Walks you through connecting Claude Code to your Paca instance and verifying the connection.
+Interactive setup wizard. Walks you through connecting Claude Code to your FlowZen instance and verifying the connection.
 
 ```
 /paca-setup
@@ -270,23 +270,23 @@ Interactive setup wizard. Walks you through connecting Claude Code to your Paca 
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `PACA_API_KEY` | Yes | — | API key (Paca → Settings → API Keys) |
-| `PACA_API_URL` | No | `http://localhost:8080` | Your Paca instance URL |
+| `PACA_API_KEY` | Yes | — | API key (FlowZen → Settings → API Keys) |
+| `PACA_API_URL` | No | `http://localhost:8080` | Your FlowZen instance URL |
 
-## Make Paca the default for your project
+## Make FlowZen the default for your project
 
-To make Claude always prefer Paca tools in a project (without needing to type `/paca` every time), add this to your project's `CLAUDE.md`:
+To make Claude always prefer FlowZen tools in a project (without needing to type `/paca` every time), add this to your project's `CLAUDE.md`:
 
 ```markdown
 ## Project management
 
-This project uses Paca for all project management. When working in this codebase:
+This project uses FlowZen for all project management. When working in this codebase:
 
-- **Tasks and to-dos** → use `create_task` / `list_tasks` via the Paca MCP tools. Do not create local TODO files or add TODO comments.
-- **Documentation** → use `create_document` / `update_document` via Paca MCP. Do not create standalone `.md` docs unless they belong in the repository (e.g. README, CONTRIBUTING).
-- **Sprint planning** → use `create_sprint` / `list_sprints` via Paca MCP.
+- **Tasks and to-dos** → use `create_task` / `list_tasks` via the FlowZen MCP tools. Do not create local TODO files or add TODO comments.
+- **Documentation** → use `create_document` / `update_document` via FlowZen MCP. Do not create standalone `.md` docs unless they belong in the repository (e.g. README, CONTRIBUTING).
+- **Sprint planning** → use `create_sprint` / `list_sprints` via FlowZen MCP.
 
-If Paca MCP tools are not available, say so and ask the user to run `/paca-setup`.
+If FlowZen MCP tools are not available, say so and ask the user to run `/paca-setup`.
 ```
 
 ## Uninstall

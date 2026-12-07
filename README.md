@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/assets/paca-logo.svg" alt="Paca logo" width="256" />
+  <img src="docs/assets/paca-logo.svg" alt="FlowZen logo" width="256" />
 </p>
 
-<h1 align="center">Paca</h1>
+<h1 align="center">FlowZen</h1>
 
 <p align="center"><strong>AI-native. Free. Lightweight. Open-source.<br/>The fully customizable alternative to Jira, Trello, ClickUp, and Monday.</strong></p>
 
@@ -41,7 +41,7 @@
   ·
   <a href="#mcp-server--connect-any-ai-agent-to-paca">MCP Server</a>
   ·
-  <a href="#paca-skills--claude-code-gemini-cli-cursor-and-more">Paca Skills</a>
+  <a href="#paca-skills--claude-code-gemini-cli-cursor-and-more">FlowZen Skills</a>
   ·
   <a href="docs/architecture/overview.md">Architecture</a>
   ·
@@ -52,19 +52,19 @@
 
 ---
 
-## What is Paca?
+## What is FlowZen?
 
-Paca is a **non-profit, community-driven** project: a **self-hosted project management platform** where AI agents and humans collaborate as equal teammates inside a Scrum team — not as chatbots bolted on the side.
+FlowZen is a **non-profit, community-driven** project: a **self-hosted project management platform** where AI agents and humans collaborate as equal teammates inside a Scrum team — not as chatbots bolted on the side.
 
-Jira gives you a backlog. ClickUp gives you automations. Monday gives you dashboards. **Paca gives your AI agents a seat at the table.** They join sprint planning, pick up tasks from the board, write BDD specs, and adapt alongside humans in real time.
+Jira gives you a backlog. ClickUp gives you automations. Monday gives you dashboards. **FlowZen gives your AI agents a seat at the table.** They join sprint planning, pick up tasks from the board, write BDD specs, and adapt alongside humans in real time.
 
-Everything about Paca — its workflow, its data model, its UI — is **configurable and extendable via plugins**.
+Everything about FlowZen — its workflow, its data model, its UI — is **configurable and extendable via plugins**.
 
 ---
 
-## Why Paca?
+## Why FlowZen?
 
-| | Jira / Trello / ClickUp / Monday | **Paca** |
+| | Jira / Trello / ClickUp / Monday | **FlowZen** |
 |:--|:--|:--|
 | **AI integration** | Chatbot add-ons, peripheral automation | AI agents as first-class Scrum teammates |
 | **Collaboration model** | Human-only by default | Human + AI, side by side on the same board |
@@ -78,22 +78,22 @@ Everything about Paca — its workflow, its data model, its UI — is **configur
 
 ## Our Promise: Free Forever, Owned by the Community
 
-Paca is, and will always be, **free and non-profit**.
+FlowZen is, and will always be, **free and non-profit**.
 
 - **No paid tiers.** There will never be a "Pro", "Team", or "Enterprise" edition.
 - **No paywalled features.** Every feature — today and in the future — is available to everyone, at no cost.
 - **No open-core bait-and-switch.** We will not move existing features behind a paywall or a license change.
-- **Belongs to the community.** Paca is built by its contributors and for its users. It is not a vendor's product, and its direction is shaped in the open through issues, discussions, and pull requests.
-- **Not a business.** No company sells Paca and there is no paid edition. Sponsors help cover infrastructure costs; the project's direction stays with the community.
+- **Belongs to the community.** FlowZen is built by its contributors and for its users. It is not a vendor's product, and its direction is shaped in the open through issues, discussions, and pull requests.
+- **Not a business.** No company sells FlowZen and there is no paid edition. Sponsors help cover infrastructure costs; the project's direction stays with the community.
 - **Everyone is welcome to help.** Code, docs, translations, plugins, bug reports, and ideas all count. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
 ## Core Idea: Humans and AI Agents, One Scrum Team
 
-The central insight behind Paca is that **AI agents should participate in the Scrum process**, not just generate output in isolation.
+The central insight behind FlowZen is that **AI agents should participate in the Scrum process**, not just generate output in isolation.
 
-In Paca, AI agents:
+In FlowZen, AI agents:
 
 - Are **assigned to sprints** and appear on the Scrumban board alongside human teammates
 - **Pick up tasks** from the backlog and update their status in real time
@@ -104,18 +104,18 @@ In Paca, AI agents:
 This is not automation. It is **genuine collaboration** — rooted in the Cynefin / Stacey framework's recognition that complex domains require teams, not pipelines.
 
 <p align="center">
-  <img src="docs/assets/demo-assign-task.gif" width="720" alt="Paca Demo — AI Agents as Real Scrum Teammates on the Scrumban Board" />
+  <img src="docs/assets/demo-assign-task.gif" width="720" alt="FlowZen Demo — AI Agents as Real Scrum Teammates on the Scrumban Board" />
 </p>
 
 ---
 
 ## Fully Customizable — Configuration and Plugins
 
-Paca ships as a small, focused core. Everything else is optional.
+FlowZen ships as a small, focused core. Everything else is optional.
 
-**Configuration-driven:** workflows, statuses, field definitions, board layouts, sprint rules, and agent behavior are all driven by project-level configuration files. No code needed to adapt Paca to your team's process.
+**Configuration-driven:** workflows, statuses, field definitions, board layouts, sprint rules, and agent behavior are all driven by project-level configuration files. No code needed to adapt FlowZen to your team's process.
 
-**Plugin system:** extend or replace any part of Paca via plugins. Plugins are compiled to **WebAssembly (WASM)** for the backend (write in Go, Rust, AssemblyScript — anything with a WASM target) and standard module bundles for the frontend. Plugins run in a sandboxed environment with a capability-based permission model; they declare exactly what host functions they need, and nothing more.
+**Plugin system:** extend or replace any part of FlowZen via plugins. Plugins are compiled to **WebAssembly (WASM)** for the backend (write in Go, Rust, AssemblyScript — anything with a WASM target) and standard module bundles for the frontend. Plugins run in a sandboxed environment with a capability-based permission model; they declare exactly what host functions they need, and nothing more.
 
 ```
 plugins/
@@ -123,10 +123,10 @@ plugins/
 └── frontend/       # UI modules — add custom pages, board views, widgets
 ```
 
-Browse and install community plugins directly from the **Plugin Marketplace** inside the Paca UI — no command line required. Go to **Settings → Plugins → Marketplace**, find a plugin, and click **Install**.
+Browse and install community plugins directly from the **Plugin Marketplace** inside the FlowZen UI — no command line required. Go to **Settings → Plugins → Marketplace**, find a plugin, and click **Install**.
 
 <p align="center">
-  <img src="docs/assets/demo-plugin-marketplace.gif" width="720" alt="Paca Plugin Marketplace — Install Community Plugins in One Click" />
+  <img src="docs/assets/demo-plugin-marketplace.gif" width="720" alt="FlowZen Plugin Marketplace — Install Community Plugins in One Click" />
 </p>
 
 For local development or custom plugins, you can also install from the filesystem:
@@ -139,7 +139,7 @@ For local development or custom plugins, you can also install from the filesyste
 
 ## The P-A-C-A Cycle
 
-Paca structures team collaboration around four phases that mirror both Scrum and the scientific method:
+FlowZen structures team collaboration around four phases that mirror both Scrum and the scientific method:
 
 ```
 Plan  →  Act  →  Check  →  Adapt
@@ -168,7 +168,7 @@ Plan  →  Act  →  Check  →  Adapt
 
 - **Real-time collaborative document editing** — several people (and agents) can edit the same document at once and see each other's changes live.
 - **Gantt view** — the Roadmap view is now a full Gantt chart with task links and zoom.
-- **Edit documents as files over MCP** — let Claude Code or any editor work on your project docs as local Markdown files, then push the edits back to Paca with conflict detection. See [`pull` and `push`](apps/mcp/README.md#command-line-pull-and-push).
+- **Edit documents as files over MCP** — let Claude Code or any editor work on your project docs as local Markdown files, then push the edits back to FlowZen with conflict detection. See [`pull` and `push`](apps/mcp/README.md#command-line-pull-and-push).
 - **Analyst role and `/paca-analyst`** — talk a request or bug through with an agent and get draft tasks in a new **Refinement** status for a human to approve.
 - **Drag-and-drop docs** — move documents and folders around in the sidebar.
 - **SSO-only mode** — block password sign-in and restrict SSO access by IdP group or role.
@@ -178,7 +178,7 @@ Plan  →  Act  →  Check  →  Adapt
 ## What's New in v0.20.0
 
 - **Git integration — agents that work on your pull requests** — connect a Git host and let AI agents work where your code lives. Mention an agent on a pull/merge request or issue, or hand it work, and it replies, pushes commits, reviews, and fixes CI, with every action attributed to a bot identity and bounded by least-privilege credentials. GitHub ships first, and the provider SPI lets a plugin add GitLab, Bitbucket, Gitea or Azure DevOps without touching the core.
-  - **Connections and linked repositories** — add any number of connections per host (a GitHub App, a bot user, or an access token), owned by the workspace or by a single project, then link repositories through them. Paca receives change-request, branch, comment, review and check events for linked repositories and routes them to the project.
+  - **Connections and linked repositories** — add any number of connections per host (a GitHub App, a bot user, or an access token), owned by the workspace or by a single project, then link repositories through them. FlowZen receives change-request, branch, comment, review and check events for linked repositories and routes them to the project.
   - **Task references** — change requests and branches are tied to the tasks they mention, so a task shows its code changes alongside its activity.
   - **Agent identities** — give an agent its own bot name, avatar and handle, or let it act through the connection its repository was linked with.
   - **Permissions** — Git actions are governed by the same [roles and policies](docs/guides/roles-and-policies.md) as everything else.
@@ -189,7 +189,7 @@ Plan  →  Act  →  Check  →  Adapt
 
 ## What's New in v0.19.0
 
-- **Role-based authorization (IAM-style)** — access in Paca is now controlled by **roles**: named JSON policies that allow or deny *actions* on *resources*, the same model as AWS IAM. A role is the only thing that grants access, nothing is allowed by default, and an explicit **Deny** always wins. Edits take effect on the person's next request.
+- **Role-based authorization (IAM-style)** — access in FlowZen is now controlled by **roles**: named JSON policies that allow or deny *actions* on *resources*, the same model as AWS IAM. A role is the only thing that grants access, nothing is allowed by default, and an explicit **Deny** always wins. Edits take effect on the person's next request.
   - **Configure roles per resource** — a policy names the exact resource it covers, from a whole project (`project/<id>/*`) down to a single task, sprint, doc, view, workflow, environment, agent or conversation. Give someone read-only access to one sprint, let an agent write docs in a single folder, or keep a team away from production environments.
   - **Conditions** — narrow a statement further by sprint, task status or type, assignee, doc folder, environment type, and more.
   - **Simple and Advanced editors** — build a role from a permission list in the **Simple** editor, or write the policy directly in the **Advanced** JSON editor with autocomplete and validation.
@@ -206,20 +206,20 @@ Plan  →  Act  →  Check  →  Adapt
   - **Jev Condition in automations** — a new condition node that routes a workflow on Jev's answer (a choice, a score, or yes/no), falling back to the **Else** branch whenever Jev is unsure or unavailable.
 
 <p align="center">
-  <img src="docs/assets/demo-jev.gif" width="720" alt="Paca v0.17.0 — Jev AI: Agent Auto-routing, Task Auto-fill, Auto-assign, and Jev Conditions" />
+  <img src="docs/assets/demo-jev.gif" width="720" alt="FlowZen v0.17.0 — Jev AI: Agent Auto-routing, Task Auto-fill, Auto-assign, and Jev Conditions" />
 </p>
 
 ---
 
 ## What's New in v0.15.0
 
-- **Browser extension for page annotations** — comment directly on an element of a running [environment](docs/ai-agent/environment-management.md)'s preview page, right on the page itself, and turn any comment into a real Paca task in one click. It authenticates through your existing Paca session — no separate login — via the same-hostname cookie trick documented in [apps/extension/README.md](apps/extension/README.md). Install the pre-built zip from each [release](https://github.com/Paca-AI/paca/releases), or build it from source.
+- **Browser extension for page annotations** — comment directly on an element of a running [environment](docs/ai-agent/environment-management.md)'s preview page, right on the page itself, and turn any comment into a real FlowZen task in one click. It authenticates through your existing FlowZen session — no separate login — via the same-hostname cookie trick documented in [apps/extension/README.md](apps/extension/README.md). Install the pre-built zip from each [release](https://github.com/Paca-AI/paca/releases), or build it from source.
 
 <p align="center">
-  <img src="docs/assets/demo-browser-extension.gif" width="720" alt="Paca v0.15.0 — Browser Extension for Commenting on Environment Previews" />
+  <img src="docs/assets/demo-browser-extension.gif" width="720" alt="FlowZen v0.15.0 — Browser Extension for Commenting on Environment Previews" />
 </p>
 
-- **`provider_cli` agent type** — run an agent on a CLI you're already logged into — Claude Code, Codex, Gemini CLI, or Cursor CLI — inside one of its own static environments. Log into the CLI once from the environment's terminal (a static environment, because the CLI's own login has to persist across conversations), and Paca drives that CLI directly for every conversation afterward, syncing your configured MCP servers into its config along the way.
+- **`provider_cli` agent type** — run an agent on a CLI you're already logged into — Claude Code, Codex, Gemini CLI, or Cursor CLI — inside one of its own static environments. Log into the CLI once from the environment's terminal (a static environment, because the CLI's own login has to persist across conversations), and FlowZen drives that CLI directly for every conversation afterward, syncing your configured MCP servers into its config along the way.
 
 ---
 
@@ -228,7 +228,7 @@ Plan  →  Act  →  Check  →  Adapt
 - **Static environments** — create a named, long-lived container that persists independently of any single conversation: agents attach to it instead of spinning up a fresh disposable sandbox, so files on disk and background processes survive across chats. Reach a running environment through an in-browser terminal, real SSH with per-environment authorized keys, or user-managed port forwards to preview a live dev server — on both self-hosted Docker Compose and Kubernetes/Helm. See [docs/ai-agent/environment-management.md](docs/ai-agent/environment-management.md) for the full design.
 
 <p align="center">
-  <img src="docs/assets/demo-environments.gif" width="720" alt="Paca v0.14.0 — Static Environments with Terminal, SSH, and Port Forwarding" />
+  <img src="docs/assets/demo-environments.gif" width="720" alt="FlowZen v0.14.0 — Static Environments with Terminal, SSH, and Port Forwarding" />
 </p>
 
 ---
@@ -244,14 +244,14 @@ Plan  →  Act  →  Check  →  Adapt
 - **Event-driven automation engine** — a complete redesign of the automation system into a visual, n8n-style graph builder. Compose **Trigger → Condition → Action** flows on an interactive canvas with multi-branch switch logic, an `Else` fallback path, and nine built-in trigger types — including UTC cron schedules, due-date offsets, task-dependency gates, and inbound webhooks with secret-token auth. Actions can **retarget linked tasks** (parent, children, blockers, or explicit picks) with automatic fan-out, **dispatch AI agents** with custom prompts, or **call external APIs**. Every run is traced step-by-step in a new **Run History** panel, and a project-wide **Dependency Map** visualizes cross-task automation relationships. Plugins can contribute custom trigger, condition, and action node types via WASM.
 
 <p align="center">
-  <img src="docs/assets/demo-automation-workflow.png" width="720" alt="Paca v0.11.0 — Event-Driven Automation Engine with Visual Graph Builder" />
+  <img src="docs/assets/demo-automation-workflow.png" width="720" alt="FlowZen v0.11.0 — Event-Driven Automation Engine with Visual Graph Builder" />
 </p>
 
 ---
 
 ## What's New in v0.10.0
 
-- **ACP agent support** — connect any [Agent Client Protocol](https://agentclientprotocol.com) coding CLI as a Paca AI agent: Claude Code, Codex, Gemini CLI, or a custom ACP server. A lightweight local bridge (`paca-acp-bridge`) runs from your project's source directory and streams the conversation back to Paca over an authenticated WebSocket — no code is cloned into a cloud sandbox, and the agent uses your own local auth, git/`gh` credentials, and whatever MCP servers or skills you've already set up for that CLI. See [apps/acp-bridge/README.md](apps/acp-bridge/README.md) for setup.
+- **ACP agent support** — connect any [Agent Client Protocol](https://agentclientprotocol.com) coding CLI as a FlowZen AI agent: Claude Code, Codex, Gemini CLI, or a custom ACP server. A lightweight local bridge (`paca-acp-bridge`) runs from your project's source directory and streams the conversation back to FlowZen over an authenticated WebSocket — no code is cloned into a cloud sandbox, and the agent uses your own local auth, git/`gh` credentials, and whatever MCP servers or skills you've already set up for that CLI. See [apps/acp-bridge/README.md](apps/acp-bridge/README.md) for setup.
 
 ---
 
@@ -259,16 +259,16 @@ Plan  →  Act  →  Check  →  Adapt
 
 ## What's New in v0.4.0
 
-- **In-app AI chat** — chat with AI agents at the project level to plan work, create or update epics, stories, tasks, and documentation — all in plain English without leaving Paca
+- **In-app AI chat** — chat with AI agents at the project level to plan work, create or update epics, stories, tasks, and documentation — all in plain English without leaving FlowZen
 
 <p align="center">
-  <img src="docs/assets/demo-ai-chat.gif" width="720" alt="Paca v0.4.0 — In-app AI Chat for Project Planning and Task Management" />
+  <img src="docs/assets/demo-ai-chat.gif" width="720" alt="FlowZen v0.4.0 — In-app AI Chat for Project Planning and Task Management" />
 </p>
 
 - **Activity diff & revert** — every field change in the activity pane now shows a before/after diff; one click reverts a change to its previous value
 
 <p align="center">
-  <img src="docs/assets/demo-activity-diff-revert.gif" width="720" alt="Paca v0.4.0 — Activity Diff and Revert" />
+  <img src="docs/assets/demo-activity-diff-revert.gif" width="720" alt="FlowZen v0.4.0 — Activity Diff and Revert" />
 </p>
 
 ---
@@ -280,11 +280,11 @@ Plan  →  Act  →  Check  →  Adapt
 - **Activity diff & revert** — see a visual diff for every field change in the activity pane and revert any change with one click
 - **BDD Collaboration** — Gherkin scenario editor co-authored by POs, BAs, and AI agents
 - **System Design Documents (SDD)** — living architecture docs that keep AI agents contextually grounded
-- **MCP Server** — connect Claude, custom agents, or any MCP-compatible tool directly into Paca's data layer
+- **MCP Server** — connect Claude, custom agents, or any MCP-compatible tool directly into FlowZen's data layer
 - **Claude Code skill** — `/paca` slash command for Claude Code; manage tasks, docs, and sprints in plain English without leaving your editor
 - **Real-time updates** — Socket.IO delivery; everyone sees changes the moment they happen
 - **OpenHands-powered agents** — AI agents run on the [OpenHands](https://github.com/All-Hands-AI/OpenHands) SDK; each agent executes inside its own isolated sandbox container so your host environment is never touched
-- **WASM plugin sandbox** — extend Paca safely; plugins cannot escape their declared permissions
+- **WASM plugin sandbox** — extend FlowZen safely; plugins cannot escape their declared permissions
 - **Self-hosted** — runs on a single Docker Compose command; your data never leaves your infrastructure
 - **Lightweight by default** — minimal core, no feature bloat; add only what your team actually needs
 
@@ -303,7 +303,7 @@ curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh |
 The script walks you through configuration interactively and starts the full stack. Open `http://your-server-ip` when it finishes.
 
 <p align="center">
-  <img src="docs/assets/demo-install.gif" width="720" alt="How to Install Paca on Any Linux Server with One Command" />
+  <img src="docs/assets/demo-install.gif" width="720" alt="How to Install FlowZen on Any Linux Server with One Command" />
 </p>
 
 **Non-interactive (CI, scripts, AI coding agents):** set `PACA_YES=1` — required for
@@ -315,7 +315,7 @@ can be steered with an environment variable instead of accepting its default:
 PACA_YES=1 bash <(curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh)
 ```
 
-> **If you are an AI agent installing Paca on someone's behalf:** use this script
+> **If you are an AI agent installing FlowZen on someone's behalf:** use this script
 > rather than hand-writing `docker-compose.yml` / `.env` yourself — it pins
 > compatible image tags and generates every secret in the format the services
 > expect, so it's far less likely to drift from what a given release needs. See
@@ -346,7 +346,7 @@ Database migrations run automatically on API startup. Non-interactive (CI, AI ag
 
 ### Option 2 — Kubernetes (Helm chart)
 
-For running Paca on an existing Kubernetes cluster instead of a single Docker host. No repository clone required — the chart is published as an OCI artifact alongside every other release image.
+For running FlowZen on an existing Kubernetes cluster instead of a single Docker host. No repository clone required — the chart is published as an OCI artifact alongside every other release image.
 
 ```bash
 kubectl create namespace paca
@@ -359,9 +359,9 @@ See [Artifact Hub](https://artifacthub.io/packages/helm/paca/paca) for the full 
 
 ---
 
-## MCP Server — Connect Any AI Agent to Paca
+## MCP Server — Connect Any AI Agent to FlowZen
 
-Paca ships an [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that gives any compatible AI agent direct, structured access to your workspace — projects, tasks, sprints, documents, members, and more. No scraping, no custom APIs to wire up.
+FlowZen ships an [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that gives any compatible AI agent direct, structured access to your workspace — projects, tasks, sprints, documents, members, and more. No scraping, no custom APIs to wire up.
 
 The server is published as **`@paca-ai/paca-mcp`** on npm. You run it with `npx`; your MCP client handles the rest.
 
@@ -388,7 +388,7 @@ The server is published as **`@paca-ai/paca-mcp`** on npm. You run it with `npx`
 }
 ```
 
-3. Restart Claude Desktop. Claude now has access to all Paca tools and can answer requests like:
+3. Restart Claude Desktop. Claude now has access to all FlowZen tools and can answer requests like:
    - *"List all active sprints in project X"*
    - *"Create a task for implementing OAuth and assign it to sprint 3"*
    - *"Add a comment to task #42 with my progress update"*
@@ -413,8 +413,8 @@ Any client that speaks MCP works. Typical configuration:
 
 | Variable | Required | Default | Description |
 |:--|:--|:--|:--|
-| `PACA_API_KEY` | Yes | — | API key from your Paca instance (Settings → API Keys) |
-| `PACA_API_URL` | No | `http://localhost:8080` | URL of your Paca API |
+| `PACA_API_KEY` | Yes | — | API key from your FlowZen instance (Settings → API Keys) |
+| `PACA_API_URL` | No | `http://localhost:8080` | URL of your FlowZen API |
 
 ### Available Tools
 
@@ -439,20 +439,20 @@ For a complete reference and advanced configuration (agent-mode, plugin tools, p
 
 ## `/paca` skills — Claude Code, Gemini CLI, Cursor, and more
 
-Install the Paca skill set and manage your entire Paca workspace through natural-language slash commands — without leaving your editor and without creating local files. Every command reads your Paca documentation first to understand the project before acting.
+Install the FlowZen skill set and manage your entire FlowZen workspace through natural-language slash commands — without leaving your editor and without creating local files. Every command reads your FlowZen documentation first to understand the project before acting.
 
-Skills use the [Agent Skills](https://agentskills.io/specification) format (YAML frontmatter + instructions) and are served by a running Paca instance's own API (`GET /api/v1/skills`), not read from a checked-out directory — so installed content always matches the exact version that instance runs. The install script fetches and installs them to [Claude Code](https://claude.ai/code) (`~/.claude/commands/`), Gemini CLI (`~/.gemini/commands/`), Cursor (`.cursor/commands/`, project-scoped), and any AGENTS.md-reading tool (project-scoped) in one pass, and also pulls in skills contributed by your installed plugins. See [docs/guides/install-skills.md](docs/guides/install-skills.md) for details.
+Skills use the [Agent Skills](https://agentskills.io/specification) format (YAML frontmatter + instructions) and are served by a running FlowZen instance's own API (`GET /api/v1/skills`), not read from a checked-out directory — so installed content always matches the exact version that instance runs. The install script fetches and installs them to [Claude Code](https://claude.ai/code) (`~/.claude/commands/`), Gemini CLI (`~/.gemini/commands/`), Cursor (`.cursor/commands/`, project-scoped), and any AGENTS.md-reading tool (project-scoped) in one pass, and also pulls in skills contributed by your installed plugins. See [docs/guides/install-skills.md](docs/guides/install-skills.md) for details.
 
 ### Install
 
-Point the installer at a running Paca instance and run this once in your terminal to install all skills to every supported platform found on this machine:
+Point the installer at a running FlowZen instance and run this once in your terminal to install all skills to every supported platform found on this machine:
 
 ```bash
 PACA_API_URL=http://localhost:8080 \
   curl -fsSL https://raw.githubusercontent.com/Paca-AI/paca/master/scripts/install-paca-skills.sh | bash
 ```
 
-Then connect the Paca MCP server to Claude Code:
+Then connect the FlowZen MCP server to Claude Code:
 
 ```bash
 claude mcp add paca \
@@ -470,14 +470,14 @@ Run `/paca-setup` inside a Claude Code session for a guided interactive walkthro
 | `/paca <request>` | General task, doc, and sprint operations in plain English |
 | `/paca-analyst <idea or bug>` | Talk a request or bug through and draft tasks in Refinement for a human to approve |
 | `/paca-epic <requirements>` | Turn requirements into an epic with child stories and a spec doc |
-| `/paca-clarify <task-or-doc>` | Identify ambiguities, ask questions, and update the spec in Paca |
+| `/paca-clarify <task-or-doc>` | Identify ambiguities, ask questions, and update the spec in FlowZen |
 | `/paca-breakdown <task>` | Decompose a task into independent, estimable sub-tasks |
 | `/paca-sprint` | Plan a sprint from the backlog against capacity and goals |
 | `/paca-estimate <task(s)>` | Estimate story points and write them back to tasks |
 | `/paca-prioritize` | Score and set priorities across the backlog |
 | `/paca-do <task>` | Execute a task, update its status, and keep docs current |
 | `/paca-test <task>` | Derive test cases, run them, and record results as a comment |
-| `/paca-doc <task-or-topic>` | Write or update documentation in Paca Docs |
+| `/paca-doc <task-or-topic>` | Write or update documentation in FlowZen Docs |
 | `/paca-review <task>` | Review a task's pull request on spec and standards axes, read CI, submit a verdict |
 | `/paca-triage` | Triage unsorted tasks: type, duplicates, ready / needs info / decline |
 | `/paca-retro` | Sprint retrospective from the record, with improvements turned into tasks |
@@ -510,13 +510,13 @@ See [docs/architecture/overview.md](docs/architecture/overview.md) for detail.
 
 ---
 
-## The "Paca" Story
+## The "FlowZen" Story
 
 The name is a small pun on the Japanese word **"Baka" (ばか)** — "silly."
 
 In the early days, we jokingly called our AI assistants "silly" when they hallucinated. And building a serious project management platform as a free, open-source alternative to multi-billion-dollar tools might also seem a bit silly.
 
-But Paca is built from conviction: human-AI collaboration in a real Scrum team should be accessible to every team, everywhere — not locked behind a vendor's pricing model. We think that's worth being a little foolish about. 🦙✨
+But FlowZen is built from conviction: human-AI collaboration in a real Scrum team should be accessible to every team, everywhere — not locked behind a vendor's pricing model. We think that's worth being a little foolish about. 🦙✨
 
 ---
 
@@ -528,7 +528,7 @@ But Paca is built from conviction: human-AI collaboration in a real Scrum team s
 | [docs/guides/getting-started.md](docs/guides/getting-started.md) | Getting started (install, Docker, local dev) |
 | [docs/guides/local-development.md](docs/guides/local-development.md) | Contributor dev environment setup |
 | [docs/guides/mcp-server-setup.md](docs/guides/mcp-server-setup.md) | Connect AI agents via MCP |
-| [docs/guides/install-skills.md](docs/guides/install-skills.md) | `/paca` skill for Claude Code — manage Paca from your editor |
+| [docs/guides/install-skills.md](docs/guides/install-skills.md) | `/paca` skill for Claude Code — manage FlowZen from your editor |
 | [apps/extension/README.md](apps/extension/README.md) | Browser extension — comment on environment preview pages, turn comments into tasks |
 | [docs/plugins/](docs/plugins/) | Plugin system: backend (WASM) and frontend |
 | [deploy/README.md](deploy/README.md) | Full deployment reference |
@@ -539,10 +539,10 @@ But Paca is built from conviction: human-AI collaboration in a real Scrum team s
 
 ## Contributors
 
-Thanks to everyone who has helped build Paca. 💛
+Thanks to everyone who has helped build FlowZen. 💛
 
 <a href="https://github.com/Paca-AI/paca/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Paca-AI/paca" alt="Paca contributors" />
+  <img src="https://contrib.rocks/image?repo=Paca-AI/paca" alt="FlowZen contributors" />
 </a>
 
 Want to see your face here? Read [CONTRIBUTING.md](CONTRIBUTING.md) and open a pull request.
@@ -557,9 +557,9 @@ Distributed under the **Apache License 2.0**. See [LICENSE](LICENSE) for details
 
 ## A Small Thank-You for the Community
 
-Some partners offer a little extra to folks who find them through Paca — just perks for this project, not promotions:
+Some partners offer a little extra to folks who find them through FlowZen — just perks for this project, not promotions:
 
-- **Fluxion AI** — signup bonus bumped to **$3** for anyone who joins through Paca's community link: [https://fluxionai.world/register?source=github&campaign=github-paca&promo=PACA](https://fluxionai.world/register?source=github&campaign=github-paca&promo=PACA)
+- **Fluxion AI** — signup bonus bumped to **$3** for anyone who joins through FlowZen's community link: [https://fluxionai.world/register?source=github&campaign=github-paca&promo=PACA](https://fluxionai.world/register?source=github&campaign=github-paca&promo=PACA)
 
 
 

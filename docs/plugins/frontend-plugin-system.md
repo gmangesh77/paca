@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Paca frontend plugin system is built on **Vite Module Federation** (via `@module-federation/vite`). The core `apps/web` application acts as the **host**. Each plugin ships as a **remote entry** — a separately built JavaScript bundle that exposes React components through a well-known contract defined by `@paca-ai/plugin-sdk-react`.
+The FlowZen frontend plugin system is built on **Vite Module Federation** (via `@module-federation/vite`). The core `apps/web` application acts as the **host**. Each plugin ships as a **remote entry** — a separately built JavaScript bundle that exposes React components through a well-known contract defined by `@paca-ai/plugin-sdk-react`.
 
 Plugins are loaded lazily when the user first navigates to a surface that has an active plugin registered for it. No plugin code is fetched until it is needed.
 
@@ -77,7 +77,7 @@ interface ViewContext {
 }
 ```
 
-The `PluginSDK` object exposes the plugin's backend API client (scoped to `/api/v1/plugins/{pluginId}/`) and a set of UI utility functions (toast, confirmation dialog, navigation). Plugins **cannot** import Paca's internal React Query cache or TanStack Router instances.
+The `PluginSDK` object exposes the plugin's backend API client (scoped to `/api/v1/plugins/{pluginId}/`) and a set of UI utility functions (toast, confirmation dialog, navigation). Plugins **cannot** import FlowZen's internal React Query cache or TanStack Router instances.
 
 ## Host-Side Implementation
 
@@ -153,7 +153,7 @@ A plugin can own whole pages, not just fragments. A page is a component register
 
 The prefix is `/plugin-pages/`, not `/plugins/`: the gateway reserves `/plugins/*` for the plugins' static frontend assets (`/plugins/<id>/assets/remoteEntry.js`), so a page under it would never reach the web app.
 
-An `app` page exists for **callbacks**: an external service (a GitHub App manifest/installation, an OAuth provider) sends the browser back to a URL, and that URL has to be a page on the Paca origin. Pointing the service at a plugin *backend* route instead does not work for a browser redirect — the redirect carries no `Authorization` header and the short-lived access-token cookie may have expired during the detour, so the host answers with a bare `AUTH_UNAUTHENTICATED` JSON document.
+An `app` page exists for **callbacks**: an external service (a GitHub App manifest/installation, an OAuth provider) sends the browser back to a URL, and that URL has to be a page on the FlowZen origin. Pointing the service at a plugin *backend* route instead does not work for a browser redirect — the redirect carries no `Authorization` header and the short-lived access-token cookie may have expired during the detour, so the host answers with a bare `AUTH_UNAUTHENTICATED` JSON document.
 
 An `app` page avoids that because it lives under the authenticated layout:
 

@@ -1,6 +1,6 @@
 # Plugin Developer Guide
 
-This guide walks you through building a complete Paca plugin from scratch. By the end you will have a working plugin with a backend WASM module, a frontend micro-frontend component, and a published manifest.
+This guide walks you through building a complete FlowZen plugin from scratch. By the end you will have a working plugin with a backend WASM module, a frontend micro-frontend component, and a published manifest.
 
 > **Example plugin:** A fully working reference implementation is available at [github.com/Paca-AI/paca-plugin-example](https://github.com/Paca-AI/paca-plugin-example). It demonstrates every backend and frontend SDK feature and can be used as a starting point for new plugins.
 
@@ -8,13 +8,13 @@ This guide walks you through building a complete Paca plugin from scratch. By th
 
 - Go 1.21+ with TinyGo 0.32+ for WASM compilation.
 - Node.js 20+ and pnpm 9+ for the frontend.
-- A running local Paca instance (see [local-development.md](../guides/local-development.md)).
+- A running local FlowZen instance (see [local-development.md](../guides/local-development.md)).
 
 ---
 
 ## Plugin Repository Layout
 
-You may develop your plugin in its own repository or as a directory inside the Paca monorepo's `plugins/` folder.
+You may develop your plugin in its own repository or as a directory inside the FlowZen monorepo's `plugins/` folder.
 
 ```
 my-plugin/
@@ -96,7 +96,7 @@ my-plugin/
 }
 ```
 
-When `middlewares` is omitted on a route, Paca applies an authenticated-only
+When `middlewares` is omitted on a route, FlowZen applies an authenticated-only
 default policy (`authn` + `requireFreshPassword`, no action check). Authorization is
 declared with `requireActions` and IAM actions (`<domain>:<verb>`, e.g.
 `tasks:write` or your plugin's own `time_logging:manage_all`); the legacy
@@ -107,7 +107,7 @@ webhook endpoints that must accept anonymous requests).
 
 **Choosing an `id`:** Use reverse-domain notation: `com.yourcompany.feature-name`. First-party plugins use `com.paca.*`. The ID becomes part of the API path (`/api/v1/plugins/{id}/...`) and the database schema name, so it must be stable after first release.
 
-**`minCoreVersion`:** The minimum Paca (host) version your plugin requires, as a strict `X.Y.Z` (or `vX.Y.Z`) semver string — omit it if your plugin has no minimum. The host checks this on every install and every manifest update (including marketplace upgrades) and rejects the request with `PLUGIN_INCOMPATIBLE_HOST_VERSION` if the running build is older. A self-hosted instance not built from a tagged release (running version `"dev"`) is treated as unconstrained, since there's nothing meaningful to compare against. You can read the running instance's version from `GET /api/v1/version` (`current` field).
+**`minCoreVersion`:** The minimum FlowZen (host) version your plugin requires, as a strict `X.Y.Z` (or `vX.Y.Z`) semver string — omit it if your plugin has no minimum. The host checks this on every install and every manifest update (including marketplace upgrades) and rejects the request with `PLUGIN_INCOMPATIBLE_HOST_VERSION` if the running build is older. A self-hosted instance not built from a tagged release (running version `"dev"`) is treated as unconstrained, since there's nothing meaningful to compare against. You can read the running instance's version from `GET /api/v1/version` (`current` field).
 
 ---
 
@@ -378,7 +378,7 @@ Output goes to `dist/remoteEntry.js` (and associated chunks).
 
 ## Step 3b — Write MCP Tools (optional)
 
-If you want your plugin's functionality to be accessible to AI clients (Claude, GitHub Copilot, Cursor, etc.) through the Paca MCP server, add an MCP entry module.
+If you want your plugin's functionality to be accessible to AI clients (Claude, GitHub Copilot, Cursor, etc.) through the FlowZen MCP server, add an MCP entry module.
 
 ### Add `mcp` to your manifest
 
@@ -511,7 +511,7 @@ See [mcp-plugin-system.md](mcp-plugin-system.md) for the full architecture and s
 
 ## Step 4 — Install the Plugin Locally
 
-1. Copy the plugin bundle into your local Paca plugin store path:
+1. Copy the plugin bundle into your local FlowZen plugin store path:
 
 ```sh
 mkdir -p /path/to/paca/plugins/dist/com.example.my-plugin
@@ -605,7 +605,7 @@ func TestListItems(t *testing.T) {
 - Follow semver. Increment the **patch** version for bug fixes, **minor** for new extension points, **major** for breaking changes to your API.
 - Database migrations are **additive only**. Never drop or rename columns in a migration; use a new migration file.
 - When you release a new version, update `plugin.json` and re-upload the bundle. The host will detect the version change on next startup and run new migrations.
-- If a release depends on a host capability that only exists in a newer Paca build, bump `minCoreVersion` alongside it — otherwise the manifest change describes something the current host can't provide.
+- If a release depends on a host capability that only exists in a newer FlowZen build, bump `minCoreVersion` alongside it — otherwise the manifest change describes something the current host can't provide.
 
 ---
 
@@ -614,7 +614,7 @@ func TestListItems(t *testing.T) {
 Before sharing your plugin:
 
 - [ ] Plugin ID follows reverse-domain notation.
-- [ ] `minCoreVersion` is set to the minimum Paca version you tested against — installs on older hosts are rejected automatically.
+- [ ] `minCoreVersion` is set to the minimum FlowZen version you tested against — installs on older hosts are rejected automatically.
 - [ ] All DB tables are within your plugin's schema.
 - [ ] No secrets or credentials are hard-coded in the WASM binary or JS bundle.
 - [ ] The WASM binary is signed with your private key (include the public key in `plugin.json` under `publisher.publicKey`).

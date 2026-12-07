@@ -1,7 +1,7 @@
 # AI Agent — Default Skill Set
 
 > **How `services/agent-runner` gets these skills today**: at the start of each
-> `llm`-type conversation it fetches `GET /api/v1/skills?target=agent` (Paca's
+> `llm`-type conversation it fetches `GET /api/v1/skills?target=agent` (FlowZen's
 > bundled skills plus those of enabled plugins, with the `paca` router rows
 > plugins declare — cached for 30 seconds, last good copy served if a refresh
 > fails; see `internal/bundledskills`), prepends them to the agent's own
@@ -12,20 +12,20 @@
 > (keyword-activated) skill selection, so every skill reaches the sandbox
 > unconditionally.
 
-Every agent is *meant* to automatically get Paca's default skill set, in addition to whatever skills the user configures for that agent (`agent_skills` table, edited from the agent's Skills tab) and whatever skills are contributed by enabled plugins (see [skills-plugin-system.md](../plugins/skills-plugin-system.md)). Neither `ai-agent` nor `agent-runner` has a local skills directory of its own — all default skill content lives as embedded Markdown in `services/api/internal/platform/bundledskills/content/` and is served over `GET /api/v1/skills?target=agent`. This endpoint, and the merge-at-conversation-start behavior described below, are unchanged by the migration — they're `services/api`'s own responsibility either way; `agent-runner` calls this endpoint at the start of each conversation (see the notice above).
+Every agent is *meant* to automatically get FlowZen's default skill set, in addition to whatever skills the user configures for that agent (`agent_skills` table, edited from the agent's Skills tab) and whatever skills are contributed by enabled plugins (see [skills-plugin-system.md](../plugins/skills-plugin-system.md)). Neither `ai-agent` nor `agent-runner` has a local skills directory of its own — all default skill content lives as embedded Markdown in `services/api/internal/platform/bundledskills/content/` and is served over `GET /api/v1/skills?target=agent`. This endpoint, and the merge-at-conversation-start behavior described below, are unchanged by the migration — they're `services/api`'s own responsibility either way; `agent-runner` calls this endpoint at the start of each conversation (see the notice above).
 
-The same `bundledskills` package also serves a second flavor — `GET /api/v1/skills` (default, `target=cli` or omitted) — consumed by `scripts/install-paca-skills.sh` for Claude Code/Gemini CLI/Cursor/AGENTS.md installs and by ACP-bridge agents. Each skill is authored **once** as `content/<name>.md` (the cli-flavor content); `List()` derives the agent-flavor variant mechanically by condition: a `compatibility: …` frontmatter line becomes a `triggers: […]` one, and a "if Paca MCP is not connected" fallback section (irrelevant to a conversation that's always connected) is dropped. Only two skills have a `content/<name>.agent.md`, hand-authoring a separate agent-flavor body, because their *content* genuinely differs — `paca` (the agent flavor is meant to use an `invoke_skill`-style tool for routing; the cli flavor suggests slash commands, since external CLIs have no equivalent tool) and `paca-do` (the agent flavor adds a clone/push/PR section, since the sandboxed agent has no local git checkout the way an external CLI session already does) — plus `paca-setup`, which is `CLIOnly` (the in-product agent's MCP server is always auto-configured, so there's nothing to set up). See that file's package doc comment for the exact rule.
+The same `bundledskills` package also serves a second flavor — `GET /api/v1/skills` (default, `target=cli` or omitted) — consumed by `scripts/install-paca-skills.sh` for Claude Code/Gemini CLI/Cursor/AGENTS.md installs and by ACP-bridge agents. Each skill is authored **once** as `content/<name>.md` (the cli-flavor content); `List()` derives the agent-flavor variant mechanically by condition: a `compatibility: …` frontmatter line becomes a `triggers: […]` one, and a "if FlowZen MCP is not connected" fallback section (irrelevant to a conversation that's always connected) is dropped. Only two skills have a `content/<name>.agent.md`, hand-authoring a separate agent-flavor body, because their *content* genuinely differs — `paca` (the agent flavor is meant to use an `invoke_skill`-style tool for routing; the cli flavor suggests slash commands, since external CLIs have no equivalent tool) and `paca-do` (the agent flavor adds a clone/push/PR section, since the sandboxed agent has no local git checkout the way an external CLI session already does) — plus `paca-setup`, which is `CLIOnly` (the in-product agent's MCP server is always auto-configured, so there's nothing to set up). See that file's package doc comment for the exact rule.
 
 ## Two formats, two behaviors
 
-- **`paca.md`** — a plain Markdown file (not named `SKILL.md`), Paca's baseline operating procedure. It has no `triggers:` frontmatter, so it's meant to be treated as *legacy format with `trigger=None`*: its full content always injected into every conversation's system prompt, regardless of how the agent was invoked. It routes to the specialized skills below and includes a task-status → skill routing table (e.g. in-progress → `paca-do`, in-review → `paca-test`) so the model picks the right one once it reads the task via the Paca MCP tool.
+- **`paca.md`** — a plain Markdown file (not named `SKILL.md`), FlowZen's baseline operating procedure. It has no `triggers:` frontmatter, so it's meant to be treated as *legacy format with `trigger=None`*: its full content always injected into every conversation's system prompt, regardless of how the agent was invoked. It routes to the specialized skills below and includes a task-status → skill routing table (e.g. in-progress → `paca-do`, in-review → `paca-test`) so the model picks the right one once it reads the task via the FlowZen MCP tool.
 - **`paca-do/`, `paca-clarify/`, `paca-breakdown/`, `paca-doc/`, `paca-epic/`, `paca-estimate/`, `paca-prioritize/`, `paca-role-policy/`, `paca-analyst/`, `paca-sprint/`, `paca-test/`, `paca-automation/`, `paca-review/`, `paca-triage/`, `paca-retro/`, `paca-feedback/`, `paca-board/`, `paca-team/`** — each a `<name>/SKILL.md` directory (the AgentSkills standard). These are meant to be *model-selectable*: listed by name and description in `<available_skills>`, full content read on demand (progressive disclosure), auto-injected on typing e.g. `/paca-do #42` via each one's `triggers: ["/<name>"]`. `services/agent-runner` has no equivalent to trigger-based (keyword-activated) skill selection at all yet — see `agent.Skill`'s doc comment in the Go source — so even an agent with these skills explicitly attached would get every enabled one injected unconditionally on every turn, not selected on demand.
 
 `paca-role-policy` helps a user *draft* the JSON policy of a role (see [Roles and policies](../guides/roles-and-policies.md)): it clarifies who/what/where, then outputs one JSON policy plus a plain-language summary for the user to paste into the role editor's Advanced (JSON) view. It is draft-only by design and its content forbids creating, updating, attaching or deleting a role or claiming it did. It embeds the built-in action list, resource forms, condition keys and scope rules; a bundled-skills test checks every action and JSON example in it against the real IAM registry and validator, so adding an action to `iam.BuiltinActions()` requires listing it in the skill. It has only a cli-flavor file (agent flavor derived) and is routed to from the `paca` skill.
 
 `paca-analyst` is the PM / business-analyst workflow: it runs feature and bug intake in chat (references, fit check, confirmed examples; repro steps, evidence and a code check), searches the board for overlap, and writes drafts only in a refinement-category status — editing a matching draft directly, or creating a linked `Addendum to #N` draft when the match is past Refinement. It never commits, pushes or approves. The guarantees come from the project **Analyst** role, not the skill; see [pm-agent.md](pm-agent.md).
 
-`paca-setup` (used to wire the Paca MCP server into a Claude Code session) is intentionally **not** ported to the agent flavor — the in-product agent always has its MCP server auto-configured, so there's nothing to set up.
+`paca-setup` (used to wire the FlowZen MCP server into a Claude Code session) is intentionally **not** ported to the agent flavor — the in-product agent always has its MCP server auto-configured, so there's nothing to set up.
 
 ## Action-type context, not free-text prompts
 
@@ -41,15 +41,15 @@ This requires only a `services/api` rebuild/redeploy to take effect for the `tar
 
 For a plugin author wanting to contribute a skill instead of editing this bundled set, see [skills-plugin-system.md](../plugins/skills-plugin-system.md).
 
-## Engineering practices and Paca-feature skills
+## Engineering practices and FlowZen-feature skills
 
 The skill set follows [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering): small, single-purpose skills that interview before building, work in thin vertical slices, and leave a written record. Two layers:
 
 **Practices inside existing skills.** `paca-do` builds code test-first in vertical slices, diagnoses non-obvious bugs feedback-loop-first (reproduce, ranked hypotheses, regression test) and opens PRs with a summary / evidence / risk body; `paca-breakdown` favors tracer-bullet slices and records order as real `blocks` task links; `paca-clarify` asks one recommended-answer question at a time, verifies before asking, records glossary terms and decisions in docs and writes agent-ready briefs; `paca-test` records exact reproductions.
 
-**Skills built on Paca's own features.**
+**Skills built on FlowZen's own features.**
 
-| Skill | Paca feature | Engineering analogue |
+| Skill | FlowZen feature | Engineering analogue |
 |---|---|---|
 | `paca-review` | linked change requests, review threads, CI checks | code-review, pr |
 | `paca-triage` | task types, statuses, links, search | triage |

@@ -118,7 +118,7 @@ The host validates the requested permissions at install time against the allowli
   "name": "BDD Scenarios",
   "version": "1.0.0",
   "description": "Adds Given/When/Then acceptance criteria to tasks.",
-  "author": "Paca Core Team",
+  "author": "FlowZen Core Team",
   "license": "MIT",
   "minCoreVersion": "0.5.0",
 
@@ -189,7 +189,7 @@ All routes declared under `backend.routes` are automatically mounted at `/api/v1
 
 ### Minimum Host Version (`minCoreVersion`)
 
-A manifest may declare `minCoreVersion` as a strict `X.Y.Z` (or `vX.Y.Z`) semver string — the lowest Paca (host) build the plugin is compatible with. The host enforces this on every path that persists a manifest:
+A manifest may declare `minCoreVersion` as a strict `X.Y.Z` (or `vX.Y.Z`) semver string — the lowest FlowZen (host) build the plugin is compatible with. The host enforces this on every path that persists a manifest:
 
 - `POST /api/v1/admin/plugins` (direct install)
 - `POST /api/v1/admin/plugins/marketplace/install` (marketplace install)
@@ -372,7 +372,7 @@ Redirects are followed. Only the dial-time address check applies to them: a redi
 
 ### Hosts on a private network
 
-A self-hosted service on the same LAN or VPN as Paca, such as a GitLab at `gitlab.internal` → `10.0.0.5`, is blocked by that rule. An operator can open it with `PLUGIN_FETCH_PRIVATE_HOSTS` on the API service, a comma-separated list of hostnames. It is empty by default.
+A self-hosted service on the same LAN or VPN as FlowZen, such as a GitLab at `gitlab.internal` → `10.0.0.5`, is blocked by that rule. An operator can open it with `PLUGIN_FETCH_PRIVATE_HOSTS` on the API service, a comma-separated list of hostnames. It is empty by default.
 
 ```bash
 PLUGIN_FETCH_PRIVATE_HOSTS=gitlab.internal,git.corp.example

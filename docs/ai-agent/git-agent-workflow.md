@@ -1,8 +1,8 @@
 # Git Agent Workflow
 
-How Paca agents work with source-control platforms: an identity is connected to a repository, a person mentions the bot or hands it work on a pull/merge request or issue, and the agent replies, pushes, reviews and fixes CI — every action attributed to a bot identity and bounded by least-privilege credentials.
+How FlowZen agents work with source-control platforms: an identity is connected to a repository, a person mentions the bot or hands it work on a pull/merge request or issue, and the agent replies, pushes, reviews and fixes CI — every action attributed to a bot identity and bounded by least-privilege credentials.
 
-**Paca is for teams on any Git platform.** GitHub is the first provider, not the model. Everything that is *not* platform-specific lives in **Paca core** (triggers, routing, policy, runs, audit, MCP tools, workspace protocol, UI), and a small **Git Provider SPI** is what a plugin implements for one platform. Adding GitLab, Bitbucket, Gitea or Azure DevOps means writing an adapter against the SPI and passing its conformance suite, not re-implementing the workflow. The author's guide for providers is [../plugins/git-provider-spi.md](../plugins/git-provider-spi.md).
+**FlowZen is for teams on any Git platform.** GitHub is the first provider, not the model. Everything that is *not* platform-specific lives in **FlowZen core** (triggers, routing, policy, runs, audit, MCP tools, workspace protocol, UI), and a small **Git Provider SPI** is what a plugin implements for one platform. Adding GitLab, Bitbucket, Gitea or Azure DevOps means writing an adapter against the SPI and passing its conformance suite, not re-implementing the workflow. The author's guide for providers is [../plugins/git-provider-spi.md](../plugins/git-provider-spi.md).
 
 Related: [overview.md](overview.md), [environment-management.md](environment-management.md), [../plugins/overview.md](../plugins/overview.md).
 
@@ -31,17 +31,17 @@ Related: [overview.md](overview.md), [environment-management.md](environment-man
 | # | Principle |
 |---|---|
 | 1 | **Platform-neutral core.** A core "Git integration" domain owns repositories, change requests, events, triggers, routing, runs, policy and audit. Provider plugins only adapt one platform to the SPI (§4). |
-| 2 | **Connections: any number per host, owned by the workspace or by one project.** A *connection* is the credential Paca reaches a platform host with (`github.com`, `gitlab.acme.com`, …): a GitHub App, a GitLab bot user, an access token. A workspace connection is available to every project; a project connection only to its own. A project can have several, from different organizations or platforms, and participates by **linking repositories** through them. |
-| 3 | **Linked repositories are the event boundary.** For every repository a project links, Paca receives the change-request, branch, comment, review and check events through the provider and routes them to that project. Events for unlinked repositories are ignored. |
+| 2 | **Connections: any number per host, owned by the workspace or by one project.** A *connection* is the credential FlowZen reaches a platform host with (`github.com`, `gitlab.acme.com`, …): a GitHub App, a GitLab bot user, an access token. A workspace connection is available to every project; a project connection only to its own. A project can have several, from different organizations or platforms, and participates by **linking repositories** through them. |
+| 3 | **Linked repositories are the event boundary.** For every repository a project links, FlowZen receives the change-request, branch, comment, review and check events through the provider and routes them to that project. Events for unlinked repositories are ignored. |
 | 4 | **Agents without their own identity act through the connection their repository was linked with.** Attribution to the specific agent is carried by a footer and a core-side comment index (§7.3). |
 | 5 | **An agent may have its own identity** (own bot name, avatar and handle), created from the agent's page. |
 | 6 | **Triggers behave like bot products:** mention, label, review request or assignment where the platform allows it, plus opt-in rules (auto-review new change requests; address review feedback and fix CI on the agent's own). Which are available is declared by provider *capabilities* (§4.3), never assumed. |
 | 7 | **Git and platform actions are core MCP tools with neutral names** (`change_request_*`, `review_*`, `workspace_*`, …). The same prompt works on any platform; a provider never contributes agent tools. Policy is enforced in core, once. |
-| 8 | **The agent decides about the workspace.** Paca does not clone for it: the agent inspects the working folder, decides whether the repository is there, and fetches, checks out and pulls the branch it needs (§9). |
+| 8 | **The agent decides about the workspace.** FlowZen does not clone for it: the agent inspects the working folder, decides whether the repository is there, and fetches, checks out and pulls the branch it needs (§9). |
 | 9 | **Credentials never reach the sandbox.** They are short-lived and minted per use, and handed to git per command through a credential helper; remotes never contain a token (§5.3). |
 | 10 | **Every connection is a provider identity.** Personal access tokens are not a connection method. |
 
-Non-goals: replacing the Paca task model; running agents inside the platform's CI runners; supporting platforms without webhooks or an HTTP API.
+Non-goals: replacing the FlowZen task model; running agents inside the platform's CI runners; supporting platforms without webhooks or an HTTP API.
 
 ---
 
@@ -62,7 +62,7 @@ Non-goals: replacing the Paca task model; running agents inside the platform's C
  └──────┬───────────────────────────────┘
         │ start run (existing dispatch)            ▲
         ▼                                          │ provider operations (internal calls)
- agent-runner ── sandbox ── Paca MCP (core tools: change_request_*, review_*, workspace_*)
+ agent-runner ── sandbox ── FlowZen MCP (core tools: change_request_*, review_*, workspace_*)
 ```
 
 **Core owns:** the webhook endpoint and inbox; the event normalization *contract*; trigger configuration and routing; actor-permission policy; run lifecycle and run status; the change-request and branch cache and task linking; the MCP tools; the workspace and credential-helper protocol; audit; every screen.
@@ -253,7 +253,7 @@ The synchronous part is cheap; routing happens off the request, so a slow agent 
 | Trigger | Source | Default | Provider requirement |
 |---|---|---|---|
 | **Mention** | `addressed[].via = mention` on a comment, review body or subject body | on | `triggers ∋ mention` |
-| **Own-CR feedback** | a review or comment by anyone but the owning agent on a CR an agent opened through Paca (no mention needed; review bots count) | on | `own_cr_feedback` |
+| **Own-CR feedback** | a review or comment by anyone but the owning agent on a CR an agent opened through FlowZen (no mention needed; review bots count) | on | `own_cr_feedback` |
 | **Own-CR CI failure** | a failing check on the head commit of an agent's open CR | on | `ci_failure` |
 | **Review requested** | `kind = review_request` addressed to the identity | on | `review_request` |
 | **Assigned** | `kind = assignment` addressed to the identity | on | `assignment` |
@@ -269,7 +269,7 @@ A worker claims inbox events at least ten seconds old (`FOR UPDATE SKIP LOCKED`;
 * **Mention, review request, assignment:** the *responder* (below).
 * **Label:** `paca` → the responder; `paca:<handle>` → that agent.
 * **Own-CR feedback:** the agent that opened the CR. Edited comments and reviews with an empty body (their inline comments arrive as separate events) start nothing.
-* **CI failure:** the CR's owner, if the CR is open and the failing check ran on its current head. At most three CI-failure runs per CR and agent. The `Paca / <agent>` status Paca itself shows for a run is not CI and never triggers anything.
+* **CI failure:** the CR's owner, if the CR is open and the failing check ran on its current head. At most three CI-failure runs per CR and agent. The `FlowZen / <agent>` status FlowZen itself shows for a run is not CI and never triggers anything.
 * **Auto-review:** each agent with the trigger on whose filters match. Drafts, the agent's own CRs and bot authors not listed in the filter are skipped; a CR from a fork needs an actor with enough repository permission.
 
 **Responder** for something addressed to the shared bot, in order: the agent that owns the receiving identity; an `agent:<handle>` hint in the text (handles of that project's agents only); the agent that last spoke on the subject (comment index); the project's default responder. If several projects linked one repository, each routes the event independently under its own responder and settings.
@@ -277,7 +277,7 @@ A worker claims inbox events at least ten seconds old (`FOR UPDATE SKIP LOCKED`;
 **Guards**, applied to every decision:
 
 * The project's automation can be **paused**.
-* **Bots never start runs**, except CI results and review feedback on an agent's own CR. Paca's own posts never wake the agent they were posted for: the comment index names the poster, and the attribution footer covers what it does not index (inline review comments) and comments that come back with a human author (token identities).
+* **Bots never start runs**, except CI results and review feedback on an agent's own CR. FlowZen's own posts never wake the agent they were posted for: the comment index names the poster, and the attribution footer covers what it does not index (inline review comments) and comments that come back with a human author (token identities).
 * The actor needs the project's minimum repository permission (default `write`). Others are ignored silently, so there is no way to probe the system. CI results, review-bot feedback and auto-review of a same-repository CR need no actor permission; a person's own-CR feedback still needs it.
 * The agent must have the trigger switched on.
 * **One unfinished run per agent and subject.** An event received before the running run started is already covered (the run reads the whole thread). A later one waits and then starts its own run. A unique database index backs this up when two workers race.
@@ -287,7 +287,7 @@ A worker claims inbox events at least ten seconds old (`FOR UPDATE SKIP LOCKED`;
 
 The same events feed the project automation graph, for every provider alike. The nodes are core's, under the `git.` namespace (they replace the GitHub plugin's old `github.*` nodes; migration `000080` renames stored ones):
 
-* **Triggers**, emitted after the change-request cache is updated: `git.pr_linked`, `git.pr_state_changed` (only on a real transition), `git.branch_linked`, `git.pr_ready_for_review`, `git.pr_review_submitted`, `git.pr_comment_created`, `git.pr_ci_completed` and `git.issue_created`. A comment or review by a bot never triggers, and neither does Paca's own run status. Each task linked to the request gets its own run; `git.issue_created` has no task (it may reach `call_api`, `trigger_ai_agent` and `wait` nodes only).
+* **Triggers**, emitted after the change-request cache is updated: `git.pr_linked`, `git.pr_state_changed` (only on a real transition), `git.branch_linked`, `git.pr_ready_for_review`, `git.pr_review_submitted`, `git.pr_comment_created`, `git.pr_ci_completed` and `git.issue_created`. A comment or review by a bot never triggers, and neither does FlowZen's own run status. Each task linked to the request gets its own run; `git.issue_created` has no task (it may reach `call_api`, `trigger_ai_agent` and `wait` nodes only).
 * **Conditions**, read from the task's newest linked request: `git.pr_state`, `git.pr_ci_status`, `git.pr_draft`, `git.pr_base_branch`, `git.has_pr`.
 * **Actions**, each idempotent: `git.merge_pr`, `git.comment_pr`, `git.close_pr`, `git.reopen_pr`, `git.mark_pr_ready`, `git.add_labels`, `git.request_reviewers`.
 
@@ -305,7 +305,7 @@ The event's fields are available to the graph as `{{event.<field>}}` (for exampl
    ▼
  core: VerifyAndParseWebhook → inbox → Router → actor allowed? → responder → one run per subject
    │ 1. create the run, start an agent conversation whose first message is the event prompt
-   │ 2. react "eyes" on the comment; show a `Paca / <agent>` check run on the head commit
+   │ 2. react "eyes" on the comment; show a `FlowZen / <agent>` check run on the head commit
    ▼
  agent-runner: attach to a static environment (or an ephemeral sandbox)
    ▼
@@ -319,11 +319,11 @@ The **event prompt** is a structured statement of what happened: repository, sub
 
 ### 7.2 Visible state
 
-An "eyes" reaction on the comment that started the run, and a check run named `Paca / <agent>` on the head commit, updated in place to success, failure or cancelled when the conversation ends and linking the Paca conversation. Issues have no commit, so a run on an issue shows only the reaction. The agent writes its answer **where it was asked**: a reply in the same thread, or a comment on the same subject.
+An "eyes" reaction on the comment that started the run, and a check run named `FlowZen / <agent>` on the head commit, updated in place to success, failure or cancelled when the conversation ends and linking the FlowZen conversation. Issues have no commit, so a run on an issue shows only the reaction. The agent writes its answer **where it was asked**: a reply in the same thread, or a comment on the same subject.
 
 ### 7.3 Attribution, thread ownership, loop prevention
 
-* Everything an agent posts through core ends with a footer — "Posted by **agent** via Paca", linking the conversation — which tells apart agents that share a bot.
+* Everything an agent posts through core ends with a footer — "Posted by **agent** via FlowZen", linking the conversation — which tells apart agents that share a bot.
 * **Core keeps a comment index** (`git_comment_index`): every comment, reply and review core posts is recorded with the agent and conversation. It works on every platform, and it is how "the agent that last spoke on this subject" and thread ownership are known.
 * A CR opened through `change_request_open` records its agent (`opened_by_agent_id`), which makes feedback and CI failures on it return to that agent.
 * Bot-authored events never start runs, which prevents bots answering each other.
@@ -371,14 +371,14 @@ A run's status is not a tool: core alone writes it.
 | `clone_repository`, `push_branch` | Simple clone into an empty folder; push a branch. |
 | `workspace_inspect` | Read-only: the checkouts under the working directory (path, token-free origin, branch, ahead/behind, dirty, last fetch) and which linked repository each is. Never uses the network. |
 | `workspace_prepare` | `repoId`, `path?`, `ref`, `createBranch?`, `strategy: reuse \| clone`, `worktree?`, `stash?`, `blobless?`. Reuse = fetch, check out, fast-forward; it refuses a dirty tree unless told to stash or use a worktree, and never resets a diverged branch. |
-| `git_commit` | Stages the named paths (or all) and commits, with a `Paca-Run:` trailer naming the conversation. CI/CD configuration (`ci_config_globs`) is unstaged and refused. |
+| `git_commit` | Stages the named paths (or all) and commits, with a `FlowZen-Run:` trailer naming the conversation. CI/CD configuration (`ci_config_globs`) is unstaged and refused. |
 | `git_push` | Pushes the current or named branch. Never force-pushes and never pushes the repository's default branch. |
 
 ---
 
 ## 9. Workspace and static environments
 
-**Paca never clones for the agent.** The prompt carries *what* (repository, subject, head ref and SHA, base) and the folder to work in (`PACA_WORKDIR`, an environment folder); the agent decides *how*.
+**FlowZen never clones for the agent.** The prompt carries *what* (repository, subject, head ref and SHA, base) and the folder to work in (`PACA_WORKDIR`, an environment folder); the agent decides *how*.
 
 ```
 1. workspace_inspect()                                    (cheap, read-only)
@@ -550,7 +550,7 @@ A run's conversation is an automation-message conversation; its first message is
 | Access | Installed per repository owner when a repository is linked (and right after an agent's App is created). Installations are discovered lazily from GitHub; a revoked token is refreshed; an installation GitHub no longer has is forgotten and replaced on reinstall. A repository resolves only if a credential can actually be minted for it. |
 | Credentials | **App:** installation tokens narrowed to one repository and to `contents: read` or `write`. They last an hour; a requested lifetime is reported as the expiry. |
 | Webhooks | **Token:** a webhook registered on each linked repository (idempotent, signed with the user's secret), removed when the last link goes; check runs are replaced by commit statuses. **App:** one App-level webhook per identity. Comments, reviews, review comments, pull requests (with their page URL), issues, labels, check runs and pushes are normalized. A review request or assignment is reported only when it names the App's own bot (`<slug>[bot]`); requests and assignments for people or teams are dropped. Label events are reported for every label and core decides which name an agent. The App's own mentions (`@slug` or `@slug[bot]`) are decided in the provider. |
-| Status | A check run named `Paca / <agent>`, created on the head commit and updated in place. |
+| Status | A check run named `FlowZen / <agent>`, created on the head commit and updated in place. |
 | Reviews | Batch review (pending review submitted once, with inline comments). |
 | Reviewer and assignee | The triggers fire when GitHub delivers a request or assignment naming the App's bot. GitHub's reviewer and assignee pickers list people and teams, so for an ordinary App a mention or the `paca` label is the dependable way to ask. |
 | Triggers declared | `mention`, `label`, `review_request`, `assignment`, `ci_failure`, `own_cr_feedback`, `auto_review`. |
@@ -564,10 +564,10 @@ A run's conversation is an automation-message conversation; its first message is
 * A workspace connection is only as narrow as its repository selection on the platform: any user who can link repositories (`git:write` on the project) can point agents at any repository a workspace connection can see. A project that must not reach those repositories needs its own connection and the workspace connection kept narrow; workspace connections are shared by every project and do not isolate them from each other.
 * A token connection acts as a person and cannot be narrowed per call or per repository; prefer a machine user with access to just the repositories needed.
 * The footer on posted comments is advisory (a person can edit it out); the comment index is the source of truth for thread ownership.
-* Platforms that register webhooks per repository need a permission the identity may not have (the Maintainer role on GitLab); without it the webhook is not registered, events do not reach Paca, and the fix is a token with the right.
+* Platforms that register webhooks per repository need a permission the identity may not have (the Maintainer role on GitLab); without it the webhook is not registered, events do not reach FlowZen, and the fix is a token with the right.
 * Events are coalesced by the router's ten-second claim age and the one-run-per-subject rule rather than by a timer.
 * GitHub's review-comment webhooks carry no thread id, so feedback routing uses CR ownership rather than thread ownership.
 * Auto-review filters cover target branches and authors; there is no path filter.
 * There is no `@bot stop` command and no cancelling of a queued run when a newer commit arrives.
-* There is no mapping from a platform login to a Paca member.
+* There is no mapping from a platform login to a FlowZen member.
 * Task-detail pull request and branch links come from the task key in a branch or title, an agent opening a CR for the task, or by hand; there is no search across platforms.

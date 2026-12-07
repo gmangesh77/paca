@@ -1,6 +1,6 @@
 # Service Boundaries
 
-Paca consists of one frontend application, an MCP server, and three backend services.
+FlowZen consists of one frontend application, an MCP server, and three backend services.
 
 ## apps/web
 
@@ -79,7 +79,7 @@ Concerns:
 - writing conversation status and events directly to Postgres (`agent_conversations`, `agent_conversation_events`) — see the Boundary Rule below;
 - publishing conversation events to the `paca:agent:events` Valkey Stream and the `paca.events` Pub/Sub channel for real-time delivery;
 - pause/resume/stop/heartbeat via control messages on `paca:agent:triggers`, not REST endpoints;
-- repository access via the repository plugin adapter, mediated by tool calls the agent itself makes against the built-in Paca MCP server (short-lived tokens, no persistent credential storage).
+- repository access via the repository plugin adapter, mediated by tool calls the agent itself makes against the built-in FlowZen MCP server (short-lived tokens, no persistent credential storage).
 
 ## Boundary Rule
 

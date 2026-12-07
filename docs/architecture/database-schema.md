@@ -105,7 +105,7 @@ Table roles {
   description text [not null, default: '']
   policy jsonb [not null, note: 'IAM policy document: {version, statements[{sid, effect, actions, resources, conditions}]}. Saving needs only roles:write (not bounded by the author\'s own grants); a project-owned role\'s resources must all lie inside project_id.']
   project_id uuid [null, ref: > projects.id, note: 'Owner project; NULL = platform role. ON DELETE CASCADE.']
-  is_system boolean [not null, default: false, note: 'Managed by Paca (SUPER_ADMIN, ADMIN, USER, each project Admin): editable but not deletable.']
+  is_system boolean [not null, default: false, note: 'Managed by FlowZen (SUPER_ADMIN, ADMIN, USER, each project Admin): editable but not deletable.']
   is_default boolean [not null, default: false, note: 'The role new users and global agents start with. At most one row (partial unique index uq_roles_single_default).']
   legacy_kind text [null, note: "Migration provenance: global | global_agent | project"]
   legacy_id uuid [null]

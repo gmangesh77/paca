@@ -1,6 +1,6 @@
 # Writing a Git provider plugin
 
-A *Git provider* adapts one source-control platform (GitHub, GitLab, Bitbucket, Gitea, …) to Paca's platform-neutral Git integration. Paca core owns triggers, routing, policy, runs, status comments, audit, MCP tools and UI; your plugin only answers platform-specific questions. How the integration works end to end is in [../ai-agent/git-agent-workflow.md](../ai-agent/git-agent-workflow.md); this page is the author's guide. Source: `plugin-sdk-go/gitprovider`.
+A *Git provider* adapts one source-control platform (GitHub, GitLab, Bitbucket, Gitea, …) to FlowZen's platform-neutral Git integration. FlowZen core owns triggers, routing, policy, runs, status comments, audit, MCP tools and UI; your plugin only answers platform-specific questions. How the integration works end to end is in [../ai-agent/git-agent-workflow.md](../ai-agent/git-agent-workflow.md); this page is the author's guide. Source: `plugin-sdk-go/gitprovider`.
 
 ## 1. Skeleton
 

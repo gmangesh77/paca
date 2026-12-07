@@ -12,7 +12,7 @@ reads the project's linked repositories (read-only), checks requests against
 what already exists on the board and in the code, and writes the outcome as
 **draft** tasks in a **Refinement** status. Drafts are persisted, visible to the
 team and resumable by anyone. Only a human moves a draft out of Refinement
-(approval); from then on the task follows Paca's existing assignment paths and
+(approval); from then on the task follows FlowZen's existing assignment paths and
 developer agents can pick it up.
 
 It reuses existing building blocks rather than adding a subsystem:
@@ -22,14 +22,14 @@ It reuses existing building blocks rather than adding a subsystem:
 | Chat without a task | `AgentChatSession` / chat-message conversations |
 | Persona preset | `ba` skill template (`service/agent/skill_templates.go`) |
 | Workflow | new bundled skill `paca-analyst` (`platform/bundledskills/content/`) |
-| Task / doc writes | Paca MCP (`create_task`, `update_task`, task links, `write_doc`, `ask_user_question`) |
+| Task / doc writes | FlowZen MCP (`create_task`, `update_task`, task links, `write_doc`, `ask_user_question`) |
 | Code reading | MCP `workspace_inspect` / `workspace_prepare` (clone uses a **read** credential) |
 | Read-only + "only humans approve" | IAM: new seeded **Analyst** project role, conditioned on a new `task.status_category` attribute |
 | Draft state | existing `refinement` status category (already in `domain/task/entity.go`, not seeded today) |
 
 ## Problem
 
-Paca's agents implement tasks well, but turning a vague idea or bug report into
+FlowZen's agents implement tasks well, but turning a vague idea or bug report into
 a well-specified backlog item is still manual. The pieces exist — BA and PO
 skill templates, `paca-epic`, `paca-clarify`, `ask_user_question` — but:
 
@@ -217,7 +217,7 @@ router table. Its content defines the behavior below.
 
 1. Understand the problem and who it is for.
 2. **References:** ask whether the user has something similar to point to — an
-   existing Paca feature, another product, a mockup, screenshot or link.
+   existing FlowZen feature, another product, a mockup, screenshot or link.
    Optional; captured under References when given.
 3. **Fit check:** compare the request with the board (`list_tasks`), the code,
    `ROADMAP.md` and project docs, and say which applies:

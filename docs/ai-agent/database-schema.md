@@ -1,6 +1,6 @@
 # AI Agent — Database Schema
 
-This document describes the tables that support AI Agents in Paca — both **project agents** (owned by a single project) and **global agents** (owned by none, invited into projects on demand). It reflects the actual current schema, not the original design; see `services/api/migrations/` for the authoritative, ordered source of truth.
+This document describes the tables that support AI Agents in FlowZen — both **project agents** (owned by a single project) and **global agents** (owned by none, invited into projects on demand). It reflects the actual current schema, not the original design; see `services/api/migrations/` for the authoritative, ordered source of truth.
 
 For the full workspace-wide schema (users, projects, tasks, etc.), see [`docs/architecture/database-schema.md`](../architecture/database-schema.md), which includes this same DBML alongside everything else.
 
@@ -12,7 +12,7 @@ For the full workspace-wide schema (users, projects, tasks, etc.), see [`docs/ar
 | `000010_add_trigger_prompts_to_agents.sql`, `000019_drop_agent_trigger_prompts.sql` | Added, then dropped, per-trigger system prompt columns on `agents` — superseded by the agent execution service's fixed trigger-context skills. Net effect on the current schema: none. |
 | `000017_add_agent_environment_variables.sql` | Adds `agent_environment_variables`: per-agent secret env vars, encrypted at rest, injected into the sandbox at run time. |
 | `000020_drop_agent_clone_pr_permissions.sql` | Drops `agents.can_clone_repos`/`can_create_prs` — cloning and PR creation became runtime capabilities available to every agent, not a per-agent toggle. |
-| `000022_add_acp_agents.sql` | Adds ACP (Agent Client Protocol) agents: `agent_type` ('llm' \| 'acp'), `acp_provider`, `acp_command`, `acp_bridge_token_hash`. An ACP agent delegates to a coding CLI the user runs locally, connected over an authenticated bridge daemon, instead of running an LLM loop in Paca's own infrastructure. |
+| `000022_add_acp_agents.sql` | Adds ACP (Agent Client Protocol) agents: `agent_type` ('llm' \| 'acp'), `acp_provider`, `acp_command`, `acp_bridge_token_hash`. An ACP agent delegates to a coding CLI the user runs locally, connected over an authenticated bridge daemon, instead of running an LLM loop in FlowZen's own infrastructure. |
 | `000031_add_global_agents.sql` | Adds **global agents** — see below. |
 
 ---

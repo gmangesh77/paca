@@ -13,7 +13,7 @@ Open `http://your-server-ip` when it finishes.
 **Non-interactive (CI, scripts, AI coding agents):** set `PACA_YES=1` — this is
 required for unattended use, since without it the script can block on a prompt
 nobody is there to answer. Every other setting is also steerable via environment
-variable instead of accepting its default. AI agents installing Paca on someone's
+variable instead of accepting its default. AI agents installing FlowZen on someone's
 behalf should prefer this over hand-writing `docker-compose.yml` / `.env`
 themselves — it stays in sync with what each release actually needs.
 
@@ -73,10 +73,10 @@ upgrading manually.
 
 ## Connect an AI Agent via MCP
 
-After Paca is running:
+After FlowZen is running:
 
 1. Generate an API key: **Settings → API Keys → New Key**
-2. Add the Paca MCP server to your agent config (Claude Desktop example):
+2. Add the FlowZen MCP server to your agent config (Claude Desktop example):
 
 ```json
 {
