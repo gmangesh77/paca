@@ -49,6 +49,7 @@ export function HomeHero({
 	today,
 	mode,
 	summary,
+	showSummary,
 	loading,
 	canCreate,
 	onPrimary,
@@ -58,6 +59,8 @@ export function HomeHero({
 	today: string;
 	mode: "empty" | "active";
 	summary: Summary;
+	/** Admins only: blocked / overdue / review chips for unassigned tickets. */
+	showSummary: boolean;
 	loading: boolean;
 	canCreate: boolean;
 	onPrimary: () => void;
@@ -93,6 +96,8 @@ export function HomeHero({
 					<div className="mt-3 max-w-xl text-sm text-white/70">
 						{mode === "empty" ? (
 							<p>{t("home.hero.subtitleEmpty")}</p>
+						) : !showSummary ? (
+							<p>{t("home.dashboard.header.memberSubtitle")}</p>
 						) : loading ? (
 							<Skeleton className="h-6 w-72 bg-white/15" />
 						) : (
