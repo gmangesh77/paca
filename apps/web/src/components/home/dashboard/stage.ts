@@ -24,8 +24,7 @@ export function stageOfStatus(
 ): Stage {
 	if (status.category === "done") return "adapt";
 	if (REVIEW_NAME.test(status.name)) return "check";
-	if (status.category === "inprogress" || status.category === "todo")
-		return "act";
+	if (status.category === "inprogress") return "act";
 	return "plan";
 }
 

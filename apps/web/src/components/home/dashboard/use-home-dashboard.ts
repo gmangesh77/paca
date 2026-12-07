@@ -32,6 +32,8 @@ const DONE_COUNT_PROJECTS = 30;
 const PULSE_PROJECTS = 3;
 const PULSE_ENTRIES = 15;
 const NO_STATUSES: TaskStatus[] = [];
+/** A ticket created without a status still needs doing, so it counts as To do. */
+const NO_STATUS = { category: "todo", name: "No status" } as TaskStatus;
 const NO_LINKS: { source_task_id: string; target_task_id: string }[] = [];
 
 function combineStatuses(results: { data?: TaskStatus[] }[]) {
@@ -194,7 +196,7 @@ export function useHomeDashboard({ isAdmin }: { isAdmin: boolean }) {
 		for (const task of tasks) {
 			const ticket = toTicket(
 				task,
-				task.status_id ? statusById.get(task.status_id) : undefined,
+				task.status_id ? statusById.get(task.status_id) : NO_STATUS,
 				prefix.get(task.project_id),
 				blockedIds.has(task.id),
 				daysUntilDue(task.due_date),

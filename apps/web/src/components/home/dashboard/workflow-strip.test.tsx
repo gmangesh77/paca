@@ -43,7 +43,7 @@ describe("WorkflowStrip", () => {
 
 	it("switches the filter when another stage is clicked", () => {
 		render(<Harness />);
-		fireEvent.click(screen.getByRole("button", { name: /Backlog/ }));
+		fireEvent.click(screen.getByRole("button", { name: /To do/ }));
 		fireEvent.click(screen.getByRole("button", { name: /In review/ }));
 		expect(screen.getByTestId("filter")).toHaveTextContent("check");
 	});

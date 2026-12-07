@@ -33,7 +33,7 @@ describe("stageOfStatus", () => {
 			"plan",
 		);
 		expect(stageOfStatus({ category: "ready", name: "Ready" })).toBe("plan");
-		expect(stageOfStatus({ category: "todo", name: "To do" })).toBe("act");
+		expect(stageOfStatus({ category: "todo", name: "To do" })).toBe("plan");
 		expect(stageOfStatus({ category: "inprogress", name: "Doing" })).toBe(
 			"act",
 		);
